@@ -70192,7 +70192,7 @@ var openCodeSettingsTabRenderer = {
     const note = container.createDiv({ cls: "claudian-sp-settings-desc" });
     note.createEl("p", {
       cls: "setting-item-description",
-      text: "Claudian Studio connects to OpenCode through the local CLI. Safe mode blocks permission prompts. Switch a conversation to YOLO when you want OpenCode to edit files without interruption."
+      text: "Claudian-Studio connects to OpenCode through the local CLI. Safe mode blocks permission prompts. Switch a conversation to YOLO when you want OpenCode to edit files without interruption."
     });
     new import_obsidian18.Setting(container).setName("Environment").setHeading();
     renderEnvironmentSettingsSection({
@@ -86191,7 +86191,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     return VIEW_TYPE_CLAUDIAN;
   }
   getDisplayText() {
-    return "Claudian Studio";
+    return "Claudian-Studio";
   }
   getIcon() {
     return "sparkles";
@@ -86315,7 +86315,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     this.titleSlotEl = header.createDiv({ cls: "claudian-title-slot" });
     this.logoEl = this.titleSlotEl.createSpan({ cls: "claudian-logo" });
     this.syncHeaderLogo(DEFAULT_CHAT_PROVIDER_ID);
-    this.titleTextEl = this.titleSlotEl.createEl("h4", { text: "Claudian Studio", cls: "claudian-title-text" });
+    this.titleTextEl = this.titleSlotEl.createEl("h4", { text: "Claudian-Studio", cls: "claudian-title-text" });
     this.headerActionsEl = header.createDiv({ cls: "claudian-header-actions claudian-header-actions-slot" });
     this.headerActionsEl.style.display = "none";
   }
@@ -87735,7 +87735,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
       VIEW_TYPE_CLAUDIAN,
       (leaf) => new ClaudianView(leaf, this)
     );
-    this.addRibbonIcon("sparkles", "Open Claudian Studio", () => {
+    this.addRibbonIcon("sparkles", "Open Claudian-Studio", () => {
       this.activateView();
     });
     this.addCommand({

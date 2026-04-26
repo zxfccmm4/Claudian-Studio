@@ -1,8 +1,11 @@
-# Claudian Studio Patched
+# Claudian-Studio
 
 Patched distribution of the `claudian-opencode` Obsidian plugin.
 
 This package is based on `Claudian Studio 2.0.3` and includes a set of local fixes focused on OpenCode, Codex, and Claude integration.
+
+Modified from the upstream project:
+[github.com/YishenTu/claudian](https://github.com/YishenTu/claudian)
 
 ## Included fixes
 
@@ -51,6 +54,23 @@ Then restart Obsidian or disable and re-enable the plugin.
 - The plugin id remains `claudian-opencode` so it installs over the existing plugin.
 - The manifest version is marked as `2.0.3-steve.1` to distinguish it from the upstream package.
 
-## GitHub upload status
+## Upstream updates
 
-This package is ready to publish, but GitHub upload from the current machine is blocked until authentication is repaired.
+The current GitHub repository is a release-oriented repo that contains built plugin files. It is good for distribution, but it is not the ideal place to merge upstream source changes from `YishenTu/claudian`.
+
+Recommended workflow for future upstream updates:
+
+1. Keep a separate source repo that tracks the upstream project.
+2. Add the upstream remote:
+
+```bash
+git remote add upstream https://github.com/YishenTu/claudian.git
+git fetch upstream
+```
+
+3. Rebase or merge your patch branch on top of the updated upstream branch.
+4. Rebuild the plugin from source.
+5. Replace `manifest.json`, `main.js`, `styles.css`, and `README.md` in this release repo.
+6. Commit, push, and upload a new release zip.
+
+If you want a lower-friction maintenance path, the next best step is to create a dedicated source fork of the upstream project and keep this repository only for packaged releases.
