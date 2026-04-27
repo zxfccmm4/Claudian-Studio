@@ -275,8 +275,8 @@ function normalizePathForVault(rawPath, vaultPath) {
   if (!normalizedRaw) return null;
   if (vaultPath && isPathWithinVault(normalizedRaw, vaultPath)) {
     const absolute = path2.isAbsolute(normalizedRaw) ? normalizedRaw : path2.resolve(vaultPath, normalizedRaw);
-    const relative3 = path2.relative(vaultPath, absolute);
-    return relative3 ? relative3.replace(/\\/g, "/") : null;
+    const relative4 = path2.relative(vaultPath, absolute);
+    return relative4 ? relative4.replace(/\\/g, "/") : null;
   }
   return normalizedRaw.replace(/\\/g, "/");
 }
@@ -966,7 +966,7 @@ var require_codegen = __commonJS({
       AND: new code_1._Code("&&"),
       ADD: new code_1._Code("+")
     };
-    var Node = class {
+    var Node2 = class {
       optimizeNodes() {
         return this;
       }
@@ -974,7 +974,7 @@ var require_codegen = __commonJS({
         return this;
       }
     };
-    var Def = class extends Node {
+    var Def = class extends Node2 {
       constructor(varKind, name, rhs) {
         super();
         this.varKind = varKind;
@@ -997,7 +997,7 @@ var require_codegen = __commonJS({
         return this.rhs instanceof code_1._CodeOrName ? this.rhs.names : {};
       }
     };
-    var Assign = class extends Node {
+    var Assign = class extends Node2 {
       constructor(lhs, rhs, sideEffects) {
         super();
         this.lhs = lhs;
@@ -1027,7 +1027,7 @@ var require_codegen = __commonJS({
         return `${this.lhs} ${this.op}= ${this.rhs};` + _n;
       }
     };
-    var Label = class extends Node {
+    var Label = class extends Node2 {
       constructor(label) {
         super();
         this.label = label;
@@ -1037,7 +1037,7 @@ var require_codegen = __commonJS({
         return `${this.label}:` + _n;
       }
     };
-    var Break = class extends Node {
+    var Break = class extends Node2 {
       constructor(label) {
         super();
         this.label = label;
@@ -1048,7 +1048,7 @@ var require_codegen = __commonJS({
         return `break${label};` + _n;
       }
     };
-    var Throw = class extends Node {
+    var Throw = class extends Node2 {
       constructor(error48) {
         super();
         this.error = error48;
@@ -1060,7 +1060,7 @@ var require_codegen = __commonJS({
         return this.error.names;
       }
     };
-    var AnyCode = class extends Node {
+    var AnyCode = class extends Node2 {
       constructor(code) {
         super();
         this.code = code;
@@ -1079,7 +1079,7 @@ var require_codegen = __commonJS({
         return this.code instanceof code_1._CodeOrName ? this.code.names : {};
       }
     };
-    var ParentNode = class extends Node {
+    var ParentNode = class extends Node2 {
       constructor(nodes = []) {
         super();
         this.nodes = nodes;
@@ -3560,7 +3560,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve5.call(this, root, ref);
+      let _sch = resolve9.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
         const { schemaId } = this.opts;
@@ -3587,7 +3587,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s12, s22) {
       return s12.schema === s22.schema && s12.root === s22.root && s12.baseId === s22.baseId;
     }
-    function resolve5(root, ref) {
+    function resolve9(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -3802,8 +3802,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path21) {
-      let input = path21;
+    function removeDotSegments(path27) {
+      let input = path27;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -4002,8 +4002,8 @@ var require_schemes = __commonJS({
         wsComponent.secure = void 0;
       }
       if (wsComponent.resourceName) {
-        const [path21, query] = wsComponent.resourceName.split("?");
-        wsComponent.path = path21 && path21 !== "/" ? path21 : void 0;
+        const [path27, query] = wsComponent.resourceName.split("?");
+        wsComponent.path = path27 && path27 !== "/" ? path27 : void 0;
         wsComponent.query = query;
         wsComponent.resourceName = void 0;
       }
@@ -4162,55 +4162,55 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve5(baseURI, relativeURI, options) {
+    function resolve9(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const resolved = resolveComponent(parse4(baseURI, schemelessOptions), parse4(relativeURI, schemelessOptions), schemelessOptions, true);
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative3, options, skipNormalization) {
+    function resolveComponent(base, relative4, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse4(serialize(base, options), options);
-        relative3 = parse4(serialize(relative3, options), options);
+        relative4 = parse4(serialize(relative4, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative3.scheme) {
-        target.scheme = relative3.scheme;
-        target.userinfo = relative3.userinfo;
-        target.host = relative3.host;
-        target.port = relative3.port;
-        target.path = removeDotSegments(relative3.path || "");
-        target.query = relative3.query;
+      if (!options.tolerant && relative4.scheme) {
+        target.scheme = relative4.scheme;
+        target.userinfo = relative4.userinfo;
+        target.host = relative4.host;
+        target.port = relative4.port;
+        target.path = removeDotSegments(relative4.path || "");
+        target.query = relative4.query;
       } else {
-        if (relative3.userinfo !== void 0 || relative3.host !== void 0 || relative3.port !== void 0) {
-          target.userinfo = relative3.userinfo;
-          target.host = relative3.host;
-          target.port = relative3.port;
-          target.path = removeDotSegments(relative3.path || "");
-          target.query = relative3.query;
+        if (relative4.userinfo !== void 0 || relative4.host !== void 0 || relative4.port !== void 0) {
+          target.userinfo = relative4.userinfo;
+          target.host = relative4.host;
+          target.port = relative4.port;
+          target.path = removeDotSegments(relative4.path || "");
+          target.query = relative4.query;
         } else {
-          if (!relative3.path) {
+          if (!relative4.path) {
             target.path = base.path;
-            if (relative3.query !== void 0) {
-              target.query = relative3.query;
+            if (relative4.query !== void 0) {
+              target.query = relative4.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative3.path[0] === "/") {
-              target.path = removeDotSegments(relative3.path);
+            if (relative4.path[0] === "/") {
+              target.path = removeDotSegments(relative4.path);
             } else {
               if ((base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0) && !base.path) {
-                target.path = "/" + relative3.path;
+                target.path = "/" + relative4.path;
               } else if (!base.path) {
-                target.path = relative3.path;
+                target.path = relative4.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative3.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative4.path;
               }
               target.path = removeDotSegments(target.path);
             }
-            target.query = relative3.query;
+            target.query = relative4.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -4218,7 +4218,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative3.fragment;
+      target.fragment = relative4.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -4389,7 +4389,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize: normalize3,
-      resolve: resolve5,
+      resolve: resolve9,
       resolveComponent,
       equal,
       serialize,
@@ -7365,12 +7365,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f2;
     };
-    function addFormats(ajv, list, fs22, exportName) {
+    function addFormats(ajv, list, fs29, exportName) {
       var _a3;
       var _b2;
       (_a3 = (_b2 = ajv.opts.code).formats) !== null && _a3 !== void 0 ? _a3 : _b2.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f2 of list)
-        ajv.addFormat(f2, fs22[f2]);
+        ajv.addFormat(f2, fs29[f2]);
     }
     module2.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -7383,8 +7383,8 @@ var require_windows = __commonJS({
   "node_modules/isexe/windows.js"(exports, module2) {
     module2.exports = isexe;
     isexe.sync = sync;
-    var fs22 = require("fs");
-    function checkPathExt(path21, options) {
+    var fs29 = require("fs");
+    function checkPathExt(path27, options) {
       var pathext = options.pathExt !== void 0 ? options.pathExt : process.env.PATHEXT;
       if (!pathext) {
         return true;
@@ -7395,25 +7395,25 @@ var require_windows = __commonJS({
       }
       for (var i2 = 0; i2 < pathext.length; i2++) {
         var p = pathext[i2].toLowerCase();
-        if (p && path21.substr(-p.length).toLowerCase() === p) {
+        if (p && path27.substr(-p.length).toLowerCase() === p) {
           return true;
         }
       }
       return false;
     }
-    function checkStat(stat, path21, options) {
+    function checkStat(stat, path27, options) {
       if (!stat.isSymbolicLink() && !stat.isFile()) {
         return false;
       }
-      return checkPathExt(path21, options);
+      return checkPathExt(path27, options);
     }
-    function isexe(path21, options, cb) {
-      fs22.stat(path21, function(er, stat) {
-        cb(er, er ? false : checkStat(stat, path21, options));
+    function isexe(path27, options, cb) {
+      fs29.stat(path27, function(er, stat) {
+        cb(er, er ? false : checkStat(stat, path27, options));
       });
     }
-    function sync(path21, options) {
-      return checkStat(fs22.statSync(path21), path21, options);
+    function sync(path27, options) {
+      return checkStat(fs29.statSync(path27), path27, options);
     }
   }
 });
@@ -7423,14 +7423,14 @@ var require_mode = __commonJS({
   "node_modules/isexe/mode.js"(exports, module2) {
     module2.exports = isexe;
     isexe.sync = sync;
-    var fs22 = require("fs");
-    function isexe(path21, options, cb) {
-      fs22.stat(path21, function(er, stat) {
+    var fs29 = require("fs");
+    function isexe(path27, options, cb) {
+      fs29.stat(path27, function(er, stat) {
         cb(er, er ? false : checkStat(stat, options));
       });
     }
-    function sync(path21, options) {
-      return checkStat(fs22.statSync(path21), options);
+    function sync(path27, options) {
+      return checkStat(fs29.statSync(path27), options);
     }
     function checkStat(stat, options) {
       return stat.isFile() && checkMode(stat, options);
@@ -7454,7 +7454,7 @@ var require_mode = __commonJS({
 // node_modules/isexe/index.js
 var require_isexe = __commonJS({
   "node_modules/isexe/index.js"(exports, module2) {
-    var fs22 = require("fs");
+    var fs29 = require("fs");
     var core;
     if (process.platform === "win32" || global.TESTING_WINDOWS) {
       core = require_windows();
@@ -7463,7 +7463,7 @@ var require_isexe = __commonJS({
     }
     module2.exports = isexe;
     isexe.sync = sync;
-    function isexe(path21, options, cb) {
+    function isexe(path27, options, cb) {
       if (typeof options === "function") {
         cb = options;
         options = {};
@@ -7472,17 +7472,17 @@ var require_isexe = __commonJS({
         if (typeof Promise !== "function") {
           throw new TypeError("callback not provided");
         }
-        return new Promise(function(resolve5, reject) {
-          isexe(path21, options || {}, function(er, is) {
+        return new Promise(function(resolve9, reject) {
+          isexe(path27, options || {}, function(er, is) {
             if (er) {
               reject(er);
             } else {
-              resolve5(is);
+              resolve9(is);
             }
           });
         });
       }
-      core(path21, options || {}, function(er, is) {
+      core(path27, options || {}, function(er, is) {
         if (er) {
           if (er.code === "EACCES" || options && options.ignoreErrors) {
             er = null;
@@ -7492,9 +7492,9 @@ var require_isexe = __commonJS({
         cb(er, is);
       });
     }
-    function sync(path21, options) {
+    function sync(path27, options) {
       try {
-        return core.sync(path21, options || {});
+        return core.sync(path27, options || {});
       } catch (er) {
         if (options && options.ignoreErrors || er.code === "EACCES") {
           return false;
@@ -7510,7 +7510,7 @@ var require_isexe = __commonJS({
 var require_which = __commonJS({
   "node_modules/which/which.js"(exports, module2) {
     var isWindows2 = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys";
-    var path21 = require("path");
+    var path27 = require("path");
     var COLON = isWindows2 ? ";" : ":";
     var isexe = require_isexe();
     var getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" });
@@ -7543,27 +7543,27 @@ var require_which = __commonJS({
         opt = {};
       const { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt);
       const found = [];
-      const step = (i2) => new Promise((resolve5, reject) => {
+      const step = (i2) => new Promise((resolve9, reject) => {
         if (i2 === pathEnv.length)
-          return opt.all && found.length ? resolve5(found) : reject(getNotFoundError(cmd));
+          return opt.all && found.length ? resolve9(found) : reject(getNotFoundError(cmd));
         const ppRaw = pathEnv[i2];
         const pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw;
-        const pCmd = path21.join(pathPart, cmd);
+        const pCmd = path27.join(pathPart, cmd);
         const p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
-        resolve5(subStep(p, i2, 0));
+        resolve9(subStep(p, i2, 0));
       });
-      const subStep = (p, i2, ii) => new Promise((resolve5, reject) => {
+      const subStep = (p, i2, ii) => new Promise((resolve9, reject) => {
         if (ii === pathExt.length)
-          return resolve5(step(i2 + 1));
+          return resolve9(step(i2 + 1));
         const ext = pathExt[ii];
         isexe(p + ext, { pathExt: pathExtExe }, (er, is) => {
           if (!er && is) {
             if (opt.all)
               found.push(p + ext);
             else
-              return resolve5(p + ext);
+              return resolve9(p + ext);
           }
-          return resolve5(subStep(p, i2, ii + 1));
+          return resolve9(subStep(p, i2, ii + 1));
         });
       });
       return cb ? step(0).then((res) => cb(null, res), cb) : step(0);
@@ -7575,7 +7575,7 @@ var require_which = __commonJS({
       for (let i2 = 0; i2 < pathEnv.length; i2++) {
         const ppRaw = pathEnv[i2];
         const pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw;
-        const pCmd = path21.join(pathPart, cmd);
+        const pCmd = path27.join(pathPart, cmd);
         const p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         for (let j = 0; j < pathExt.length; j++) {
           const cur = p + pathExt[j];
@@ -7623,7 +7623,7 @@ var require_path_key = __commonJS({
 var require_resolveCommand = __commonJS({
   "node_modules/cross-spawn/lib/util/resolveCommand.js"(exports, module2) {
     "use strict";
-    var path21 = require("path");
+    var path27 = require("path");
     var which = require_which();
     var getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
@@ -7641,7 +7641,7 @@ var require_resolveCommand = __commonJS({
       try {
         resolved = which.sync(parsed.command, {
           path: env[getPathKey({ env })],
-          pathExt: withoutPathExt ? path21.delimiter : void 0
+          pathExt: withoutPathExt ? path27.delimiter : void 0
         });
       } catch (e2) {
       } finally {
@@ -7650,7 +7650,7 @@ var require_resolveCommand = __commonJS({
         }
       }
       if (resolved) {
-        resolved = path21.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved);
+        resolved = path27.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved);
       }
       return resolved;
     }
@@ -7704,8 +7704,8 @@ var require_shebang_command = __commonJS({
       if (!match) {
         return null;
       }
-      const [path21, argument] = match[0].replace(/#! ?/, "").split(" ");
-      const binary = path21.split("/").pop();
+      const [path27, argument] = match[0].replace(/#! ?/, "").split(" ");
+      const binary = path27.split("/").pop();
       if (binary === "env") {
         return argument;
       }
@@ -7718,16 +7718,16 @@ var require_shebang_command = __commonJS({
 var require_readShebang = __commonJS({
   "node_modules/cross-spawn/lib/util/readShebang.js"(exports, module2) {
     "use strict";
-    var fs22 = require("fs");
+    var fs29 = require("fs");
     var shebangCommand = require_shebang_command();
     function readShebang(command) {
       const size = 150;
       const buffer = Buffer.alloc(size);
       let fd2;
       try {
-        fd2 = fs22.openSync(command, "r");
-        fs22.readSync(fd2, buffer, 0, size, 0);
-        fs22.closeSync(fd2);
+        fd2 = fs29.openSync(command, "r");
+        fs29.readSync(fd2, buffer, 0, size, 0);
+        fs29.closeSync(fd2);
       } catch (e2) {
       }
       return shebangCommand(buffer.toString());
@@ -7740,7 +7740,7 @@ var require_readShebang = __commonJS({
 var require_parse = __commonJS({
   "node_modules/cross-spawn/lib/parse.js"(exports, module2) {
     "use strict";
-    var path21 = require("path");
+    var path27 = require("path");
     var resolveCommand = require_resolveCommand();
     var escape2 = require_escape();
     var readShebang = require_readShebang();
@@ -7765,7 +7765,7 @@ var require_parse = __commonJS({
       const needsShell = !isExecutableRegExp.test(commandFile);
       if (parsed.options.forceShell || needsShell) {
         const needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-        parsed.command = path21.normalize(parsed.command);
+        parsed.command = path27.normalize(parsed.command);
         parsed.command = escape2.command(parsed.command);
         parsed.args = parsed.args.map((arg) => escape2.argument(arg, needsDoubleEscapeMetaChars));
         const shellCommand = [parsed.command].concat(parsed.args).join(" ");
@@ -7855,21 +7855,21 @@ var require_cross_spawn = __commonJS({
     var cp = require("child_process");
     var parse4 = require_parse();
     var enoent = require_enoent();
-    function spawn6(command, args, options) {
+    function spawn5(command, args, options) {
       const parsed = parse4(command, args, options);
       const spawned = cp.spawn(parsed.command, parsed.args, parsed.options);
       enoent.hookChildProcess(spawned, parsed);
       return spawned;
     }
-    function spawnSync(command, args, options) {
+    function spawnSync2(command, args, options) {
       const parsed = parse4(command, args, options);
       const result = cp.spawnSync(parsed.command, parsed.args, parsed.options);
       result.error = result.error || enoent.verifyENOENTSync(result.status, parsed);
       return result;
     }
-    module2.exports = spawn6;
-    module2.exports.spawn = spawn6;
-    module2.exports.sync = spawnSync;
+    module2.exports = spawn5;
+    module2.exports.spawn = spawn5;
+    module2.exports.sync = spawnSync2;
     module2.exports._parse = parse4;
     module2.exports._enoent = enoent;
   }
@@ -8126,6 +8126,14 @@ var ProviderWorkspaceRegistry = class {
   static getCliResolver(providerId) {
     var _a3, _b2;
     return (_b2 = (_a3 = this.getServices(providerId)) == null ? void 0 : _a3.cliResolver) != null ? _b2 : null;
+  }
+  static getRuntimeCommandLoader(providerId) {
+    var _a3, _b2;
+    return (_b2 = (_a3 = this.getServices(providerId)) == null ? void 0 : _a3.runtimeCommandLoader) != null ? _b2 : null;
+  }
+  static getTabWarmupPolicy(providerId) {
+    var _a3, _b2;
+    return (_b2 = (_a3 = this.getServices(providerId)) == null ? void 0 : _a3.tabWarmupPolicy) != null ? _b2 : null;
   }
   static getMcpServerManager(providerId) {
     var _a3, _b2;
@@ -8891,10 +8899,21 @@ var ClaudeCommandCatalog = class {
       await this.ensureProbed();
     }
     const runtimeEntries = this.sdkCommands.filter((cmd) => !BUILTIN_HIDDEN_COMMANDS.has(cmd.name.toLowerCase())).map(slashCommandToEntry);
-    if (runtimeEntries.length > 0) {
-      return runtimeEntries;
+    const vaultEntries = await this.listVaultEntries();
+    if (runtimeEntries.length === 0) {
+      return vaultEntries;
     }
-    return this.listVaultEntries();
+    const seen = new Set(runtimeEntries.map((entry) => entry.name.toLowerCase()));
+    const merged = [...runtimeEntries];
+    for (const entry of vaultEntries) {
+      const key = entry.name.toLowerCase();
+      if (seen.has(key)) {
+        continue;
+      }
+      seen.add(key);
+      merged.push(entry);
+    }
+    return merged;
   }
   /** Probe the SDK for commands. Deduplicates concurrent calls. */
   async ensureProbed() {
@@ -25190,7 +25209,8 @@ function mapSdkCommands(sdkCommands) {
     description: cmd.description,
     argumentHint: cmd.argumentHint,
     content: "",
-    source: "sdk"
+    source: "sdk",
+    kind: cmd.kind
   }));
 }
 async function probeRuntimeCommands(plugin) {
@@ -25725,6 +25745,7 @@ var DEFAULT_CODEX_PROVIDER_SETTINGS = Object.freeze({
   safeMode: "workspace-write",
   cliPath: "",
   cliPathsByHost: {},
+  customModels: "",
   reasoningSummary: "detailed",
   environmentVariables: "",
   environmentHash: "",
@@ -25758,7 +25779,7 @@ function normalizeInstallationMethodsByHost(value) {
   return result;
 }
 function getCodexProviderSettings(settings11) {
-  var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o;
+  var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o, _p2;
   const config2 = getProviderConfig(settings11, "codex");
   const hostnameKey = getHostnameKey();
   const installationMethodsByHost = normalizeInstallationMethodsByHost(config2.installationMethodsByHost);
@@ -25772,12 +25793,13 @@ function getCodexProviderSettings(settings11) {
     safeMode: (_d2 = (_c = config2.safeMode) != null ? _c : settings11.codexSafeMode) != null ? _d2 : DEFAULT_CODEX_PROVIDER_SETTINGS.safeMode,
     cliPath: (_f = (_e = config2.cliPath) != null ? _e : settings11.codexCliPath) != null ? _f : DEFAULT_CODEX_PROVIDER_SETTINGS.cliPath,
     cliPathsByHost: normalizeHostnameCliPaths2((_g = config2.cliPathsByHost) != null ? _g : settings11.codexCliPathsByHost),
-    reasoningSummary: (_i = (_h = config2.reasoningSummary) != null ? _h : settings11.codexReasoningSummary) != null ? _i : DEFAULT_CODEX_PROVIDER_SETTINGS.reasoningSummary,
-    environmentVariables: (_k = (_j2 = config2.environmentVariables) != null ? _j2 : getProviderEnvironmentVariables(settings11, "codex")) != null ? _k : DEFAULT_CODEX_PROVIDER_SETTINGS.environmentVariables,
-    environmentHash: (_m = (_l = config2.environmentHash) != null ? _l : settings11.lastCodexEnvHash) != null ? _m : DEFAULT_CODEX_PROVIDER_SETTINGS.environmentHash,
-    installationMethod: (_n = installationMethodsByHost[hostnameKey]) != null ? _n : hasHostScopedInstallationMethods ? DEFAULT_CODEX_PROVIDER_SETTINGS.installationMethod : legacyInstallationMethod,
+    customModels: (_h = config2.customModels) != null ? _h : DEFAULT_CODEX_PROVIDER_SETTINGS.customModels,
+    reasoningSummary: (_j2 = (_i = config2.reasoningSummary) != null ? _i : settings11.codexReasoningSummary) != null ? _j2 : DEFAULT_CODEX_PROVIDER_SETTINGS.reasoningSummary,
+    environmentVariables: (_l = (_k = config2.environmentVariables) != null ? _k : getProviderEnvironmentVariables(settings11, "codex")) != null ? _l : DEFAULT_CODEX_PROVIDER_SETTINGS.environmentVariables,
+    environmentHash: (_n = (_m = config2.environmentHash) != null ? _m : settings11.lastCodexEnvHash) != null ? _n : DEFAULT_CODEX_PROVIDER_SETTINGS.environmentHash,
+    installationMethod: (_o = installationMethodsByHost[hostnameKey]) != null ? _o : hasHostScopedInstallationMethods ? DEFAULT_CODEX_PROVIDER_SETTINGS.installationMethod : legacyInstallationMethod,
     installationMethodsByHost,
-    wslDistroOverride: (_o = wslDistroOverridesByHost[hostnameKey]) != null ? _o : hasHostScopedWslDistroOverrides ? DEFAULT_CODEX_PROVIDER_SETTINGS.wslDistroOverride : legacyWslDistroOverride,
+    wslDistroOverride: (_p2 = wslDistroOverridesByHost[hostnameKey]) != null ? _p2 : hasHostScopedWslDistroOverrides ? DEFAULT_CODEX_PROVIDER_SETTINGS.wslDistroOverride : legacyWslDistroOverride,
     wslDistroOverridesByHost
   };
 }
@@ -25817,6 +25839,7 @@ function updateCodexProviderSettings(settings11, updates) {
     safeMode: next.safeMode,
     cliPath: next.cliPath,
     cliPathsByHost: next.cliPathsByHost,
+    customModels: next.customModels,
     reasoningSummary: next.reasoningSummary,
     environmentVariables: next.environmentVariables,
     environmentHash: next.environmentHash,
@@ -25828,9 +25851,424 @@ function updateCodexProviderSettings(settings11, updates) {
 
 // src/providers/opencode/settings.ts
 init_env();
-function normalizeOptionalString2(value) {
-  return typeof value === "string" ? value.trim() : "";
+
+// src/providers/opencode/internal/compareCollections.ts
+function sameStringList(left, right) {
+  if (left.length !== right.length) {
+    return false;
+  }
+  return left.every((entry, index) => entry === right[index]);
 }
+function sameStringMap(left, right) {
+  const leftEntries = Object.entries(left);
+  if (leftEntries.length !== Object.keys(right).length) {
+    return false;
+  }
+  return leftEntries.every(([key, value]) => right[key] === value);
+}
+function sameModes(left, right) {
+  if (left.length !== right.length) {
+    return false;
+  }
+  return left.every((mode, index) => {
+    var _a3, _b2, _c, _d2, _e;
+    return mode.id === ((_a3 = right[index]) == null ? void 0 : _a3.id) && mode.name === ((_b2 = right[index]) == null ? void 0 : _b2.name) && ((_c = mode.description) != null ? _c : "") === ((_e = (_d2 = right[index]) == null ? void 0 : _d2.description) != null ? _e : "");
+  });
+}
+function sameDiscoveredModels(left, right) {
+  if (left.length !== right.length) {
+    return false;
+  }
+  return left.every((model, index) => {
+    var _a3, _b2, _c, _d2, _e;
+    return model.rawId === ((_a3 = right[index]) == null ? void 0 : _a3.rawId) && model.label === ((_b2 = right[index]) == null ? void 0 : _b2.label) && ((_c = model.description) != null ? _c : "") === ((_e = (_d2 = right[index]) == null ? void 0 : _d2.description) != null ? _e : "");
+  });
+}
+
+// src/providers/opencode/models.ts
+var OPENCODE_SYNTHETIC_MODEL_ID = "opencode";
+var OPENCODE_DEFAULT_THINKING_LEVEL = "default";
+var OPENCODE_MODEL_PREFIX = "opencode:";
+var OPENCODE_VARIANT_ASCENDING_ORDER = [
+  "none",
+  "minimal",
+  "low",
+  "medium",
+  "high",
+  "max",
+  "xhigh"
+];
+var OPENCODE_VARIANT_ASCENDING_RANK = new Map(
+  OPENCODE_VARIANT_ASCENDING_ORDER.map((value, index) => [value, index])
+);
+function isOpencodeModelSelectionId(model) {
+  return model === OPENCODE_SYNTHETIC_MODEL_ID || model.startsWith(OPENCODE_MODEL_PREFIX);
+}
+function encodeOpencodeModelId(rawModelId) {
+  const normalized = rawModelId.trim();
+  return normalized ? `${OPENCODE_MODEL_PREFIX}${normalized}` : OPENCODE_SYNTHETIC_MODEL_ID;
+}
+function decodeOpencodeModelId(model) {
+  if (!model.startsWith(OPENCODE_MODEL_PREFIX)) {
+    return null;
+  }
+  const rawModelId = model.slice(OPENCODE_MODEL_PREFIX.length).trim();
+  return rawModelId || null;
+}
+function normalizeOpencodeDiscoveredModels(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const normalized = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      continue;
+    }
+    const rawId = typeof entry.rawId === "string" ? entry.rawId.trim() : "";
+    const label = typeof entry.label === "string" ? entry.label.trim() : rawId;
+    const description = typeof entry.description === "string" ? entry.description.trim() : "";
+    if (!rawId || seen.has(rawId)) {
+      continue;
+    }
+    seen.add(rawId);
+    normalized.push({
+      ...description ? { description } : {},
+      label: label || rawId,
+      rawId
+    });
+  }
+  return normalized;
+}
+function resolveOpencodeBaseModelRawId(rawId, discoveredModels) {
+  const normalizedRawId = rawId.trim();
+  if (!normalizedRawId) {
+    return "";
+  }
+  const discoveredRawIds = discoveredModels instanceof Set ? discoveredModels : new Set(discoveredModels.map((model) => model.rawId));
+  const slashIndex = normalizedRawId.lastIndexOf("/");
+  if (slashIndex <= 0) {
+    return normalizedRawId;
+  }
+  const candidate = normalizedRawId.slice(0, slashIndex);
+  if (discoveredRawIds.has(candidate)) {
+    return candidate;
+  }
+  const variant = normalizedRawId.slice(slashIndex + 1).trim().toLowerCase();
+  return OPENCODE_VARIANT_ASCENDING_RANK.has(variant) ? candidate : normalizedRawId;
+}
+function extractOpencodeModelVariantValue(rawId, discoveredModels) {
+  const normalizedRawId = rawId.trim();
+  if (!normalizedRawId) {
+    return null;
+  }
+  const baseRawId = resolveOpencodeBaseModelRawId(normalizedRawId, discoveredModels);
+  if (baseRawId === normalizedRawId || baseRawId.length >= normalizedRawId.length) {
+    return null;
+  }
+  const variant = normalizedRawId.slice(baseRawId.length + 1).trim();
+  return variant || null;
+}
+function combineOpencodeRawModelSelection(baseRawId, thinkingLevel, discoveredModels) {
+  const normalizedBaseRawId = baseRawId == null ? void 0 : baseRawId.trim();
+  if (!normalizedBaseRawId) {
+    return null;
+  }
+  const variant = thinkingLevel == null ? void 0 : thinkingLevel.trim();
+  if (!variant || variant === OPENCODE_DEFAULT_THINKING_LEVEL) {
+    return normalizedBaseRawId;
+  }
+  const supportedVariants = new Set(
+    getOpencodeModelVariants(normalizedBaseRawId, discoveredModels).map((entry) => entry.value)
+  );
+  return supportedVariants.has(variant) ? `${normalizedBaseRawId}/${variant}` : normalizedBaseRawId;
+}
+function splitOpencodeModelLabel(label) {
+  const trimmed = label.trim();
+  const slashIndex = trimmed.indexOf("/");
+  if (slashIndex <= 0 || slashIndex >= trimmed.length - 1) {
+    return {
+      modelLabel: trimmed,
+      providerLabel: "Other"
+    };
+  }
+  return {
+    modelLabel: trimmed.slice(slashIndex + 1).trim(),
+    providerLabel: trimmed.slice(0, slashIndex).trim()
+  };
+}
+function buildOpencodeBaseModels(models) {
+  const discoveredRawIds = new Set(models.map((model) => model.rawId));
+  const discoveredByRawId = new Map(models.map((model) => [model.rawId, model]));
+  const grouped = /* @__PURE__ */ new Map();
+  for (const model of models) {
+    const baseRawId = resolveOpencodeBaseModelRawId(model.rawId, discoveredRawIds);
+    const existing = grouped.get(baseRawId);
+    if (existing) {
+      existing.push(model);
+    } else {
+      grouped.set(baseRawId, [model]);
+    }
+  }
+  return Array.from(grouped.entries()).map(([baseRawId, entries]) => {
+    var _a3, _b2;
+    const baseModel = (_a3 = discoveredByRawId.get(baseRawId)) != null ? _a3 : entries[0];
+    const variants = entries.flatMap((entry) => {
+      if (entry.rawId === baseRawId) {
+        return [];
+      }
+      const variant = extractOpencodeModelVariantValue(entry.rawId, discoveredRawIds);
+      if (!variant) {
+        return [];
+      }
+      return [{
+        ...entry.description ? { description: entry.description } : {},
+        label: formatOpencodeThinkingLevelLabel(variant),
+        value: variant
+      }];
+    });
+    return {
+      ...(baseModel == null ? void 0 : baseModel.description) ? { description: baseModel.description } : {},
+      label: (_b2 = baseModel == null ? void 0 : baseModel.label) != null ? _b2 : baseRawId,
+      rawId: baseRawId,
+      variants: dedupeOpencodeVariants(variants)
+    };
+  }).sort((left, right) => left.label.localeCompare(right.label));
+}
+function getOpencodeModelVariants(rawId, models) {
+  var _a3, _b2;
+  const baseRawId = resolveOpencodeBaseModelRawId(rawId, models);
+  return (_b2 = (_a3 = buildOpencodeBaseModels(models).find((model) => model.rawId === baseRawId)) == null ? void 0 : _a3.variants) != null ? _b2 : [];
+}
+function formatOpencodeThinkingLevelLabel(value) {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return "";
+  }
+  if (trimmed.toLowerCase() === "xhigh") {
+    return "XHigh";
+  }
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+function dedupeOpencodeVariants(variants) {
+  const unique = /* @__PURE__ */ new Map();
+  for (const variant of variants) {
+    if (!unique.has(variant.value)) {
+      unique.set(variant.value, variant);
+    }
+  }
+  return Array.from(unique.values()).sort((left, right) => compareOpencodeVariantValues(left.value, right.value));
+}
+function compareOpencodeVariantValues(left, right) {
+  const leftRank = OPENCODE_VARIANT_ASCENDING_RANK.get(left.toLowerCase());
+  const rightRank = OPENCODE_VARIANT_ASCENDING_RANK.get(right.toLowerCase());
+  if (leftRank !== void 0 && rightRank !== void 0) {
+    return leftRank - rightRank;
+  }
+  if (leftRank !== void 0) {
+    return -1;
+  }
+  if (rightRank !== void 0) {
+    return 1;
+  }
+  return left.localeCompare(right);
+}
+
+// src/providers/opencode/modes.ts
+var OPENCODE_BUILD_MODE_ID = "build";
+var OPENCODE_YOLO_MODE_ID = "claudian-yolo";
+var OPENCODE_SAFE_MODE_ID = "claudian-safe";
+var OPENCODE_PLAN_MODE_ID = "plan";
+var OPENCODE_FALLBACK_MODES = Object.freeze([
+  {
+    description: "The default agent. Executes tools based on configured permissions.",
+    id: OPENCODE_YOLO_MODE_ID,
+    name: "yolo"
+  },
+  {
+    description: "Safe mode. Asks before shell commands and file edits.",
+    id: OPENCODE_SAFE_MODE_ID,
+    name: "safe"
+  },
+  {
+    description: "Plan mode. Disallows all edit tools.",
+    id: OPENCODE_PLAN_MODE_ID,
+    name: OPENCODE_PLAN_MODE_ID
+  }
+]);
+var OPENCODE_MANAGED_MODE_IDS = /* @__PURE__ */ new Set([
+  OPENCODE_BUILD_MODE_ID,
+  ...OPENCODE_FALLBACK_MODES.map((mode) => mode.id)
+]);
+function normalizeOpencodeAvailableModes(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const normalized = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      continue;
+    }
+    const id = typeof entry.id === "string" ? entry.id.trim() : "";
+    const name = typeof entry.name === "string" ? entry.name.trim() : id;
+    const description = typeof entry.description === "string" ? entry.description.trim() : "";
+    if (!id || seen.has(id)) {
+      continue;
+    }
+    seen.add(id);
+    normalized.push({
+      ...description ? { description } : {},
+      id,
+      name: name || id
+    });
+  }
+  return normalized;
+}
+function getEffectiveOpencodeModes(modes) {
+  return modes.length > 0 ? modes : [...OPENCODE_FALLBACK_MODES];
+}
+function isManagedOpencodeModeId(value) {
+  return OPENCODE_MANAGED_MODE_IDS.has(value);
+}
+function getManagedOpencodeModes(modes) {
+  const effectiveModes = getEffectiveOpencodeModes(modes);
+  return OPENCODE_FALLBACK_MODES.map((fallbackMode) => {
+    var _a3;
+    return (_a3 = effectiveModes.find((mode) => mode.id === fallbackMode.id)) != null ? _a3 : fallbackMode;
+  });
+}
+function normalizeOpencodeSelectedMode(value) {
+  if (typeof value !== "string") {
+    return "";
+  }
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return "";
+  }
+  return trimmed;
+}
+function normalizeManagedOpencodeSelectedMode(value, modes = []) {
+  var _a3, _b2;
+  const normalized = normalizeOpencodeSelectedMode(value);
+  if (!normalized) {
+    return "";
+  }
+  const canonicalModeId = normalized === OPENCODE_BUILD_MODE_ID ? OPENCODE_YOLO_MODE_ID : normalized;
+  const managedModes = getManagedOpencodeModes(modes);
+  return managedModes.some((mode) => mode.id === canonicalModeId) ? canonicalModeId : (_b2 = (_a3 = managedModes[0]) == null ? void 0 : _a3.id) != null ? _b2 : "";
+}
+function resolveOpencodeModeForPermissionMode(permissionMode, modes = []) {
+  var _a3, _b2;
+  const managedModes = getManagedOpencodeModes(modes);
+  const managedModeIds = new Set(managedModes.map((mode) => mode.id));
+  if (permissionMode === "plan" && managedModeIds.has(OPENCODE_PLAN_MODE_ID)) {
+    return OPENCODE_PLAN_MODE_ID;
+  }
+  if (permissionMode === "normal" && managedModeIds.has(OPENCODE_SAFE_MODE_ID)) {
+    return OPENCODE_SAFE_MODE_ID;
+  }
+  if (managedModeIds.has(OPENCODE_YOLO_MODE_ID)) {
+    return OPENCODE_YOLO_MODE_ID;
+  }
+  return (_b2 = (_a3 = managedModes[0]) == null ? void 0 : _a3.id) != null ? _b2 : "";
+}
+function resolvePermissionModeForManagedOpencodeMode(modeId) {
+  if (modeId === OPENCODE_BUILD_MODE_ID || modeId === OPENCODE_YOLO_MODE_ID) {
+    return "yolo";
+  }
+  if (modeId === OPENCODE_SAFE_MODE_ID) {
+    return "normal";
+  }
+  if (modeId === OPENCODE_PLAN_MODE_ID) {
+    return "plan";
+  }
+  return null;
+}
+
+// src/providers/opencode/discoveryState.ts
+var OPENCODE_DISCOVERY_STATE = /* @__PURE__ */ Symbol("opencodeDiscoveryState");
+function ensureDiscoveryState(settings11) {
+  const bag = settings11;
+  const existing = bag[OPENCODE_DISCOVERY_STATE];
+  if (existing && typeof existing === "object" && !Array.isArray(existing)) {
+    return existing;
+  }
+  const next = {
+    availableModes: [],
+    discoveredModels: []
+  };
+  bag[OPENCODE_DISCOVERY_STATE] = next;
+  return next;
+}
+function cloneModes(modes) {
+  return modes.map((mode) => ({ ...mode }));
+}
+function cloneDiscoveredModels(models) {
+  return models.map((model) => ({ ...model }));
+}
+function getOpencodeDiscoveryState(settings11) {
+  const state = ensureDiscoveryState(settings11);
+  return {
+    availableModes: cloneModes(state.availableModes),
+    discoveredModels: cloneDiscoveredModels(state.discoveredModels)
+  };
+}
+function updateOpencodeDiscoveryState(settings11, updates) {
+  const state = ensureDiscoveryState(settings11);
+  const nextAvailableModes = "availableModes" in updates ? normalizeOpencodeAvailableModes(updates.availableModes) : state.availableModes;
+  const nextDiscoveredModels = "discoveredModels" in updates ? normalizeOpencodeDiscoveredModels(updates.discoveredModels) : state.discoveredModels;
+  const changed = !sameModes(state.availableModes, nextAvailableModes) || !sameDiscoveredModels(state.discoveredModels, nextDiscoveredModels);
+  if (!changed) {
+    return false;
+  }
+  state.availableModes = cloneModes(nextAvailableModes);
+  state.discoveredModels = cloneDiscoveredModels(nextDiscoveredModels);
+  return true;
+}
+function clearOpencodeDiscoveryState(settings11) {
+  const state = ensureDiscoveryState(settings11);
+  if (state.availableModes.length === 0 && state.discoveredModels.length === 0) {
+    return false;
+  }
+  state.availableModes = [];
+  state.discoveredModels = [];
+  return true;
+}
+function seedOpencodeDiscoveryStateFromLegacyConfig(settings11, legacyConfig) {
+  const state = ensureDiscoveryState(settings11);
+  const nextAvailableModes = state.availableModes.length > 0 ? state.availableModes : normalizeOpencodeAvailableModes(legacyConfig.availableModes);
+  const nextDiscoveredModels = state.discoveredModels.length > 0 ? state.discoveredModels : normalizeOpencodeDiscoveredModels(legacyConfig.discoveredModels);
+  return updateOpencodeDiscoveryState(settings11, {
+    availableModes: nextAvailableModes,
+    discoveredModels: nextDiscoveredModels
+  });
+}
+
+// src/providers/opencode/internal/providerProjection.ts
+function ensureProviderProjectionMap(settings11, key) {
+  const current = settings11[key];
+  if (current && typeof current === "object" && !Array.isArray(current)) {
+    return current;
+  }
+  const next = {};
+  settings11[key] = next;
+  return next;
+}
+
+// src/providers/opencode/settings.ts
+var OPENCODE_DEFAULT_ENVIRONMENT_VARIABLES = "OPENCODE_ENABLE_EXA=1";
+var DEFAULT_OPENCODE_PROVIDER_SETTINGS = Object.freeze({
+  cliPath: "",
+  cliPathsByHost: {},
+  enabled: false,
+  environmentHash: "",
+  environmentVariables: OPENCODE_DEFAULT_ENVIRONMENT_VARIABLES,
+  modelAliases: {},
+  preferredThinkingByModel: {},
+  selectedMode: "",
+  visibleModels: []
+});
 function normalizeHostnameCliPaths3(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     return {};
@@ -25843,86 +26281,219 @@ function normalizeHostnameCliPaths3(value) {
   }
   return result;
 }
-function normalizeStringArray2(value) {
+function normalizeOpencodeVisibleModels(value, discoveredModels = []) {
   if (!Array.isArray(value)) {
     return [];
   }
+  const normalized = [];
   const seen = /* @__PURE__ */ new Set();
-  const result = [];
   for (const entry of value) {
     if (typeof entry !== "string") {
       continue;
     }
-    const trimmed = entry.trim();
+    const trimmed = resolveOpencodeBaseModelRawId(entry.trim(), discoveredModels);
     if (!trimmed || seen.has(trimmed)) {
       continue;
     }
     seen.add(trimmed);
-    result.push(trimmed);
+    normalized.push(trimmed);
   }
-  return result;
+  return normalized;
 }
-var DEFAULT_OPENCODE_PROVIDER_SETTINGS = Object.freeze({
-  enabled: false,
-  cliPath: "",
-  cliPathsByHost: {},
-  agent: "",
-  customModels: "",
-  detectedModels: [],
-  visibleProviders: [],
-  environmentVariables: "",
-  environmentHash: ""
-});
-function getOpenCodeProviderSettings(settings11) {
-  var _a3, _b2, _c;
+function normalizeOpencodeModelAliases(value, discoveredModels = []) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return {};
+  }
+  const normalized = {};
+  for (const [rawId, alias] of Object.entries(value)) {
+    if (typeof alias !== "string") {
+      continue;
+    }
+    const normalizedRawId = resolveOpencodeBaseModelRawId(rawId.trim(), discoveredModels);
+    const normalizedAlias = alias.trim();
+    if (!normalizedRawId || !normalizedAlias) {
+      continue;
+    }
+    normalized[normalizedRawId] = normalizedAlias;
+  }
+  return normalized;
+}
+function normalizeOpencodePreferredThinkingByModel(value, discoveredModels = []) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return {};
+  }
+  const normalized = {};
+  for (const [rawId, thinkingLevel] of Object.entries(value)) {
+    if (typeof thinkingLevel !== "string") {
+      continue;
+    }
+    const normalizedRawId = resolveOpencodeBaseModelRawId(rawId.trim(), discoveredModels);
+    const normalizedThinkingLevel = thinkingLevel.trim();
+    if (!normalizedRawId || !normalizedThinkingLevel) {
+      continue;
+    }
+    normalized[normalizedRawId] = normalizedThinkingLevel;
+  }
+  return normalized;
+}
+function getOpencodeProviderSettings(settings11) {
+  var _a3, _b2, _c, _d2, _e;
   const config2 = getProviderConfig(settings11, "opencode");
+  seedOpencodeDiscoveryStateFromLegacyConfig(settings11, config2);
+  const discoveryState = getOpencodeDiscoveryState(settings11);
+  const availableModes = discoveryState.availableModes;
+  const discoveredModels = discoveryState.discoveredModels;
   return {
-    enabled: (_a3 = config2.enabled) != null ? _a3 : DEFAULT_OPENCODE_PROVIDER_SETTINGS.enabled,
-    cliPath: normalizeOptionalString2(config2.cliPath),
+    availableModes,
+    cliPath: (_a3 = config2.cliPath) != null ? _a3 : DEFAULT_OPENCODE_PROVIDER_SETTINGS.cliPath,
     cliPathsByHost: normalizeHostnameCliPaths3(config2.cliPathsByHost),
-    agent: normalizeOptionalString2(config2.agent),
-    customModels: normalizeOptionalString2(config2.customModels),
-    detectedModels: normalizeStringArray2(config2.detectedModels),
-    visibleProviders: normalizeStringArray2(config2.visibleProviders) || [],
-    environmentVariables: (_c = (_b2 = config2.environmentVariables) != null ? _b2 : getProviderEnvironmentVariables(settings11, "opencode")) != null ? _c : DEFAULT_OPENCODE_PROVIDER_SETTINGS.environmentVariables,
-    environmentHash: normalizeOptionalString2(config2.environmentHash)
+    discoveredModels,
+    enabled: (_b2 = config2.enabled) != null ? _b2 : DEFAULT_OPENCODE_PROVIDER_SETTINGS.enabled,
+    environmentHash: (_c = config2.environmentHash) != null ? _c : DEFAULT_OPENCODE_PROVIDER_SETTINGS.environmentHash,
+    environmentVariables: (_e = (_d2 = config2.environmentVariables) != null ? _d2 : getProviderEnvironmentVariables(settings11, "opencode")) != null ? _e : DEFAULT_OPENCODE_PROVIDER_SETTINGS.environmentVariables,
+    modelAliases: normalizeOpencodeModelAliases(config2.modelAliases, discoveredModels),
+    preferredThinkingByModel: normalizeOpencodePreferredThinkingByModel(
+      config2.preferredThinkingByModel,
+      discoveredModels
+    ),
+    selectedMode: normalizeManagedOpencodeSelectedMode(config2.selectedMode, availableModes),
+    visibleModels: normalizeOpencodeVisibleModels(config2.visibleModels, discoveredModels)
   };
 }
-function updateOpenCodeProviderSettings(settings11, updates) {
-  const current = getOpenCodeProviderSettings(settings11);
+function updateOpencodeProviderSettings(settings11, updates) {
+  var _a3, _b2, _c, _d2;
+  const current = getOpencodeProviderSettings(settings11);
   const hostnameKey = getHostnameKey();
-  const cliPathsByHost = "cliPathsByHost" in updates ? normalizeHostnameCliPaths3(updates.cliPathsByHost) : { ...current.cliPathsByHost };
+  if ("availableModes" in updates || "discoveredModels" in updates) {
+    updateOpencodeDiscoveryState(settings11, {
+      ...updates.availableModes !== void 0 ? { availableModes: updates.availableModes } : {},
+      ...updates.discoveredModels !== void 0 ? { discoveredModels: updates.discoveredModels } : {}
+    });
+  }
+  const discoveryState = getOpencodeDiscoveryState(settings11);
+  const nextAvailableModes = discoveryState.availableModes;
+  const nextDiscoveredModels = discoveryState.discoveredModels;
+  const nextSelectedMode = normalizeManagedOpencodeSelectedMode(
+    (_a3 = updates.selectedMode) != null ? _a3 : current.selectedMode,
+    nextAvailableModes
+  );
+  const nextVisibleModels = normalizeOpencodeVisibleModels(
+    (_b2 = updates.visibleModels) != null ? _b2 : current.visibleModels,
+    nextDiscoveredModels
+  );
+  const nextModelAliases = pruneModelAliasesToVisible(
+    normalizeOpencodeModelAliases(
+      (_c = updates.modelAliases) != null ? _c : current.modelAliases,
+      nextDiscoveredModels
+    ),
+    nextVisibleModels
+  );
+  const nextCliPathsByHost = "cliPathsByHost" in updates ? normalizeHostnameCliPaths3(updates.cliPathsByHost) : { ...current.cliPathsByHost };
+  let nextCliPath = "cliPathsByHost" in updates ? DEFAULT_OPENCODE_PROVIDER_SETTINGS.cliPath : current.cliPath.trim();
   if ("cliPath" in updates) {
-    const normalizedPath = normalizeOptionalString2(updates.cliPath);
-    if (normalizedPath) {
-      cliPathsByHost[hostnameKey] = normalizedPath;
+    const trimmedCliPath = typeof updates.cliPath === "string" ? updates.cliPath.trim() : "";
+    if (trimmedCliPath) {
+      nextCliPathsByHost[hostnameKey] = trimmedCliPath;
     } else {
-      delete cliPathsByHost[hostnameKey];
+      delete nextCliPathsByHost[hostnameKey];
     }
+    nextCliPath = DEFAULT_OPENCODE_PROVIDER_SETTINGS.cliPath;
   }
   const next = {
     ...current,
     ...updates,
-    cliPath: "cliPath" in updates ? normalizeOptionalString2(updates.cliPath) : current.cliPath,
-    cliPathsByHost,
-    agent: "agent" in updates ? normalizeOptionalString2(updates.agent) : current.agent,
-    customModels: "customModels" in updates ? normalizeOptionalString2(updates.customModels) : current.customModels,
-    detectedModels: "detectedModels" in updates ? normalizeStringArray2(updates.detectedModels) : current.detectedModels,
-    visibleProviders: "visibleProviders" in updates ? normalizeStringArray2(updates.visibleProviders) || [] : current.visibleProviders,
-    environmentHash: "environmentHash" in updates ? normalizeOptionalString2(updates.environmentHash) : current.environmentHash
+    availableModes: nextAvailableModes,
+    cliPath: nextCliPath,
+    cliPathsByHost: nextCliPathsByHost,
+    discoveredModels: nextDiscoveredModels,
+    modelAliases: nextModelAliases,
+    preferredThinkingByModel: normalizeOpencodePreferredThinkingByModel(
+      (_d2 = updates.preferredThinkingByModel) != null ? _d2 : current.preferredThinkingByModel,
+      nextDiscoveredModels
+    ),
+    selectedMode: nextSelectedMode,
+    visibleModels: nextVisibleModels
   };
+  if (updates.visibleModels !== void 0) {
+    retargetRemovedOpencodeSelections(settings11, next);
+  }
   setProviderConfig(settings11, "opencode", {
-    enabled: next.enabled,
     cliPath: next.cliPath,
     cliPathsByHost: next.cliPathsByHost,
-    agent: next.agent,
-    customModels: next.customModels,
-    detectedModels: next.detectedModels,
-    visibleProviders: next.visibleProviders,
+    enabled: next.enabled,
+    environmentHash: next.environmentHash,
     environmentVariables: next.environmentVariables,
-    environmentHash: next.environmentHash
+    modelAliases: next.modelAliases,
+    preferredThinkingByModel: next.preferredThinkingByModel,
+    selectedMode: next.selectedMode,
+    visibleModels: next.visibleModels
   });
   return next;
+}
+function hasLegacyOpencodeDiscoveryFields(settings11) {
+  const config2 = getProviderConfig(settings11, "opencode");
+  return "availableModes" in config2 || "discoveredModels" in config2;
+}
+function pruneModelAliasesToVisible(aliases, visibleModels) {
+  if (visibleModels.length === 0 || Object.keys(aliases).length === 0) {
+    return {};
+  }
+  const visibleSet = new Set(visibleModels);
+  const pruned = {};
+  for (const [rawId, alias] of Object.entries(aliases)) {
+    if (visibleSet.has(rawId)) {
+      pruned[rawId] = alias;
+    }
+  }
+  return pruned;
+}
+function retargetRemovedOpencodeSelections(settings11, next) {
+  var _a3;
+  if (next.visibleModels.length === 0) {
+    if (typeof settings11.titleGenerationModel === "string" && isOpencodeModelSelectionId(settings11.titleGenerationModel)) {
+      settings11.titleGenerationModel = "";
+    }
+    return;
+  }
+  const visibleSet = new Set(next.visibleModels);
+  const fallbackRawId = next.visibleModels[0];
+  const fallbackModelId = encodeOpencodeModelId(fallbackRawId);
+  const fallbackEffort = (_a3 = next.preferredThinkingByModel[fallbackRawId]) != null ? _a3 : OPENCODE_DEFAULT_THINKING_LEVEL;
+  const maybeRetargetModel = (value) => {
+    if (typeof value !== "string" || !isOpencodeModelSelectionId(value)) {
+      return null;
+    }
+    const rawModelId = decodeOpencodeModelId(value);
+    if (!rawModelId) {
+      return fallbackModelId;
+    }
+    const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, next.discoveredModels);
+    return visibleSet.has(baseRawId) ? null : fallbackModelId;
+  };
+  const savedProviderModel = ensureProviderProjectionMap(settings11, "savedProviderModel");
+  const nextSavedModel = maybeRetargetModel(savedProviderModel.opencode);
+  if (nextSavedModel) {
+    savedProviderModel.opencode = nextSavedModel;
+    ensureProviderProjectionMap(settings11, "savedProviderEffort").opencode = fallbackEffort;
+  }
+  const nextTopLevelModel = maybeRetargetModel(settings11.model);
+  if (nextTopLevelModel) {
+    settings11.model = nextTopLevelModel;
+    settings11.effortLevel = fallbackEffort;
+  }
+  const nextTitleGenerationModel = maybeRetargetModel(settings11.titleGenerationModel);
+  if (nextTitleGenerationModel) {
+    settings11.titleGenerationModel = nextTitleGenerationModel;
+  }
+}
+
+// src/providers/defaultProviderConfigs.ts
+function getBuiltInProviderDefaultConfigs() {
+  return {
+    claude: { ...DEFAULT_CLAUDE_PROVIDER_SETTINGS },
+    codex: { ...DEFAULT_CODEX_PROVIDER_SETTINGS },
+    opencode: { ...DEFAULT_OPENCODE_PROVIDER_SETTINGS }
+  };
 }
 
 // src/app/settings/defaultSettings.ts
@@ -25948,16 +26519,13 @@ var DEFAULT_CLAUDIAN_SETTINGS = {
     focusInputKey: "i"
   },
   locale: "en",
-  providerConfigs: {
-    claude: { ...DEFAULT_CLAUDE_PROVIDER_SETTINGS },
-    codex: { ...DEFAULT_CODEX_PROVIDER_SETTINGS },
-    opencode: { ...DEFAULT_OPENCODE_PROVIDER_SETTINGS }
-  },
+  providerConfigs: getBuiltInProviderDefaultConfigs(),
   settingsProvider: "claude",
   savedProviderModel: {},
   savedProviderEffort: {},
   savedProviderServiceTier: {},
   savedProviderThinkingBudget: {},
+  savedProviderPermissionMode: {},
   lastCustomModel: "",
   maxTabs: 3,
   tabBarPosition: "input",
@@ -25975,11 +26543,8 @@ var LEGACY_TOP_LEVEL_PROVIDER_FIELDS = [
   "codexCliPath",
   "codexCliPathsByHost",
   "codexReasoningSummary",
-  "opencodeCliPath",
-  "opencodeCliPathsByHost",
   "loadUserClaudeSettings",
   "codexEnabled",
-  "opencodeEnabled",
   "lastClaudeModel",
   "enableChrome",
   "enableBangBash",
@@ -26006,11 +26571,8 @@ function stripLegacyFields(settings11) {
     codexCliPath: _codexCliPath,
     codexCliPathsByHost: _codexCliPathsByHost,
     codexReasoningSummary: _codexReasoningSummary,
-    opencodeCliPath: _opencodeCliPath,
-    opencodeCliPathsByHost: _opencodeCliPathsByHost,
     loadUserClaudeSettings: _loadUserClaudeSettings,
     codexEnabled: _codexEnabled,
-    opencodeEnabled: _opencodeEnabled,
     lastClaudeModel: _lastClaudeModel,
     enableChrome: _enableChrome,
     enableBangBash: _enableBangBash,
@@ -26134,10 +26696,6 @@ var ClaudianSettingsStorage = class {
     updateCodexProviderSettings(
       merged,
       getCodexProviderSettings(legacyProviderSettings)
-    );
-    updateOpenCodeProviderSettings(
-      merged,
-      getOpenCodeProviderSettings(legacyProviderSettings)
     );
     if (settingsPath !== CLAUDIAN_SETTINGS_PATH || (hasLegacyTopLevelProviderFields(stored) || "show1MModel" in stored || "slashCommands" in stored || "hiddenSlashCommands" in stored || "activeConversationId" in stored || "allowExternalAccess" in stored || "allowedExportPaths" in stored || "enableBlocklist" in stored || "blockedCommands" in stored || JSON.stringify(envSnippets) !== JSON.stringify((_a3 = stored.envSnippets) != null ? _a3 : []))) {
       await this.save(merged);
@@ -26351,39 +26909,39 @@ var VaultFileAdapter = class {
     this.app = app;
     this.writeQueue = Promise.resolve();
   }
-  async exists(path21) {
-    return this.app.vault.adapter.exists(path21);
+  async exists(path27) {
+    return this.app.vault.adapter.exists(path27);
   }
-  async read(path21) {
-    return this.app.vault.adapter.read(path21);
+  async read(path27) {
+    return this.app.vault.adapter.read(path27);
   }
-  async write(path21, content) {
-    await this.ensureParentFolder(path21);
-    await this.app.vault.adapter.write(path21, content);
+  async write(path27, content) {
+    await this.ensureParentFolder(path27);
+    await this.app.vault.adapter.write(path27, content);
   }
-  async append(path21, content) {
-    await this.ensureParentFolder(path21);
+  async append(path27, content) {
+    await this.ensureParentFolder(path27);
     this.writeQueue = this.writeQueue.then(async () => {
-      if (await this.exists(path21)) {
-        const existing = await this.read(path21);
-        await this.app.vault.adapter.write(path21, existing + content);
+      if (await this.exists(path27)) {
+        const existing = await this.read(path27);
+        await this.app.vault.adapter.write(path27, existing + content);
       } else {
-        await this.app.vault.adapter.write(path21, content);
+        await this.app.vault.adapter.write(path27, content);
       }
     }).catch(() => {
     });
     await this.writeQueue;
   }
-  async delete(path21) {
-    if (await this.exists(path21)) {
-      await this.app.vault.adapter.remove(path21);
+  async delete(path27) {
+    if (await this.exists(path27)) {
+      await this.app.vault.adapter.remove(path27);
     }
   }
   /** Fails silently if non-empty or missing. */
-  async deleteFolder(path21) {
+  async deleteFolder(path27) {
     try {
-      if (await this.exists(path21)) {
-        await this.app.vault.adapter.rmdir(path21, false);
+      if (await this.exists(path27)) {
+        await this.app.vault.adapter.rmdir(path27, false);
       }
     } catch (e2) {
     }
@@ -26424,9 +26982,9 @@ var VaultFileAdapter = class {
     }
   }
   /** Ensure a folder exists, creating it and parent folders if needed. */
-  async ensureFolder(path21) {
-    if (await this.exists(path21)) return;
-    const parts = path21.split("/").filter(Boolean);
+  async ensureFolder(path27) {
+    if (await this.exists(path27)) return;
+    const parts = path27.split("/").filter(Boolean);
     let current = "";
     for (const part of parts) {
       current = current ? `${current}/${part}` : part;
@@ -26439,9 +26997,9 @@ var VaultFileAdapter = class {
   async rename(oldPath, newPath) {
     await this.app.vault.adapter.rename(oldPath, newPath);
   }
-  async stat(path21) {
+  async stat(path27) {
     try {
-      const stat = await this.app.vault.adapter.stat(path21);
+      const stat = await this.app.vault.adapter.stat(path27);
       if (!stat) return null;
       return { mtime: stat.mtime, size: stat.size };
     } catch (e2) {
@@ -26715,7 +27273,7 @@ var CCSettingsStorage = class {
 };
 
 // src/core/types/chat.ts
-var VIEW_TYPE_CLAUDIAN = "claudian-studio-view";
+var VIEW_TYPE_CLAUDIAN = "claudian-view";
 
 // src/core/types/mcp.ts
 function getMcpServerType(config2) {
@@ -27042,7 +27600,8 @@ var StorageService = class {
       }
       validatedTabs.push({
         tabId: tabObj.tabId,
-        conversationId: typeof tabObj.conversationId === "string" ? tabObj.conversationId : null
+        conversationId: typeof tabObj.conversationId === "string" ? tabObj.conversationId : null,
+        ...typeof tabObj.draftModel === "string" ? { draftModel: tabObj.draftModel } : {}
       });
     }
     const activeTabId = typeof state.activeTabId === "string" ? state.activeTabId : null;
@@ -27063,7 +27622,7 @@ var StorageService = class {
 };
 
 // src/providers/claude/ui/ClaudeSettingsTab.ts
-var fs8 = __toESM(require("fs"));
+var fs9 = __toESM(require("fs"));
 var import_obsidian13 = require("obsidian");
 
 // src/core/providers/ProviderSettingsCoordinator.ts
@@ -27071,7 +27630,8 @@ var PROJECTION_KEYS = /* @__PURE__ */ new Set([
   "model",
   "effortLevel",
   "serviceTier",
-  "thinkingBudget"
+  "thinkingBudget",
+  "permissionMode"
 ]);
 function getSettingsProviderId(settings11) {
   return ProviderRegistry.resolveSettingsProviderId(settings11);
@@ -27091,8 +27651,15 @@ function cloneProviderSettings(settings11) {
     savedProviderModel: { ...settings11.savedProviderModel },
     savedProviderEffort: { ...settings11.savedProviderEffort },
     savedProviderServiceTier: { ...settings11.savedProviderServiceTier },
-    savedProviderThinkingBudget: { ...settings11.savedProviderThinkingBudget }
+    savedProviderThinkingBudget: { ...settings11.savedProviderThinkingBudget },
+    savedProviderPermissionMode: { ...settings11.savedProviderPermissionMode }
   };
+}
+function normalizeToggleValue(value, allowedValues) {
+  if (typeof value !== "string") {
+    return void 0;
+  }
+  return allowedValues.has(value) ? value : void 0;
 }
 function mergeProviderSettings(target, source) {
   for (const [key, value] of Object.entries(source)) {
@@ -27102,14 +27669,31 @@ function mergeProviderSettings(target, source) {
     target[key] = value;
   }
 }
-function normalizeReasoningValue(uiConfig, model, value) {
-  const allowedValues = new Set(uiConfig.getReasoningOptions(model).map((option) => option.value));
+function normalizeReasoningValue(uiConfig, settings11, model, value) {
+  const allowedValues = new Set(uiConfig.getReasoningOptions(model, settings11).map((option) => option.value));
   if (typeof value === "string" && allowedValues.has(value)) {
     return value;
   }
-  return uiConfig.getDefaultReasoningValue(model);
+  return uiConfig.getDefaultReasoningValue(model, settings11);
+}
+function normalizeProviderModel(uiConfig, settings11, model) {
+  if (!model) {
+    return void 0;
+  }
+  return uiConfig.normalizeModelVariant(model, settings11);
 }
 var ProviderSettingsCoordinator = class {
+  static handleEnvironmentChange(settings11, providerIds) {
+    var _a3;
+    let anyChanged = false;
+    for (const providerId of providerIds) {
+      const reconciler = ProviderRegistry.getSettingsReconciler(providerId);
+      if ((_a3 = reconciler.handleEnvironmentChange) == null ? void 0 : _a3.call(reconciler, settings11)) {
+        anyChanged = true;
+      }
+    }
+    return anyChanged;
+  }
   static reconcileTitleGenerationModelSelection(settings11) {
     const currentModel = typeof settings11.titleGenerationModel === "string" ? settings11.titleGenerationModel : "";
     if (!currentModel) {
@@ -27151,84 +27735,111 @@ var ProviderSettingsCoordinator = class {
     const savedEffort = ensureProjectionMap(settings11, "savedProviderEffort");
     const savedServiceTier = ensureProjectionMap(settings11, "savedProviderServiceTier");
     const savedBudget = ensureProjectionMap(settings11, "savedProviderThinkingBudget");
-    if (typeof settings11.model === "string") {
-      savedModel[providerId] = settings11.model;
+    const savedPermissionMode = ensureProjectionMap(settings11, "savedProviderPermissionMode");
+    const uiConfig = ProviderRegistry.getChatUIConfig(providerId);
+    const normalizedModel = normalizeProviderModel(
+      uiConfig,
+      settings11,
+      typeof settings11.model === "string" ? settings11.model : void 0
+    );
+    const projectedSettings = normalizedModel && normalizedModel !== settings11.model ? { ...settings11, model: normalizedModel } : settings11;
+    if (normalizedModel) {
+      savedModel[providerId] = normalizedModel;
     }
     if (typeof settings11.effortLevel === "string") {
       savedEffort[providerId] = settings11.effortLevel;
     }
-    const serviceTierToggle = (_c = (_b2 = (_a3 = ProviderRegistry.getChatUIConfig(providerId)).getServiceTierToggle) == null ? void 0 : _b2.call(_a3, settings11)) != null ? _c : null;
+    const serviceTierToggle = (_b2 = (_a3 = uiConfig.getServiceTierToggle) == null ? void 0 : _a3.call(uiConfig, projectedSettings)) != null ? _b2 : null;
     if (serviceTierToggle && typeof settings11.serviceTier === "string") {
       savedServiceTier[providerId] = settings11.serviceTier;
     }
     if (typeof settings11.thinkingBudget === "string") {
       savedBudget[providerId] = settings11.thinkingBudget;
     }
+    if (typeof settings11.permissionMode === "string" && ((_c = uiConfig.getPermissionModeToggle) == null ? void 0 : _c.call(uiConfig))) {
+      savedPermissionMode[providerId] = settings11.permissionMode;
+    }
   }
   static projectProviderState(settings11, providerId) {
-    var _a3, _b2, _c, _d2, _e;
+    var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l;
     const uiConfig = ProviderRegistry.getChatUIConfig(providerId);
     const savedModel = settings11.savedProviderModel;
     const savedEffort = settings11.savedProviderEffort;
     const savedServiceTier = settings11.savedProviderServiceTier;
     const savedBudget = settings11.savedProviderThinkingBudget;
-    const currentModel = typeof settings11.model === "string" ? settings11.model : "";
+    const savedPermissionMode = settings11.savedProviderPermissionMode;
+    const shouldPreferCurrentProjection = providerId === getSettingsProviderId(settings11);
+    const currentModelRaw = typeof settings11.model === "string" ? settings11.model : "";
+    const currentModel = shouldPreferCurrentProjection ? (_a3 = normalizeProviderModel(uiConfig, settings11, currentModelRaw)) != null ? _a3 : "" : currentModelRaw;
     const currentEffort = typeof settings11.effortLevel === "string" ? settings11.effortLevel : void 0;
     const currentServiceTier = typeof settings11.serviceTier === "string" ? settings11.serviceTier : void 0;
     const currentBudget = typeof settings11.thinkingBudget === "string" ? settings11.thinkingBudget : void 0;
     const modelOptions = uiConfig.getModelOptions(settings11);
-    const shouldPreferCurrentProjection = providerId === getSettingsProviderId(settings11);
     const isDefaultModelOfAnotherProvider = currentModel.length > 0 && ProviderRegistry.getRegisteredProviderIds().filter((id) => id !== providerId).some((id) => ProviderRegistry.getChatUIConfig(id).isDefaultModel(currentModel));
     const canReuseCurrentModel = currentModel.length > 0 && !isDefaultModelOfAnotherProvider && (shouldPreferCurrentProjection || modelOptions.some((option) => option.value === currentModel));
-    const fallbackModel = canReuseCurrentModel ? currentModel : (_b2 = (_a3 = modelOptions[0]) == null ? void 0 : _a3.value) != null ? _b2 : currentModel;
-    const savedModelValue = savedModel == null ? void 0 : savedModel[providerId];
+    const fallbackModel = canReuseCurrentModel ? currentModel : (_c = (_b2 = modelOptions[0]) == null ? void 0 : _b2.value) != null ? _c : currentModel;
+    const savedModelValue = normalizeProviderModel(uiConfig, settings11, savedModel == null ? void 0 : savedModel[providerId]);
     const isSavedModelValid = savedModelValue !== void 0 && modelOptions.some((option) => option.value === savedModelValue);
-    const model = (_c = isSavedModelValid ? savedModelValue : void 0) != null ? _c : fallbackModel;
+    const model = (_d2 = isSavedModelValid ? savedModelValue : void 0) != null ? _d2 : fallbackModel;
     const canReuseCurrentProjection = canReuseCurrentModel && model === currentModel;
     if (model) {
       settings11.model = model;
       uiConfig.applyModelDefaults(model, settings11);
     }
-    const serviceTierToggle = (_e = (_d2 = uiConfig.getServiceTierToggle) == null ? void 0 : _d2.call(uiConfig, {
+    const serviceTierToggle = (_f = (_e = uiConfig.getServiceTierToggle) == null ? void 0 : _e.call(uiConfig, {
       ...settings11,
       ...model ? { model } : {}
-    })) != null ? _e : null;
+    })) != null ? _f : null;
+    const isAdaptive = Boolean(model) && uiConfig.isAdaptiveReasoningModel(model, settings11);
     if ((savedEffort == null ? void 0 : savedEffort[providerId]) !== void 0) {
       settings11.effortLevel = savedEffort[providerId];
     } else if (canReuseCurrentProjection && currentEffort !== void 0) {
       settings11.effortLevel = currentEffort;
-    } else if (model && uiConfig.isAdaptiveReasoningModel(model)) {
-      settings11.effortLevel = uiConfig.getDefaultReasoningValue(model);
+    } else if (isAdaptive) {
+      settings11.effortLevel = uiConfig.getDefaultReasoningValue(model, settings11);
     }
-    if (model && uiConfig.isAdaptiveReasoningModel(model)) {
-      settings11.effortLevel = normalizeReasoningValue(uiConfig, model, settings11.effortLevel);
+    if (isAdaptive) {
+      settings11.effortLevel = normalizeReasoningValue(uiConfig, settings11, model, settings11.effortLevel);
     }
-    if (serviceTierToggle) {
-      if ((savedServiceTier == null ? void 0 : savedServiceTier[providerId]) !== void 0) {
-        settings11.serviceTier = savedServiceTier[providerId];
-      } else if (canReuseCurrentProjection && currentServiceTier !== void 0) {
-        settings11.serviceTier = currentServiceTier;
-      } else {
-        settings11.serviceTier = serviceTierToggle.inactiveValue;
-      }
+    if ((savedServiceTier == null ? void 0 : savedServiceTier[providerId]) !== void 0) {
+      settings11.serviceTier = savedServiceTier[providerId];
+    } else if (canReuseCurrentProjection && currentServiceTier !== void 0) {
+      settings11.serviceTier = currentServiceTier;
     } else {
-      if ((savedServiceTier == null ? void 0 : savedServiceTier[providerId]) !== void 0) {
-        settings11.serviceTier = savedServiceTier[providerId];
-      } else if (canReuseCurrentProjection && currentServiceTier !== void 0) {
-        settings11.serviceTier = currentServiceTier;
-      } else {
-        settings11.serviceTier = "default";
-      }
+      settings11.serviceTier = (_g = serviceTierToggle == null ? void 0 : serviceTierToggle.inactiveValue) != null ? _g : "default";
     }
+    const usesBudget = Boolean(model) && !isAdaptive;
     if ((savedBudget == null ? void 0 : savedBudget[providerId]) !== void 0) {
       settings11.thinkingBudget = savedBudget[providerId];
     } else if (canReuseCurrentProjection && currentBudget !== void 0) {
       settings11.thinkingBudget = currentBudget;
-    } else if (model && !uiConfig.isAdaptiveReasoningModel(model)) {
-      settings11.thinkingBudget = uiConfig.getDefaultReasoningValue(model);
+    } else if (usesBudget) {
+      settings11.thinkingBudget = uiConfig.getDefaultReasoningValue(model, settings11);
     }
-    if (model && !uiConfig.isAdaptiveReasoningModel(model)) {
-      settings11.thinkingBudget = normalizeReasoningValue(uiConfig, model, settings11.thinkingBudget);
+    if (usesBudget) {
+      settings11.thinkingBudget = normalizeReasoningValue(uiConfig, settings11, model, settings11.thinkingBudget);
+    }
+    const permissionToggle = (_i = (_h = uiConfig.getPermissionModeToggle) == null ? void 0 : _h.call(uiConfig)) != null ? _i : null;
+    if (!permissionToggle) {
+      return;
+    }
+    const allowedPermissionModes = /* @__PURE__ */ new Set([
+      permissionToggle.inactiveValue,
+      permissionToggle.activeValue,
+      ...permissionToggle.planValue ? [permissionToggle.planValue] : []
+    ]);
+    const currentPermissionMode = normalizeToggleValue(settings11.permissionMode, allowedPermissionModes);
+    const derivedPermissionMode = normalizeToggleValue(
+      (_j2 = uiConfig.resolvePermissionMode) == null ? void 0 : _j2.call(uiConfig, settings11),
+      allowedPermissionModes
+    );
+    const savedPermissionModeValue = normalizeToggleValue(
+      savedPermissionMode == null ? void 0 : savedPermissionMode[providerId],
+      allowedPermissionModes
+    );
+    const projectedPermissionMode = (_l = (_k = savedPermissionModeValue != null ? savedPermissionModeValue : derivedPermissionMode) != null ? _k : shouldPreferCurrentProjection ? currentPermissionMode : void 0) != null ? _l : currentPermissionMode;
+    if (projectedPermissionMode !== void 0) {
+      settings11.permissionMode = projectedPermissionMode;
     }
   }
   /** Each provider's reconciler only processes its own conversations. */
@@ -27463,8 +28074,8 @@ var settings = {
     desc: "Verwalte Vault-Befehle und -F\xE4higkeiten in .claude/commands/ und .claude/skills/. Ausgel\xF6st durch /Name."
   },
   hiddenSlashCommands: {
-    name: "Ausgeblendete Befehle",
-    desc: "Bestimmte Schr\xE4gstrich-Befehle aus dem Dropdown ausblenden. N\xFCtzlich, um Claude Code-Befehle auszublenden, die f\xFCr Claudian nicht relevant sind. Gib Befehlsnamen ohne f\xFChrenden Schr\xE4gstrich ein, einen pro Zeile.",
+    name: "Ausgeblendete Befehle und F\xE4higkeiten",
+    desc: "Bestimmte Befehle und F\xE4higkeiten aus dem Dropdown ausblenden. N\xFCtzlich, um Claude Code-Eintr\xE4ge auszublenden, die f\xFCr Claudian nicht relevant sind. Gib Namen ohne f\xFChrenden Schr\xE4gstrich ein, einen pro Zeile.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -27776,8 +28387,8 @@ var settings2 = {
     desc: "Manage vault-level commands and skills stored in .claude/commands/ and .claude/skills/. Triggered by /name."
   },
   hiddenSlashCommands: {
-    name: "Hidden Commands",
-    desc: "Hide specific slash commands from the dropdown. Useful for hiding Claude Code commands that are not relevant to Claudian. Enter command names without the leading slash, one per line.",
+    name: "Hidden Commands and Skills",
+    desc: "Hide specific commands and skills from the dropdown. Useful for hiding Claude Code entries that are not relevant to Claudian. Enter names without the leading slash, one per line.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -28089,8 +28700,8 @@ var settings3 = {
     desc: "Administra comandos y habilidades a nivel de vault almacenados en .claude/commands/ y .claude/skills/. Activados por /nombre."
   },
   hiddenSlashCommands: {
-    name: "Comandos ocultos",
-    desc: "Oculta comandos slash espec\xEDficos del men\xFA desplegable. \xDAtil para ocultar comandos de Claude Code que no son relevantes para Claudian. Ingresa nombres de comandos sin la barra inicial, uno por l\xEDnea.",
+    name: "Comandos y habilidades ocultos",
+    desc: "Oculta comandos y habilidades espec\xEDficos del men\xFA desplegable. \xDAtil para ocultar entradas de Claude Code que no son relevantes para Claudian. Ingresa los nombres sin la barra inicial, uno por l\xEDnea.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -28402,8 +29013,8 @@ var settings4 = {
     desc: "G\xE9rez les commandes et comp\xE9tences au niveau du vault stock\xE9es dans .claude/commands/ et .claude/skills/. D\xE9clench\xE9es par /nom."
   },
   hiddenSlashCommands: {
-    name: "Commandes masqu\xE9es",
-    desc: "Masquer des commandes slash sp\xE9cifiques du menu d\xE9roulant. Utile pour masquer les commandes Claude Code qui ne sont pas pertinentes pour Claudian. Entrez les noms de commandes sans le slash initial, un par ligne.",
+    name: "Commandes et comp\xE9tences masqu\xE9es",
+    desc: "Masquez des commandes et comp\xE9tences sp\xE9cifiques du menu d\xE9roulant. Utile pour masquer les entr\xE9es Claude Code qui ne sont pas pertinentes pour Claudian. Saisissez les noms sans le slash initial, un par ligne.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -28715,8 +29326,8 @@ var settings5 = {
     desc: ".claude/commands/ \u3068 .claude/skills/ \u306B\u4FDD\u5B58\u3055\u308C\u305F Vault \u30EC\u30D9\u30EB\u306E\u30B3\u30DE\u30F3\u30C9\u3068\u30B9\u30AD\u30EB\u3092\u7BA1\u7406\u3057\u307E\u3059\u3002/\u540D\u524D \u3067\u30C8\u30EA\u30AC\u30FC\u3055\u308C\u307E\u3059\u3002"
   },
   hiddenSlashCommands: {
-    name: "\u975E\u8868\u793A\u30B3\u30DE\u30F3\u30C9",
-    desc: "\u30C9\u30ED\u30C3\u30D7\u30C0\u30A6\u30F3\u304B\u3089\u7279\u5B9A\u306E\u30B9\u30E9\u30C3\u30B7\u30E5\u30B3\u30DE\u30F3\u30C9\u3092\u975E\u8868\u793A\u306B\u3057\u307E\u3059\u3002Claudian \u306B\u95A2\u4FC2\u306E\u306A\u3044 Claude Code \u30B3\u30DE\u30F3\u30C9\u3092\u975E\u8868\u793A\u306B\u3059\u308B\u306E\u306B\u4FBF\u5229\u3067\u3059\u3002\u5148\u982D\u306E\u30B9\u30E9\u30C3\u30B7\u30E5\u306A\u3057\u3067\u30B3\u30DE\u30F3\u30C9\u540D\u30921\u884C\u306B1\u3064\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    name: "\u975E\u8868\u793A\u306E\u30B3\u30DE\u30F3\u30C9\u3068\u30B9\u30AD\u30EB",
+    desc: "\u30C9\u30ED\u30C3\u30D7\u30C0\u30A6\u30F3\u304B\u3089\u7279\u5B9A\u306E\u30B3\u30DE\u30F3\u30C9\u3068\u30B9\u30AD\u30EB\u3092\u975E\u8868\u793A\u306B\u3057\u307E\u3059\u3002Claudian \u306B\u95A2\u4FC2\u306E\u306A\u3044 Claude Code \u306E\u9805\u76EE\u3092\u96A0\u3059\u306E\u306B\u4FBF\u5229\u3067\u3059\u3002\u5148\u982D\u306E\u30B9\u30E9\u30C3\u30B7\u30E5\u306A\u3057\u3067\u540D\u524D\u30921\u884C\u306B1\u3064\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -29028,8 +29639,8 @@ var settings6 = {
     desc: ".claude/commands/ \uBC0F .claude/skills/\uC5D0 \uC800\uC7A5\uB41C Vault \uC218\uC900\uC758 \uBA85\uB839\uC5B4\uC640 \uC2A4\uD0AC\uC744 \uAD00\uB9AC\uD569\uB2C8\uB2E4. /\uC774\uB984\uC73C\uB85C \uD2B8\uB9AC\uAC70\uB429\uB2C8\uB2E4."
   },
   hiddenSlashCommands: {
-    name: "\uC228\uACA8\uC9C4 \uBA85\uB839\uC5B4",
-    desc: "\uB4DC\uB86D\uB2E4\uC6B4\uC5D0\uC11C \uD2B9\uC815 \uC2AC\uB798\uC2DC \uBA85\uB839\uC5B4\uB97C \uC228\uAE41\uB2C8\uB2E4. Claudian\uACFC \uAD00\uB828 \uC5C6\uB294 Claude Code \uBA85\uB839\uC5B4\uB97C \uC228\uAE30\uB294 \uB370 \uC720\uC6A9\uD569\uB2C8\uB2E4. \uC55E\uC758 \uC2AC\uB798\uC2DC \uC5C6\uC774 \uD55C \uC904\uC5D0 \uD558\uB098\uC529 \uBA85\uB839\uC5B4 \uC774\uB984\uC744 \uC785\uB825\uD558\uC138\uC694.",
+    name: "\uC228\uACA8\uC9C4 \uBA85\uB839\uC5B4\uC640 \uC2A4\uD0AC",
+    desc: "\uB4DC\uB86D\uB2E4\uC6B4\uC5D0\uC11C \uD2B9\uC815 \uBA85\uB839\uC5B4\uC640 \uC2A4\uD0AC\uC744 \uC228\uAE41\uB2C8\uB2E4. Claudian\uACFC \uAD00\uB828 \uC5C6\uB294 Claude Code \uD56D\uBAA9\uC744 \uC228\uAE30\uB294 \uB370 \uC720\uC6A9\uD569\uB2C8\uB2E4. \uC55E\uC758 \uC2AC\uB798\uC2DC \uC5C6\uC774 \uC774\uB984\uC744 \uD55C \uC904\uC5D0 \uD558\uB098\uC529 \uC785\uB825\uD558\uC138\uC694.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -29341,8 +29952,8 @@ var settings7 = {
     desc: "Gerencie comandos e habilidades a n\xEDvel de vault armazenados em .claude/commands/ e .claude/skills/. Acionados por /nome."
   },
   hiddenSlashCommands: {
-    name: "Comandos ocultos",
-    desc: "Ocultar comandos slash espec\xEDficos do menu suspenso. \xDAtil para ocultar comandos do Claude Code que n\xE3o s\xE3o relevantes para o Claudian. Digite os nomes dos comandos sem a barra inicial, um por linha.",
+    name: "Comandos e habilidades ocultos",
+    desc: "Oculta comandos e habilidades espec\xEDficos do menu suspenso. \xDAtil para ocultar entradas do Claude Code que n\xE3o s\xE3o relevantes para o Claudian. Digite os nomes sem a barra inicial, um por linha.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -29654,8 +30265,8 @@ var settings8 = {
     desc: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u0430\u043C\u0438 \u0438 \u043D\u0430\u0432\u044B\u043A\u0430\u043C\u0438 \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430, \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u043C\u0438 \u0432 .claude/commands/ \u0438 .claude/skills/. \u0417\u0430\u043F\u0443\u0441\u043A\u0430\u044E\u0442\u0441\u044F \u0447\u0435\u0440\u0435\u0437 /\u0438\u043C\u044F."
   },
   hiddenSlashCommands: {
-    name: "\u0421\u043A\u0440\u044B\u0442\u044B\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u044B",
-    desc: "\u0421\u043A\u0440\u044B\u0442\u044C \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0451\u043D\u043D\u044B\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0441\u043E \u0441\u043B\u044D\u0448\u0435\u043C \u0438\u0437 \u0432\u044B\u043F\u0430\u0434\u0430\u044E\u0449\u0435\u0433\u043E \u0441\u043F\u0438\u0441\u043A\u0430. \u041F\u043E\u043B\u0435\u0437\u043D\u043E \u0434\u043B\u044F \u0441\u043A\u0440\u044B\u0442\u0438\u044F \u043A\u043E\u043C\u0430\u043D\u0434 Claude Code, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043D\u0435 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u044B \u0434\u043B\u044F Claudian. \u0412\u0432\u043E\u0434\u0438\u0442\u0435 \u0438\u043C\u0435\u043D\u0430 \u043A\u043E\u043C\u0430\u043D\u0434 \u0431\u0435\u0437 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0433\u043E \u0441\u043B\u044D\u0448\u0430, \u043F\u043E \u043E\u0434\u043D\u043E\u0439 \u043D\u0430 \u0441\u0442\u0440\u043E\u043A\u0443.",
+    name: "\u0421\u043A\u0440\u044B\u0442\u044B\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0438 \u043D\u0430\u0432\u044B\u043A\u0438",
+    desc: "\u0421\u043A\u0440\u044B\u0442\u044C \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0451\u043D\u043D\u044B\u0435 \u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0438 \u043D\u0430\u0432\u044B\u043A\u0438 \u0438\u0437 \u0432\u044B\u043F\u0430\u0434\u0430\u044E\u0449\u0435\u0433\u043E \u0441\u043F\u0438\u0441\u043A\u0430. \u041F\u043E\u043B\u0435\u0437\u043D\u043E \u0434\u043B\u044F \u0441\u043A\u0440\u044B\u0442\u0438\u044F \u0437\u0430\u043F\u0438\u0441\u0435\u0439 Claude Code, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043D\u0435 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u044B \u0434\u043B\u044F Claudian. \u0412\u0432\u043E\u0434\u0438\u0442\u0435 \u0438\u043C\u0435\u043D\u0430 \u0431\u0435\u0437 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0433\u043E \u0441\u043B\u044D\u0448\u0430, \u043F\u043E \u043E\u0434\u043D\u043E\u043C\u0443 \u043D\u0430 \u0441\u0442\u0440\u043E\u043A\u0443.",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -29967,8 +30578,8 @@ var settings9 = {
     desc: "\u7BA1\u7406\u5B58\u50A8\u5728 .claude/commands/ \u548C .claude/skills/ \u4E2D\u7684 Vault \u7EA7\u547D\u4EE4\u4E0E\u6280\u80FD\u3002\u7531 /\u540D\u79F0 \u89E6\u53D1\u3002"
   },
   hiddenSlashCommands: {
-    name: "\u9690\u85CF\u547D\u4EE4",
-    desc: "\u4ECE\u4E0B\u62C9\u83DC\u5355\u4E2D\u9690\u85CF\u7279\u5B9A\u7684\u659C\u6760\u547D\u4EE4\u3002\u9002\u7528\u4E8E\u9690\u85CF\u4E0E Claudian \u65E0\u5173\u7684 Claude Code \u547D\u4EE4\u3002\u6BCF\u884C\u8F93\u5165\u4E00\u4E2A\u547D\u4EE4\u540D\u79F0\uFF0C\u65E0\u9700\u524D\u5BFC\u659C\u6760\u3002",
+    name: "\u9690\u85CF\u547D\u4EE4\u4E0E\u6280\u80FD",
+    desc: "\u4ECE\u4E0B\u62C9\u83DC\u5355\u4E2D\u9690\u85CF\u7279\u5B9A\u7684\u547D\u4EE4\u4E0E\u6280\u80FD\u3002\u9002\u7528\u4E8E\u9690\u85CF\u4E0E Claudian \u65E0\u5173\u7684 Claude Code \u6761\u76EE\u3002\u6BCF\u884C\u8F93\u5165\u4E00\u4E2A\u540D\u79F0\uFF0C\u65E0\u9700\u524D\u5BFC\u659C\u6760\u3002",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -30280,8 +30891,8 @@ var settings10 = {
     desc: "\u7BA1\u7406\u5132\u5B58\u5728 .claude/commands/ \u548C .claude/skills/ \u4E2D\u7684 Vault \u7D1A\u547D\u4EE4\u8207\u6280\u80FD\u3002\u7531 /\u540D\u7A31 \u89F8\u767C\u3002"
   },
   hiddenSlashCommands: {
-    name: "\u96B1\u85CF\u547D\u4EE4",
-    desc: "\u5F9E\u4E0B\u62C9\u9078\u55AE\u4E2D\u96B1\u85CF\u7279\u5B9A\u7684\u659C\u7DDA\u547D\u4EE4\u3002\u9069\u7528\u65BC\u96B1\u85CF\u8207 Claudian \u7121\u95DC\u7684 Claude Code \u547D\u4EE4\u3002\u6BCF\u884C\u8F38\u5165\u4E00\u500B\u547D\u4EE4\u540D\u7A31\uFF0C\u7121\u9700\u524D\u5C0E\u659C\u7DDA\u3002",
+    name: "\u96B1\u85CF\u547D\u4EE4\u8207\u6280\u80FD",
+    desc: "\u5F9E\u4E0B\u62C9\u9078\u55AE\u4E2D\u96B1\u85CF\u7279\u5B9A\u7684\u547D\u4EE4\u8207\u6280\u80FD\u3002\u9069\u7528\u65BC\u96B1\u85CF\u8207 Claudian \u7121\u95DC\u7684 Claude Code \u9805\u76EE\u3002\u6BCF\u884C\u8F38\u5165\u4E00\u500B\u540D\u7A31\uFF0C\u7121\u9700\u524D\u5C0E\u659C\u7DDA\u3002",
     placeholder: "commit\nbuild\ntest"
   },
   mcpServers: {
@@ -30770,7 +31381,7 @@ var EnvSnippetManager = class {
     }
     await this.plugin.saveSettings();
     (_b2 = this.onContextLimitsChange) == null ? void 0 : _b2.call(this);
-    const view = (_c = this.plugin.app.workspace.getLeavesOfType("claudian-studio-view")[0]) == null ? void 0 : _c.view;
+    const view = (_c = this.plugin.app.workspace.getLeavesOfType("claudian-view")[0]) == null ? void 0 : _c.view;
     view == null ? void 0 : view.refreshModelSelector();
   }
   editSnippet(snippet) {
@@ -31297,8 +31908,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path21, errorMaps, issueData } = params;
-  const fullPath = [...path21, ...issueData.path || []];
+  const { data, path: path27, errorMaps, issueData } = params;
+  const fullPath = [...path27, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -31413,11 +32024,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path21, key) {
+  constructor(parent, value, path27, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path21;
+    this._path = path27;
     this._key = key;
   }
   get path() {
@@ -35350,10 +35961,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path21) {
-  if (!path21)
+function getElementAtPath(obj, path27) {
+  if (!path27)
     return obj;
-  return path21.reduce((acc, key) => acc == null ? void 0 : acc[key], obj);
+  return path27.reduce((acc, key) => acc == null ? void 0 : acc[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -35738,12 +36349,12 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path21, issues) {
+function prefixIssues(path27, issues) {
   return issues.map((iss) => {
     var _a4;
     var _a3;
     (_a4 = (_a3 = iss).path) != null ? _a4 : _a3.path = [];
-    iss.path.unshift(path21);
+    iss.path.unshift(path27);
     return iss;
   });
 }
@@ -35927,7 +36538,7 @@ function formatError(error48, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error48, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error49, path21 = []) => {
+  const processError = (error49, path27 = []) => {
     var _a4, _b3, _c, _d2;
     var _a3, _b2;
     for (const issue2 of error49.issues) {
@@ -35938,7 +36549,7 @@ function treeifyError(error48, mapper = (issue2) => issue2.message) {
       } else if (issue2.code === "invalid_element") {
         processError({ issues: issue2.issues }, issue2.path);
       } else {
-        const fullpath = [...path21, ...issue2.path];
+        const fullpath = [...path27, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -35970,8 +36581,8 @@ function treeifyError(error48, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path21 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path21) {
+  const path27 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path27) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -50342,7 +50953,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = (_c = (_b2 = task2.pollInterval) != null ? _b2 : (_a3 = this._options) == null ? void 0 : _a3.defaultTaskPollInterval) != null ? _c : 1e3;
-        await new Promise((resolve5) => setTimeout(resolve5, pollInterval));
+        await new Promise((resolve9) => setTimeout(resolve9, pollInterval));
         (_d2 = options == null ? void 0 : options.signal) == null ? void 0 : _d2.throwIfAborted();
       }
     } catch (error48) {
@@ -50359,7 +50970,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options != null ? options : {};
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       var _a3, _b2, _c, _d2, _e, _f, _g;
       const earlyReject = (error48) => {
         reject(error48);
@@ -50440,7 +51051,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve5(parseResult.data);
+            resolve9(parseResult.data);
           }
         } catch (error48) {
           reject(error48);
@@ -50706,12 +51317,12 @@ var Protocol = class {
       }
     } catch (e2) {
     }
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve5, interval);
+      const timeoutId = setTimeout(resolve9, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -52932,7 +53543,7 @@ var SSEClientTransport = class {
   _startOrAuth() {
     var _a3, _b2, _c;
     const fetchImpl = (_c = (_b2 = (_a3 = this == null ? void 0 : this._eventSourceInit) == null ? void 0 : _a3.fetch) != null ? _b2 : this._fetch) != null ? _c : fetch;
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       this._eventSource = new EventSource(this._url.href, {
         ...this._eventSourceInit,
         fetch: async (url2, init) => {
@@ -52954,7 +53565,7 @@ var SSEClientTransport = class {
       this._eventSource.onerror = (event) => {
         var _a4;
         if (event.code === 401 && this._authProvider) {
-          this._authThenStart().then(resolve5, reject);
+          this._authThenStart().then(resolve9, reject);
           return;
         }
         const error48 = new SseError(event.code, event.message, event);
@@ -52977,7 +53588,7 @@ var SSEClientTransport = class {
           void this.close();
           return;
         }
-        resolve5();
+        resolve9();
       });
       this._eventSource.onmessage = (event) => {
         var _a4, _b3;
@@ -53150,7 +53761,7 @@ var StdioClientTransport = class {
     if (this._process) {
       throw new Error("StdioClientTransport already started! If using Client class, note that connect() calls start() automatically.");
     }
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       var _a3, _b2, _c, _d2, _e;
       this._process = (0, import_cross_spawn.default)(this._serverParams.command, (_a3 = this._serverParams.args) != null ? _a3 : [], {
         // merge default env with server env because mcp server needs some env vars
@@ -53169,7 +53780,7 @@ var StdioClientTransport = class {
         (_a4 = this.onerror) == null ? void 0 : _a4.call(this, error48);
       });
       this._process.on("spawn", () => {
-        resolve5();
+        resolve9();
       });
       this._process.on("close", (_code) => {
         var _a4;
@@ -53235,17 +53846,17 @@ var StdioClientTransport = class {
     if (this._process) {
       const processToClose = this._process;
       this._process = void 0;
-      const closePromise = new Promise((resolve5) => {
+      const closePromise = new Promise((resolve9) => {
         processToClose.once("close", () => {
-          resolve5();
+          resolve9();
         });
       });
       try {
         (_a3 = processToClose.stdin) == null ? void 0 : _a3.end();
       } catch (e2) {
       }
-      await Promise.race([closePromise, new Promise((resolve5) => {
-        const closeTimeout = setTimeout(resolve5, 2e3);
+      await Promise.race([closePromise, new Promise((resolve9) => {
+        const closeTimeout = setTimeout(resolve9, 2e3);
         closeTimeout.unref?.();
       })]);
       if (processToClose.exitCode === null) {
@@ -53253,8 +53864,8 @@ var StdioClientTransport = class {
           processToClose.kill("SIGTERM");
         } catch (e2) {
         }
-        await Promise.race([closePromise, new Promise((resolve5) => {
-        const closeTimeout = setTimeout(resolve5, 2e3);
+        await Promise.race([closePromise, new Promise((resolve9) => {
+        const closeTimeout = setTimeout(resolve9, 2e3);
         closeTimeout.unref?.();
       })]);
       }
@@ -53268,16 +53879,16 @@ var StdioClientTransport = class {
     this._readBuffer.clear();
   }
   send(message) {
-    return new Promise((resolve5) => {
+    return new Promise((resolve9) => {
       var _a3;
       if (!((_a3 = this._process) == null ? void 0 : _a3.stdin)) {
         throw new Error("Not connected");
       }
       const json2 = serializeMessage(message);
       if (this._process.stdin.write(json2)) {
-        resolve5();
+        resolve9();
       } else {
-        this._process.stdin.once("drain", resolve5);
+        this._process.stdin.once("drain", resolve9);
       }
     });
   }
@@ -53732,7 +54343,7 @@ function createNodeFetch() {
     const signal = (_b2 = init == null ? void 0 : init.signal) != null ? _b2 : input instanceof Request ? input.signal : void 0;
     const body = await getRequestBody((_c = init == null ? void 0 : init.body) != null ? _c : input instanceof Request ? input.body : void 0);
     const transport = requestUrl.protocol === "https:" ? https : http;
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       let settled = false;
       const fail = (error48) => {
         if (settled) return;
@@ -53759,7 +54370,7 @@ function createNodeFetch() {
           if (settled) return;
           settled = true;
           signal == null ? void 0 : signal.removeEventListener("abort", onAbort);
-          resolve5(createFetchResponse(res));
+          resolve9(createFetchResponse(res));
         }
       );
       req.on("error", (error48) => fail(error48));
@@ -54760,6 +55371,11 @@ var McpSettingsManager = class {
 init_env();
 init_path();
 
+// src/providers/claude/modelOptions.ts
+var fs8 = __toESM(require("node:fs"));
+var os7 = __toESM(require("node:os"));
+var path7 = __toESM(require("node:path"));
+
 // src/providers/claude/modelLabels.ts
 function getFamilyDisplayName(family) {
   return family.charAt(0).toUpperCase() + family.slice(1).toLowerCase();
@@ -54778,6 +55394,14 @@ function getCustomModelLabelSource(modelId) {
 }
 function formatGenericCustomModelLabel(labelSource) {
   return labelSource.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+function formatCustomModelLabel(modelId) {
+  const labelSource = getCustomModelLabelSource(modelId);
+  const claudeLabel = formatClaudeCustomModelLabel(labelSource);
+  if (claudeLabel) {
+    return claudeLabel;
+  }
+  return modelId.includes("/") ? labelSource : formatGenericCustomModelLabel(labelSource);
 }
 function formatClaudeCustomModelLabel(labelSource) {
   const trimmed = labelSource.trim();
@@ -54826,14 +55450,12 @@ function getModelTypeFromEnvKey(envKey) {
   return match ? match[1].toLowerCase() : envKey;
 }
 function getModelsFromEnvironment(envVars) {
-  var _a3;
   const modelMap = /* @__PURE__ */ new Map();
   for (const envKey of CUSTOM_MODEL_ENV_KEYS) {
     const type = getModelTypeFromEnvKey(envKey);
     const modelValue = envVars[envKey];
     if (modelValue) {
-      const labelSource = getCustomModelLabelSource(modelValue);
-      const label = (_a3 = formatClaudeCustomModelLabel(labelSource)) != null ? _a3 : modelValue.includes("/") ? labelSource : formatGenericCustomModelLabel(labelSource);
+      const label = formatCustomModelLabel(modelValue);
       if (!modelMap.has(modelValue)) {
         modelMap.set(modelValue, { types: [type], label });
       } else {
@@ -54859,60 +55481,6 @@ function getModelsFromEnvironment(envVars) {
     });
   }
   return models;
-}
-function mergeUniqueModelOptions() {
-  const seen = /* @__PURE__ */ new Set();
-  const merged = [];
-  for (const list of arguments) {
-    if (!Array.isArray(list)) continue;
-    for (const model of list) {
-      if (!model || typeof model.value !== "string" || !model.value.trim()) {
-        continue;
-      }
-      if (seen.has(model.value)) {
-        continue;
-      }
-      seen.add(model.value);
-      merged.push(model);
-    }
-  }
-  return merged;
-}
-function summarizeDetectedModels(models, limit = 3) {
-  if (!Array.isArray(models) || models.length === 0) {
-    return "No models detected.";
-  }
-  const names = models.map((model) => model.value);
-  if (names.length <= limit) {
-    return names.join(", ");
-  }
-  return `${names.slice(0, limit).join(", ")} +${names.length - limit} more`;
-}
-function modelValuesToText(models) {
-  return models.map((model) => model.value).join("\n");
-}
-function readClaudeConfiguredModelOptions(settings11) {
-  const claudeSettings = getClaudeProviderSettings(settings11);
-  if (!claudeSettings.loadUserSettings) {
-    return [];
-  }
-  try {
-    const fs22 = require("fs");
-    const path19 = require("path");
-    const os11 = require("os");
-    const configPath = path19.join(os11.homedir(), ".claude", "settings.json");
-    if (!fs22.existsSync(configPath)) {
-      return [];
-    }
-    const parsed = JSON.parse(fs22.readFileSync(configPath, "utf-8"));
-    const envVars = isRecord(parsed == null ? void 0 : parsed.env) ? parsed.env : {};
-    return getModelsFromEnvironment(envVars).map((model) => ({
-      ...model,
-      description: "Configured in ~/.claude/settings.json"
-    }));
-  } catch (e2) {
-    return [];
-  }
 }
 function getCustomModelIds(envVars) {
   const modelIds = /* @__PURE__ */ new Set();
@@ -54961,14 +55529,45 @@ var DEFAULT_THINKING_BUDGET = {
   "opus": "medium",
   "opus[1m]": "medium"
 };
-var DEFAULT_MODEL_VALUES = new Set(DEFAULT_CLAUDE_MODELS.map((m2) => m2.value));
+var ONE_M_SUFFIX = "[1m]";
+var DEFAULT_MODEL_VALUES = new Set(DEFAULT_CLAUDE_MODELS.map((m2) => m2.value.toLowerCase()));
+function normalizeModelId(model) {
+  return model.trim().toLowerCase();
+}
+function has1MContextSuffix(model) {
+  return normalizeModelId(model).endsWith(ONE_M_SUFFIX);
+}
+function isBuiltInFamilyVariant(model, family) {
+  const normalized = normalizeModelId(model);
+  return normalized === family || normalized === `${family}${ONE_M_SUFFIX}`;
+}
+function isValidContextLimit(limit) {
+  return typeof limit === "number" && limit > 0 && !isNaN(limit) && isFinite(limit);
+}
+function resolveCustomContextLimit(model, customLimits) {
+  if (!customLimits) {
+    return null;
+  }
+  const exactLimit = customLimits[model];
+  if (isValidContextLimit(exactLimit)) {
+    return exactLimit;
+  }
+  const normalizedModel = normalizeModelId(model);
+  const matchingLimits = Object.entries(customLimits).filter(([key, limit]) => key !== model && normalizeModelId(key) === normalizedModel && isValidContextLimit(limit)).map(([, limit]) => limit);
+  return matchingLimits.length === 1 ? matchingLimits[0] : null;
+}
 function isAdaptiveThinkingModel(model) {
-  if (DEFAULT_MODEL_VALUES.has(model)) return true;
-  return /claude-(haiku|sonnet|opus)-/.test(model);
+  const normalized = normalizeModelId(model);
+  if (DEFAULT_MODEL_VALUES.has(normalized)) return true;
+  return /claude-(haiku|sonnet|opus)-/.test(normalized);
+}
+function isDefaultClaudeModel(model) {
+  return DEFAULT_MODEL_VALUES.has(normalizeModelId(model));
 }
 function supportsXHighEffort(model) {
-  if (model === "opus" || model === "opus[1m]") return true;
-  return /claude-opus-(4-[7-9]|[5-9])/.test(model);
+  const normalized = normalizeModelId(model);
+  if (isBuiltInFamilyVariant(normalized, "opus")) return true;
+  return /claude-opus-(4-[7-9]|[5-9])/.test(normalized);
 }
 function normalizeEffortLevel(model, effortLevel) {
   var _a3;
@@ -54979,7 +55578,7 @@ function normalizeEffortLevel(model, effortLevel) {
   if (isSupported) {
     return effortLevel;
   }
-  return (_a3 = DEFAULT_EFFORT_LEVEL[model]) != null ? _a3 : "high";
+  return (_a3 = DEFAULT_EFFORT_LEVEL[normalizeModelId(model)]) != null ? _a3 : "high";
 }
 function resolveThinkingTokens(model, thinkingBudget) {
   var _a3;
@@ -55000,32 +55599,30 @@ var CONTEXT_WINDOW_STANDARD = 2e5;
 var CONTEXT_WINDOW_1M = 1e6;
 function filterVisibleModelOptions(models, enableOpus1M, enableSonnet1M) {
   return models.filter((model) => {
-    if (model.value === "opus" || model.value === "opus[1m]") {
-      return enableOpus1M ? model.value === "opus[1m]" : model.value === "opus";
+    if (isBuiltInFamilyVariant(model.value, "opus")) {
+      return enableOpus1M ? has1MContextSuffix(model.value) : normalizeModelId(model.value) === "opus";
     }
-    if (model.value === "sonnet" || model.value === "sonnet[1m]") {
-      return enableSonnet1M ? model.value === "sonnet[1m]" : model.value === "sonnet";
+    if (isBuiltInFamilyVariant(model.value, "sonnet")) {
+      return enableSonnet1M ? has1MContextSuffix(model.value) : normalizeModelId(model.value) === "sonnet";
     }
     return true;
   });
 }
 function normalizeVisibleModelVariant(model, enableOpus1M, enableSonnet1M) {
-  if (model === "opus" || model === "opus[1m]") {
+  if (isBuiltInFamilyVariant(model, "opus")) {
     return enableOpus1M ? "opus[1m]" : "opus";
   }
-  if (model === "sonnet" || model === "sonnet[1m]") {
+  if (isBuiltInFamilyVariant(model, "sonnet")) {
     return enableSonnet1M ? "sonnet[1m]" : "sonnet";
   }
   return model;
 }
 function getContextWindowSize(model, customLimits) {
-  if (customLimits && model in customLimits) {
-    const limit = customLimits[model];
-    if (typeof limit === "number" && limit > 0 && !isNaN(limit) && isFinite(limit)) {
-      return limit;
-    }
+  const customLimit = resolveCustomContextLimit(model, customLimits);
+  if (customLimit !== null) {
+    return customLimit;
   }
-  if (model.endsWith("[1m]")) {
+  if (has1MContextSuffix(model)) {
     return CONTEXT_WINDOW_1M;
   }
   return CONTEXT_WINDOW_STANDARD;
@@ -55045,10 +55642,45 @@ function parseConfiguredCustomModelIds(value) {
   }
   return modelIds;
 }
-function formatConfiguredCustomModelLabel(modelId) {
+function readClaudeConfiguredModelOptions(settings11) {
+  const claudeSettings = getClaudeProviderSettings(settings11);
+  if (!claudeSettings.loadUserSettings) {
+    return [];
+  }
+  try {
+    const configPath = path7.join(os7.homedir(), ".claude", "settings.json");
+    if (!fs8.existsSync(configPath)) {
+      return [];
+    }
+    const parsed = JSON.parse(fs8.readFileSync(configPath, "utf8"));
+    const envVars = parsed.env && typeof parsed.env === "object" ? Object.fromEntries(
+      Object.entries(parsed.env).filter(([, value]) => typeof value === "string").map(([key, value]) => [key, value])
+    ) : {};
+    return getModelsFromEnvironment(envVars).map((model) => ({
+      ...model,
+      description: "Configured in ~/.claude/settings.json"
+    }));
+  } catch (e2) {
+    return [];
+  }
+}
+function mergeUniqueModelOptions(...lists) {
   var _a3;
-  const labelSource = getCustomModelLabelSource(modelId);
-  return (_a3 = formatClaudeCustomModelLabel(labelSource)) != null ? _a3 : formatGenericCustomModelLabel(labelSource);
+  const seen = /* @__PURE__ */ new Set();
+  const merged = [];
+  for (const list of lists) {
+    for (const model of list) {
+      if (!((_a3 = model == null ? void 0 : model.value) == null ? void 0 : _a3.trim()) || seen.has(model.value)) {
+        continue;
+      }
+      seen.add(model.value);
+      merged.push(model);
+    }
+  }
+  return merged;
+}
+function mergeUniqueModelLists(...lists) {
+  return mergeUniqueModelOptions(...lists);
 }
 function getClaudeModelOptions(settings11) {
   const envModels = getModelsFromEnvironment(
@@ -55069,7 +55701,7 @@ function getClaudeModelOptions(settings11) {
     seenValues.add(modelId);
     models.push({
       value: modelId,
-      label: formatConfiguredCustomModelLabel(modelId),
+      label: formatCustomModelLabel(modelId),
       description: "Custom model"
     });
   }
@@ -55079,7 +55711,7 @@ function resolveClaudeModelSelection(settings11, currentModel) {
   var _a3, _b2;
   const modelOptions = getClaudeModelOptions(settings11);
   const configuredModels = readClaudeConfiguredModelOptions(settings11);
-  const currentIsDefaultAlias = DEFAULT_MODEL_VALUES.has(currentModel);
+  const currentIsDefaultAlias = DEFAULT_CLAUDE_MODELS.some((model) => model.value === currentModel);
   if (configuredModels.length > 0 && currentIsDefaultAlias) {
     return configuredModels[0].value;
   }
@@ -55087,7 +55719,8 @@ function resolveClaudeModelSelection(settings11, currentModel) {
     return currentModel;
   }
   const lastModel = getClaudeProviderSettings(settings11).lastModel;
-  if (configuredModels.length > 0 && DEFAULT_MODEL_VALUES.has(lastModel)) {
+  const lastIsDefaultAlias = DEFAULT_CLAUDE_MODELS.some((model) => model.value === lastModel);
+  if (configuredModels.length > 0 && lastIsDefaultAlias) {
     return configuredModels[0].value;
   }
   if (lastModel && modelOptions.some((option) => option.value === lastModel)) {
@@ -55102,21 +55735,21 @@ var import_obsidian10 = require("obsidian");
 // src/shared/modals/ConfirmModal.ts
 var import_obsidian9 = require("obsidian");
 function confirmDelete(app, message) {
-  return new Promise((resolve5) => {
-    new ConfirmModal(app, message, resolve5).open();
+  return new Promise((resolve9) => {
+    new ConfirmModal(app, message, resolve9).open();
   });
 }
 function confirm2(app, message, confirmText) {
-  return new Promise((resolve5) => {
-    new ConfirmModal(app, message, resolve5, confirmText).open();
+  return new Promise((resolve9) => {
+    new ConfirmModal(app, message, resolve9, confirmText).open();
   });
 }
 var ConfirmModal = class extends import_obsidian9.Modal {
-  constructor(app, message, resolve5, confirmText) {
+  constructor(app, message, resolve9, confirmText) {
     super(app);
     this.resolved = false;
     this.message = message;
-    this.resolve = resolve5;
+    this.resolve = resolve9;
     this.confirmText = confirmText != null ? confirmText : t("common.delete");
   }
   onOpen() {
@@ -55431,11 +56064,62 @@ var AgentSettings = class {
   }
 };
 
-// src/providers/claude/ui/ClaudeChatUIConfig.ts
-var CLAUDE_ICON = {
+// src/shared/icons.ts
+var MCP_ICON_SVG = `<svg fill="currentColor" fill-rule="evenodd" height="1em" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>MCP</title><path d="M15.688 2.343a2.588 2.588 0 00-3.61 0l-9.626 9.44a.863.863 0 01-1.203 0 .823.823 0 010-1.18l9.626-9.44a4.313 4.313 0 016.016 0 4.116 4.116 0 011.204 3.54 4.3 4.3 0 013.609 1.18l.05.05a4.115 4.115 0 010 5.9l-8.706 8.537a.274.274 0 000 .393l1.788 1.754a.823.823 0 010 1.18.863.863 0 01-1.203 0l-1.788-1.753a1.92 1.92 0 010-2.754l8.706-8.538a2.47 2.47 0 000-3.54l-.05-.049a2.588 2.588 0 00-3.607-.003l-7.172 7.034-.002.002-.098.097a.863.863 0 01-1.204 0 .823.823 0 010-1.18l7.273-7.133a2.47 2.47 0 00-.003-3.537z"></path><path d="M14.485 4.703a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a4.115 4.115 0 000 5.9 4.314 4.314 0 006.016 0l7.12-6.982a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a2.588 2.588 0 01-3.61 0 2.47 2.47 0 010-3.54l7.12-6.982z"></path></svg>`;
+var CHECK_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+var OPENAI_PROVIDER_ICON = {
+  viewBox: "-1 -.1 949.1 959.8",
+  path: "m925.8 456.3c10.4 23.2 17 48 19.7 73.3 2.6 25.3 1.3 50.9-4.1 75.8-5.3 24.9-14.5 48.8-27.3 70.8-8.4 14.7-18.3 28.5-29.7 41.2-11.3 12.6-23.9 24-37.6 34-13.8 10-28.5 18.4-44.1 25.3-15.5 6.8-31.7 12-48.3 15.4-7.8 24.2-19.4 47.1-34.4 67.7-14.9 20.6-33 38.7-53.6 53.6-20.6 15-43.4 26.6-67.6 34.4-24.2 7.9-49.5 11.8-75 11.8-16.9.1-33.9-1.7-50.5-5.1-16.5-3.5-32.7-8.8-48.2-15.7s-30.2-15.5-43.9-25.5c-13.6-10-26.2-21.5-37.4-34.2-25 5.4-50.6 6.7-75.9 4.1-25.3-2.7-50.1-9.3-73.4-19.7-23.2-10.3-44.7-24.3-63.6-41.4s-35-37.1-47.7-59.1c-8.5-14.7-15.5-30.2-20.8-46.3s-8.8-32.7-10.6-49.6c-1.8-16.8-1.7-33.8.1-50.7 1.8-16.8 5.5-33.4 10.8-49.5-17-18.9-31-40.4-41.4-63.6-10.3-23.3-17-48-19.6-73.3-2.7-25.3-1.3-50.9 4-75.8s14.5-48.8 27.3-70.8c8.4-14.7 18.3-28.6 29.6-41.2s24-24 37.7-34 28.5-18.5 44-25.3c15.6-6.9 31.8-12 48.4-15.4 7.8-24.3 19.4-47.1 34.3-67.7 15-20.6 33.1-38.7 53.7-53.7 20.6-14.9 43.4-26.5 67.6-34.4 24.2-7.8 49.5-11.8 75-11.7 16.9-.1 33.9 1.6 50.5 5.1s32.8 8.7 48.3 15.6c15.5 7 30.2 15.5 43.9 25.5 13.7 10.1 26.3 21.5 37.5 34.2 24.9-5.3 50.5-6.6 75.8-4s50 9.3 73.3 19.6c23.2 10.4 44.7 24.3 63.6 41.4 18.9 17 35 36.9 47.7 59 8.5 14.6 15.5 30.1 20.8 46.3 5.3 16.1 8.9 32.7 10.6 49.6 1.8 16.9 1.8 33.9-.1 50.8-1.8 16.9-5.5 33.5-10.8 49.6 17.1 18.9 31 40.3 41.4 63.6zm-333.2 426.9c21.8-9 41.6-22.3 58.3-39s30-36.5 39-58.4c9-21.8 13.7-45.2 13.7-68.8v-223q-.1-.3-.2-.7-.1-.3-.3-.6-.2-.3-.5-.5-.3-.3-.6-.4l-80.7-46.6v269.4c0 2.7-.4 5.5-1.1 8.1-.7 2.7-1.7 5.2-3.1 7.6s-3 4.6-5 6.5a32.1 32.1 0 0 1-6.5 5l-191.1 110.3c-1.6 1-4.3 2.4-5.7 3.2 7.9 6.7 16.5 12.6 25.5 17.8 9.1 5.2 18.5 9.6 28.3 13.2 9.8 3.5 19.9 6.2 30.1 8 10.3 1.8 20.7 2.7 31.1 2.7 23.6 0 47-4.7 68.8-13.8zm-455.1-151.4c11.9 20.5 27.6 38.3 46.3 52.7 18.8 14.4 40.1 24.9 62.9 31s46.6 7.7 70 4.6 45.9-10.7 66.4-22.5l193.2-111.5.5-.5q.2-.2.3-.6.2-.3.3-.6v-94l-233.2 134.9c-2.4 1.4-4.9 2.4-7.5 3.2-2.7.7-5.4 1-8.2 1-2.7 0-5.4-.3-8.1-1-2.6-.8-5.2-1.8-7.6-3.2l-191.1-110.4c-1.7-1-4.2-2.5-5.6-3.4-1.8 10.3-2.7 20.7-2.7 31.1s1 20.8 2.8 31.1c1.8 10.2 4.6 20.3 8.1 30.1 3.6 9.8 8 19.2 13.2 28.2zm-50.2-417c-11.8 20.5-19.4 43.1-22.5 66.5s-1.5 47.1 4.6 70c6.1 22.8 16.6 44.1 31 62.9 14.4 18.7 32.3 34.4 52.7 46.2l193.1 111.6q.3.1.7.2h.7q.4 0 .7-.2.3-.1.6-.3l81-46.8-233.2-134.6c-2.3-1.4-4.5-3.1-6.5-5a32.1 32.1 0 0 1-5-6.5c-1.3-2.4-2.4-4.9-3.1-7.6-.7-2.6-1.1-5.3-1-8.1v-227.1c-9.8 3.6-19.3 8-28.3 13.2-9 5.3-17.5 11.3-25.5 18-7.9 6.7-15.3 14.1-22 22.1-6.7 7.9-12.6 16.5-17.8 25.5zm663.3 154.4c2.4 1.4 4.6 3 6.6 5 1.9 1.9 3.6 4.1 5 6.5 1.3 2.4 2.4 5 3.1 7.6.6 2.7 1 5.4.9 8.2v227.1c32.1-11.8 60.1-32.5 80.8-59.7 20.8-27.2 33.3-59.7 36.2-93.7s-3.9-68.2-19.7-98.5-39.9-55.5-69.5-72.5l-193.1-111.6q-.3-.1-.7-.2h-.7q-.3.1-.7.2-.3.1-.6.3l-80.6 46.6 233.2 134.7zm80.5-121h-.1v.1zm-.1-.1c5.8-33.6 1.9-68.2-11.3-99.7-13.1-31.5-35-58.6-63-78.2-28-19.5-61-30.7-95.1-32.2-34.2-1.4-68 6.9-97.6 23.9l-193.1 111.5q-.3.2-.5.5l-.4.6q-.1.3-.2.7-.1.3-.1.7v93.2l233.2-134.7c2.4-1.4 5-2.4 7.6-3.2 2.7-.7 5.4-1 8.1-1 2.8 0 5.5.3 8.2 1 2.6.8 5.1 1.8 7.5 3.2l191.1 110.4c1.7 1 4.2 2.4 5.6 3.3zm-505.3-103.2c0-2.7.4-5.4 1.1-8.1.7-2.6 1.7-5.2 3.1-7.6 1.4-2.3 3-4.5 5-6.5 1.9-1.9 4.1-3.6 6.5-4.9l191.1-110.3c1.8-1.1 4.3-2.5 5.7-3.2-26.2-21.9-58.2-35.9-92.1-40.2-33.9-4.4-68.3 1-99.2 15.5-31 14.5-57.2 37.6-75.5 66.4-18.3 28.9-28 62.3-28 96.5v223q.1.4.2.7.1.3.3.6.2.3.5.6.2.2.6.4l80.7 46.6zm43.8 294.7 103.9 60 103.9-60v-119.9l-103.8-60-103.9 60z"
+};
+var CLAUDE_PROVIDER_ICON = {
   viewBox: "0 -.01 39.5 39.53",
   path: "m7.75 26.27 7.77-4.36.13-.38-.13-.21h-.38l-1.3-.08-4.44-.12-3.85-.16-3.73-.2-.94-.2-.88-1.16.09-.58.79-.53 1.13.1 2.5.17 3.75.26 2.72.16 4.03.42h.64l.09-.26-.22-.16-.17-.16-3.88-2.63-4.2-2.78-2.2-1.6-1.19-.81-.6-.76-.26-1.66 1.08-1.19 1.45.1.37.1 1.47 1.13 3.14 2.43 4.1 3.02.6.5.24-.17.03-.12-.27-.45-2.23-4.03-2.38-4.1-1.06-1.7-.28-1.02c-.1-.42-.17-.77-.17-1.2l1.23-1.67.68-.22 1.64.22.69.6 1.02 2.33 1.65 3.67 2.56 4.99.75 1.48.4 1.37.15.42h.26v-.24l.21-2.81.39-3.45.38-4.44.13-1.25.62-1.5 1.23-.81.96.46.79 1.13-.11.73-.47 3.05-.92 4.78-.6 3.2h.35l.4-.4 1.62-2.15 2.72-3.4 1.2-1.35 1.4-1.49.9-.71h1.7l1.25 1.86-.56 1.92-1.75 2.22-1.45 1.88-2.08 2.8-1.3 2.24.12.18.31-.03 4.7-1 2.54-.46 3.03-.52 1.37.64.15.65-.54 1.33-3.24.8-3.8.76-5.66 1.34-.07.05.08.1 2.55.24 1.09.06h2.67l4.97.37 1.3.86.78 1.05-.13.8-2 1.02-2.7-.64-6.3-1.5-2.16-.54h-.3v.18l1.8 1.76 3.3 2.98 4.13 3.84.21.95-.53.75-.56-.08-3.63-2.73-1.4-1.23-3.17-2.67h-.21v.28l.73 1.07 3.86 5.8.2 1.78-.28.58-1 .35-1.1-.2-2.26-3.17-2.33-3.57-1.88-3.2-.23.13-1.11 11.95-.52.61-1.2.46-1-.76-.53-1.23.53-2.43.64-3.17.52-2.52.47-3.13.28-1.04-.02-.07-.23.03-2.36 3.24-3.59 4.85-2.84 3.04-.68.27-1.18-.61.11-1.09.66-.97 3.93-5 2.37-3.1 1.53-1.79-.01-.26h-.09l-10.44 6.78-1.86.24-.8-.75.1-1.23.38-.4 3.14-2.16z"
 };
+var OPENCODE_PROVIDER_ICON = {
+  kind: "markup",
+  viewBox: "0 0 300 300",
+  markup: `
+    <g class="claudian-provider-icon-variant claudian-provider-icon-variant--light" transform="translate(30 0)">
+      <path d="M180 240H60V120H180V240Z" fill="#CFCECD"></path>
+      <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#211E1E"></path>
+    </g>
+    <g class="claudian-provider-icon-variant claudian-provider-icon-variant--dark" transform="translate(30 0)">
+      <path d="M180 240H60V120H180V240Z" fill="#4B4646"></path>
+      <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#F1ECEC"></path>
+    </g>
+  `
+};
+function createProviderIconSvg(icon, options = {}) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", icon.viewBox);
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("claudian-provider-icon");
+  if (options.width !== void 0) {
+    svg.setAttribute("width", String(options.width));
+  }
+  if (options.height !== void 0) {
+    svg.setAttribute("height", String(options.height));
+  }
+  if (options.className) {
+    svg.classList.add(...options.className.split(/\s+/).filter(Boolean));
+  }
+  if (options.dataProvider) {
+    svg.setAttribute("data-provider", options.dataProvider);
+  }
+  if (icon.kind === "markup") {
+    svg.innerHTML = icon.markup.trim();
+    return svg;
+  }
+  const path27 = document.createElementNS(NS, "path");
+  path27.setAttribute("d", icon.path);
+  path27.setAttribute("fill", "currentColor");
+  svg.appendChild(path27);
+  return svg;
+}
+
+// src/providers/claude/ui/ClaudeChatUIConfig.ts
 var CLAUDE_PERMISSION_MODE_TOGGLE = {
   inactiveValue: "normal",
   inactiveLabel: "Safe",
@@ -55451,17 +56135,17 @@ var claudeChatUIConfig = {
   ownsModel(model, settings11) {
     return this.getModelOptions(settings11).some((option) => option.value === model);
   },
-  isAdaptiveReasoningModel(model) {
+  isAdaptiveReasoningModel(model, _settings) {
     return isAdaptiveThinkingModel(model);
   },
-  getReasoningOptions(model) {
+  getReasoningOptions(model, _settings) {
     if (isAdaptiveThinkingModel(model)) {
       const levels = supportsXHighEffort(model) ? EFFORT_LEVELS : EFFORT_LEVELS.filter((e2) => e2.value !== "xhigh");
       return levels.map((e2) => ({ value: e2.value, label: e2.label }));
     }
     return THINKING_BUDGETS.map((b10) => ({ value: b10.value, label: b10.label, tokens: b10.tokens }));
   },
-  getDefaultReasoningValue(model) {
+  getDefaultReasoningValue(model, _settings) {
     var _a3, _b2;
     if (isAdaptiveThinkingModel(model)) {
       return (_a3 = DEFAULT_EFFORT_LEVEL[model]) != null ? _a3 : "high";
@@ -55508,7 +56192,7 @@ var claudeChatUIConfig = {
     return getClaudeProviderSettings(settings11).enableBangBash;
   },
   getProviderIcon() {
-    return CLAUDE_ICON;
+    return CLAUDE_PROVIDER_ICON;
   }
 };
 
@@ -55997,60 +56681,6 @@ var SlashCommandSettings = class {
     void this.loadAndRender();
   }
 };
-var ProviderAvailableCatalogSettings = class {
-  constructor(containerEl, catalog, options = {}) {
-    this.containerEl = containerEl;
-    this.catalog = catalog;
-    this.title = options.title || "Commands & Skills";
-    this.emptyText = options.emptyText || "No commands or skills detected.";
-    this.defaultPrefix = options.defaultPrefix || "/";
-    this.entries = [];
-    void this.loadAndRender();
-  }
-  async loadAndRender() {
-    if (!this.catalog) {
-      this.renderUnavailable();
-      return;
-    }
-    this.entries = await this.catalog.listDropdownEntries({ includeBuiltIns: true });
-    this.render();
-  }
-  renderUnavailable() {
-    this.containerEl.empty();
-    const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-    emptyEl.setText(`${this.title} unavailable.`);
-  }
-  render() {
-    this.containerEl.empty();
-    const headerEl = this.containerEl.createDiv({ cls: "claudian-sp-header" });
-    headerEl.createSpan({ text: this.title, cls: "claudian-sp-label" });
-    const actionsEl = headerEl.createDiv({ cls: "claudian-sp-header-actions" });
-    const refreshBtn = actionsEl.createEl("button", {
-      cls: "claudian-settings-action-btn",
-      text: "Refresh"
-    });
-    refreshBtn.addEventListener("click", () => {
-      void this.loadAndRender();
-    });
-    if (this.entries.length === 0) {
-      const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-      emptyEl.setText(this.emptyText);
-      return;
-    }
-    const listEl = this.containerEl.createDiv({ cls: "claudian-sp-list" });
-    for (const entry of this.entries) {
-      const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
-      const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
-      const headerRow = infoEl.createDiv({ cls: "claudian-sp-item-header" });
-      const prefix = entry.displayPrefix || this.defaultPrefix;
-      headerRow.createSpan({ cls: "claudian-sp-item-name", text: `${prefix}${entry.name}` });
-      headerRow.createSpan({ text: entry.kind || "command", cls: "claudian-slash-item-badge" });
-      if (entry.description) {
-        infoEl.createDiv({ cls: "claudian-sp-item-desc", text: entry.description });
-      }
-    }
-  }
-};
 
 // src/providers/claude/ui/ClaudeSettingsTab.ts
 var claudeSettingsTabRenderer = {
@@ -56086,10 +56716,10 @@ var claudeSettingsTabRenderer = {
       const trimmed = value.trim();
       if (!trimmed) return null;
       const expandedPath = expandHomePath(trimmed);
-      if (!fs8.existsSync(expandedPath)) {
+      if (!fs9.existsSync(expandedPath)) {
         return t("settings.cliPath.validation.notExist");
       }
-      const stat = fs8.statSync(expandedPath);
+      const stat = fs9.statSync(expandedPath);
       if (!stat.isFile()) {
         return t("settings.cliPath.validation.isDirectory");
       }
@@ -56210,47 +56840,42 @@ var claudeSettingsTabRenderer = {
         void commitCustomModels();
       });
     });
+    const summarizeModels = (models) => {
+      if (models.length === 0) {
+        return "No models detected.";
+      }
+      const values = models.map((model) => model.value);
+      return values.length > 3 ? `${values.slice(0, 3).join(", ")} +${values.length - 3} more` : values.join(", ");
+    };
     const claudeDetectedSetting = new import_obsidian13.Setting(container).setName("Current environment models").setDesc("Read models from ~/.claude/settings.json and current Claude environment, then merge them into the custom model list.").addButton((button) => button.setButtonText("Sync now").onClick(async () => {
       button.setDisabled(true);
       try {
-        const envModels = getModelsFromEnvironment(getRuntimeEnvironmentVariables(settingsBag, "claude"));
-        const configuredModels = readClaudeConfiguredModelOptions(settingsBag);
-        const manualModels = parseConfiguredCustomModelIds(getClaudeProviderSettings(settingsBag).customModels).map((value) => ({
-          value,
-          label: formatConfiguredCustomModelLabel(value),
-          description: "Manual model"
-        }));
-        const mergedModels = mergeUniqueModelOptions(envModels, configuredModels, manualModels);
+        const mergedModels = getClaudeModelOptions(settingsBag);
         if (mergedModels.length === 0) {
           claudeDetectedStatus.setText("No models detected from current Claude environment.");
           new import_obsidian13.Notice("No Claude models detected in the current environment.");
           return;
         }
-        updateClaudeProviderSettings(settingsBag, { customModels: modelValuesToText(mergedModels) });
+        updateClaudeProviderSettings(settingsBag, {
+          customModels: mergedModels.map((model) => model.value).join("\n")
+        });
         reconcileActiveClaudeModelSelection();
         ProviderSettingsCoordinator.reconcileTitleGenerationModelSelection(settingsBag);
         await context.plugin.saveSettings();
         context.refreshModelSelectors();
-        claudeDetectedStatus.setText(`Detected ${mergedModels.length} model(s): ${summarizeDetectedModels(mergedModels)}`);
+        claudeDetectedStatus.setText(`Detected ${mergedModels.length} model(s): ${summarizeModels(mergedModels)}`);
         new import_obsidian13.Notice(`Claude models synced: ${mergedModels.length} detected.`);
       } finally {
         button.setDisabled(false);
       }
     }));
     const claudeDetectedStatus = claudeDetectedSetting.descEl.createDiv({ cls: "claudian-sp-settings-desc" });
-    claudeDetectedStatus.setText(`Detected now: ${summarizeDetectedModels(mergeUniqueModelOptions(getModelsFromEnvironment(getRuntimeEnvironmentVariables(settingsBag, "claude")), readClaudeConfiguredModelOptions(settingsBag)))}`);
-    new import_obsidian13.Setting(container).setName("Commands & Skills").setHeading();
-    const claudeAvailableDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
-    claudeAvailableDesc.createEl("p", {
-      cls: "setting-item-description",
-      text: "Shows commands and skills currently available to Claude from the current environment."
-    });
-    const claudeAvailableContainer = container.createDiv({ cls: "claudian-slash-commands-container" });
-    new ProviderAvailableCatalogSettings(claudeAvailableContainer, claudeWorkspace.commandCatalog, {
-      title: "Claude Commands & Skills",
-      emptyText: "No Claude commands or skills detected.",
-      defaultPrefix: "/"
-    });
+    claudeDetectedStatus.setText(
+      `Detected now: ${summarizeModels(mergeUniqueModelLists(
+        readClaudeConfiguredModelOptions(settingsBag),
+        getClaudeModelOptions(settingsBag)
+      ))}`
+    );
     new import_obsidian13.Setting(container).setName(t("settings.slashCommands.name")).setHeading();
     const slashCommandsDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
     const descP = slashCommandsDesc.createEl("p", { cls: "setting-item-description" });
@@ -57042,6 +57667,17 @@ Output: <instruction>## Coding Standards
 Input: "use that thing from before"
 Output: I'm not sure what you're referring to. Could you please clarify?`;
 }
+function parseInstructionRefineResponse(responseText) {
+  const instructionMatch = responseText.match(/<instruction>([\s\S]*?)<\/instruction>/);
+  if (instructionMatch) {
+    return { success: true, refinedInstruction: instructionMatch[1].trim() };
+  }
+  const trimmed = responseText.trim();
+  if (trimmed) {
+    return { success: true, clarification: trimmed };
+  }
+  return { success: false, error: "Empty response" };
+}
 
 // src/providers/claude/auxiliary/ClaudeInstructionRefineService.ts
 var InstructionRefineService = class {
@@ -57107,6 +57743,8 @@ var InstructionRefineService = class {
 };
 
 // src/core/prompt/titleGeneration.ts
+var MAX_TITLE_INPUT_LENGTH = 500;
+var MAX_TITLE_LENGTH = 50;
 var TITLE_GENERATION_SYSTEM_PROMPT = `You are a specialist in summarizing user intent.
 
 **Task**: Generate a **concise, descriptive title** (max 50 chars) summarizing the user's task/request.
@@ -57118,6 +57756,30 @@ var TITLE_GENERATION_SYSTEM_PROMPT = `You are a specialist in summarizing user i
 4.  **Tech Context**: Detect and include the primary language/framework if code is present (e.g., "Debug Python script", "Refactor React hook").
 
 **Output**: Return ONLY the raw title text.`;
+function buildTitleGenerationPrompt(userMessage) {
+  const truncated = userMessage.length > MAX_TITLE_INPUT_LENGTH ? `${userMessage.slice(0, MAX_TITLE_INPUT_LENGTH)}...` : userMessage;
+  return `User's request:
+"""
+${truncated}
+"""
+
+Generate a title for this conversation:`;
+}
+function parseTitleGenerationResponse(responseText) {
+  const trimmed = responseText.trim();
+  if (!trimmed) {
+    return null;
+  }
+  let title = trimmed;
+  if (title.startsWith('"') && title.endsWith('"') || title.startsWith("'") && title.endsWith("'")) {
+    title = title.slice(1, -1);
+  }
+  title = title.replace(/[.!?:;,]+$/, "");
+  if (title.length > MAX_TITLE_LENGTH) {
+    title = `${title.slice(0, MAX_TITLE_LENGTH - 3)}...`;
+  }
+  return title || null;
+}
 
 // src/providers/claude/auxiliary/ClaudeTitleGenerationService.ts
 init_env();
@@ -58193,15 +58855,15 @@ function hydrateFallbackAskUserAnswers(messages) {
 
 // src/providers/claude/history/sdkSessionPaths.ts
 var import_fs4 = require("fs");
-var fs9 = __toESM(require("fs/promises"));
-var os7 = __toESM(require("os"));
-var path7 = __toESM(require("path"));
+var fs10 = __toESM(require("fs/promises"));
+var os8 = __toESM(require("os"));
+var path8 = __toESM(require("path"));
 function encodeVaultPathForSDK(vaultPath) {
-  const absolutePath = path7.resolve(vaultPath);
+  const absolutePath = path8.resolve(vaultPath);
   return absolutePath.replace(/[^a-zA-Z0-9]/g, "-");
 }
 function getSDKProjectsPath() {
-  return path7.join(os7.homedir(), ".claude", "projects");
+  return path8.join(os8.homedir(), ".claude", "projects");
 }
 function isPathSafeId(value) {
   if (!value || value.length === 0 || value.length > 128) {
@@ -58221,7 +58883,7 @@ function getSDKSessionPath(vaultPath, sessionId) {
   }
   const projectsPath = getSDKProjectsPath();
   const encodedVault = encodeVaultPathForSDK(vaultPath);
-  return path7.join(projectsPath, encodedVault, `${sessionId}.jsonl`);
+  return path8.join(projectsPath, encodedVault, `${sessionId}.jsonl`);
 }
 function sdkSessionExists(vaultPath, sessionId) {
   try {
@@ -58237,7 +58899,7 @@ async function deleteSDKSession(vaultPath, sessionId) {
     if (!(0, import_fs4.existsSync)(sessionPath)) {
       return;
     }
-    await fs9.unlink(sessionPath);
+    await fs10.unlink(sessionPath);
   } catch (e2) {
   }
 }
@@ -58247,7 +58909,7 @@ async function readSDKSession(vaultPath, sessionId) {
     if (!(0, import_fs4.existsSync)(sessionPath)) {
       return { messages: [], skippedLines: 0 };
     }
-    const content = await fs9.readFile(sessionPath, "utf-8");
+    const content = await fs10.readFile(sessionPath, "utf-8");
     const lines = content.split("\n").filter((line) => line.trim());
     const messages = [];
     let skippedLines = 0;
@@ -58268,8 +58930,8 @@ async function readSDKSession(vaultPath, sessionId) {
 
 // src/providers/claude/history/sdkSubagentSidecar.ts
 var import_fs5 = require("fs");
-var fs10 = __toESM(require("fs/promises"));
-var path8 = __toESM(require("path"));
+var fs11 = __toESM(require("fs/promises"));
+var path9 = __toESM(require("path"));
 
 // src/utils/subagentJsonl.ts
 function extractFinalResultFromSubagentJsonl(content) {
@@ -58416,7 +59078,7 @@ function getSubagentSidecarPath(vaultPath, sessionId, agentId) {
     return null;
   }
   const encodedVault = encodeVaultPathForSDK(vaultPath);
-  return path8.join(
+  return path9.join(
     getSDKProjectsPath(),
     encodedVault,
     sessionId,
@@ -58433,7 +59095,7 @@ async function loadSubagentToolCalls(vaultPath, sessionId, agentId) {
     if (!(0, import_fs5.existsSync)(subagentFilePath)) {
       return [];
     }
-    const content = await fs10.readFile(subagentFilePath, "utf-8");
+    const content = await fs11.readFile(subagentFilePath, "utf-8");
     const lines = content.split("\n").filter((line) => line.trim());
     const events = [];
     const seen = /* @__PURE__ */ new Set();
@@ -58470,7 +59132,7 @@ async function loadSubagentFinalResult(vaultPath, sessionId, agentId) {
     if (!(0, import_fs5.existsSync)(subagentFilePath)) {
       return null;
     }
-    const content = await fs10.readFile(subagentFilePath, "utf-8");
+    const content = await fs11.readFile(subagentFilePath, "utf-8");
     return extractFinalResultFromSubagentJsonl(content);
   } catch (e2) {
     return null;
@@ -59497,31 +60159,60 @@ function emitToolResult(parentToolUseId, fields) {
 function isResultError(message) {
   return !!message.subtype && message.subtype !== "success";
 }
-function getBuiltInModelSignature(model) {
+function normalizeClaudeModelId(model) {
   const normalized = model.trim().toLowerCase();
+  const claudeIndex = normalized.indexOf("claude-");
+  return claudeIndex >= 0 ? normalized.slice(claudeIndex) : normalized;
+}
+function parseClaudeModelSignature(model) {
+  const normalized = normalizeClaudeModelId(model);
   if (normalized === "haiku") {
-    return { family: "haiku", is1M: false };
+    return { normalizedModel: normalized, family: "haiku", is1M: false };
   }
   if (normalized === "sonnet" || normalized === "sonnet[1m]") {
-    return { family: "sonnet", is1M: normalized.endsWith("[1m]") };
+    return { normalizedModel: normalized, family: "sonnet", is1M: normalized.endsWith("[1m]") };
   }
   if (normalized === "opus" || normalized === "opus[1m]") {
-    return { family: "opus", is1M: normalized.endsWith("[1m]") };
+    return { normalizedModel: normalized, family: "opus", is1M: normalized.endsWith("[1m]") };
+  }
+  const versionedMatch = normalized.match(
+    /^claude-(haiku|sonnet|opus)-(\d+)(?:-(\d+))?(?:-(\d{8}))?(?:-v\d+:\d+)?(\[1m\])?$/
+  );
+  if (versionedMatch) {
+    const [, familyMatch, major, minor, date7, oneMillionSuffix] = versionedMatch;
+    const family = familyMatch;
+    return {
+      normalizedModel: normalized,
+      family,
+      is1M: oneMillionSuffix === "[1m]",
+      major,
+      minor,
+      date: date7
+    };
   }
   return null;
 }
-function getModelUsageSignature(model) {
-  const normalized = model.trim().toLowerCase();
-  if (normalized.includes("haiku")) {
-    return { family: "haiku", is1M: false };
+function findUniqueEntry(entries, predicate) {
+  const matches = entries.filter(predicate);
+  return matches.length === 1 ? matches[0] : null;
+}
+function matchClaudeModelSignature(entrySignature, intendedSignature, options) {
+  if (!entrySignature || entrySignature.family !== intendedSignature.family) {
+    return false;
   }
-  if (normalized.includes("sonnet")) {
-    return { family: "sonnet", is1M: normalized.endsWith("[1m]") };
+  if (!(options == null ? void 0 : options.ignoreIs1M) && entrySignature.is1M !== intendedSignature.is1M) {
+    return false;
   }
-  if (normalized.includes("opus")) {
-    return { family: "opus", is1M: normalized.endsWith("[1m]") };
+  if (intendedSignature.major && entrySignature.major !== intendedSignature.major) {
+    return false;
   }
-  return null;
+  if (intendedSignature.minor && entrySignature.minor !== intendedSignature.minor) {
+    return false;
+  }
+  if (intendedSignature.date && entrySignature.date !== intendedSignature.date) {
+    return false;
+  }
+  return true;
 }
 function selectContextWindowEntry(modelUsage, intendedModel) {
   const entries = Object.entries(modelUsage).flatMap(
@@ -59536,19 +60227,37 @@ function selectContextWindowEntry(modelUsage, intendedModel) {
   if (!intendedModel) {
     return null;
   }
-  const exactMatches = entries.filter((entry) => entry.model === intendedModel);
-  if (exactMatches.length === 1) {
-    return exactMatches[0];
+  const literalExactMatch = entries.find((entry) => entry.model === intendedModel);
+  if (literalExactMatch) {
+    return literalExactMatch;
   }
-  const intendedSignature = getBuiltInModelSignature(intendedModel);
+  const normalizedIntendedModel = normalizeClaudeModelId(intendedModel);
+  const exactMatch = findUniqueEntry(entries, (entry) => normalizeClaudeModelId(entry.model) === normalizedIntendedModel);
+  if (exactMatch) {
+    return exactMatch;
+  }
+  if (!isDefaultClaudeModel(intendedModel)) {
+    return null;
+  }
+  const intendedSignature = parseClaudeModelSignature(intendedModel);
   if (!intendedSignature) {
     return null;
   }
-  const signatureMatches = entries.filter((entry) => {
-    const entrySignature = getModelUsageSignature(entry.model);
-    return (entrySignature == null ? void 0 : entrySignature.family) === intendedSignature.family && entrySignature.is1M === intendedSignature.is1M;
-  });
-  return signatureMatches.length === 1 ? signatureMatches[0] : null;
+  const strictSignatureMatch = findUniqueEntry(
+    entries,
+    (entry) => matchClaudeModelSignature(parseClaudeModelSignature(entry.model), intendedSignature)
+  );
+  if (strictSignatureMatch) {
+    return strictSignatureMatch;
+  }
+  const hasVersionedTarget = Boolean(intendedSignature.major || intendedSignature.date);
+  if (!hasVersionedTarget) {
+    return null;
+  }
+  return findUniqueEntry(
+    entries,
+    (entry) => matchClaudeModelSignature(parseClaudeModelSignature(entry.model), intendedSignature, { ignoreIs1M: true })
+  );
 }
 function* transformSDKMessage(message, options) {
   var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o, _p2, _q, _r, _s, _t, _u, _v, _w;
@@ -60081,9 +60790,9 @@ var MessageChannel = class {
     if (!this.turnActive) {
       if (this.resolveNext) {
         this.turnActive = true;
-        const resolve5 = this.resolveNext;
+        const resolve9 = this.resolveNext;
         this.resolveNext = null;
-        resolve5({ value: message, done: false });
+        resolve9({ value: message, done: false });
       } else {
         if (this.queue.length >= MESSAGE_CHANNEL_CONFIG.MAX_QUEUED_MESSAGES) {
           this.onWarning(`[MessageChannel] Queue full (${MESSAGE_CHANNEL_CONFIG.MAX_QUEUED_MESSAGES}), dropping newest`);
@@ -60130,18 +60839,18 @@ var MessageChannel = class {
     if (this.queue.length > 0 && this.resolveNext) {
       const pending = this.queue.shift();
       this.turnActive = true;
-      const resolve5 = this.resolveNext;
+      const resolve9 = this.resolveNext;
       this.resolveNext = null;
-      resolve5({ value: this.pendingToMessage(pending), done: false });
+      resolve9({ value: this.pendingToMessage(pending), done: false });
     }
   }
   close() {
     this.closed = true;
     this.queue = [];
     if (this.resolveNext) {
-      const resolve5 = this.resolveNext;
+      const resolve9 = this.resolveNext;
       this.resolveNext = null;
-      resolve5({ value: void 0, done: true });
+      resolve9({ value: void 0, done: true });
     }
   }
   reset() {
@@ -60164,8 +60873,8 @@ var MessageChannel = class {
           this.turnActive = true;
           return Promise.resolve({ value: this.pendingToMessage(pending), done: false });
         }
-        return new Promise((resolve5) => {
-          this.resolveNext = resolve5;
+        return new Promise((resolve9) => {
+          this.resolveNext = resolve9;
         });
       }
     };
@@ -60569,35 +61278,35 @@ var QueryOptionsBuilder = class _QueryOptionsBuilder {
 };
 
 // src/providers/claude/runtime/ClaudeRewindService.ts
-var fs11 = __toESM(require("fs/promises"));
-var os8 = __toESM(require("os"));
-var path9 = __toESM(require("path"));
+var fs12 = __toESM(require("fs/promises"));
+var os9 = __toESM(require("os"));
+var path10 = __toESM(require("path"));
 function resolveRewindFilePath(filePath, vaultPath) {
-  if (path9.isAbsolute(filePath)) {
+  if (path10.isAbsolute(filePath)) {
     return filePath;
   }
   if (vaultPath) {
-    return path9.join(vaultPath, filePath);
+    return path10.join(vaultPath, filePath);
   }
   return filePath;
 }
 async function copyDir(from, to) {
-  await fs11.mkdir(to, { recursive: true });
-  const dirents = await fs11.readdir(from, { withFileTypes: true });
+  await fs12.mkdir(to, { recursive: true });
+  const dirents = await fs12.readdir(from, { withFileTypes: true });
   for (const dirent of dirents) {
-    const srcPath = path9.join(from, dirent.name);
-    const destPath = path9.join(to, dirent.name);
+    const srcPath = path10.join(from, dirent.name);
+    const destPath = path10.join(to, dirent.name);
     if (dirent.isDirectory()) {
       await copyDir(srcPath, destPath);
       continue;
     }
     if (dirent.isSymbolicLink()) {
-      const target = await fs11.readlink(srcPath);
-      await fs11.symlink(target, destPath);
+      const target = await fs12.readlink(srcPath);
+      await fs12.symlink(target, destPath);
       continue;
     }
     if (dirent.isFile()) {
-      await fs11.copyFile(srcPath, destPath);
+      await fs12.copyFile(srcPath, destPath);
     }
   }
 }
@@ -60605,15 +61314,15 @@ async function createClaudeRewindBackup(filesChanged, vaultPath) {
   if (!filesChanged || filesChanged.length === 0) {
     return null;
   }
-  const backupRoot = await fs11.mkdtemp(path9.join(os8.tmpdir(), "claudian-rewind-"));
+  const backupRoot = await fs12.mkdtemp(path10.join(os9.tmpdir(), "claudian-rewind-"));
   const entries = [];
-  const backupPathForIndex = (index) => path9.join(backupRoot, String(index));
+  const backupPathForIndex = (index) => path10.join(backupRoot, String(index));
   for (let i2 = 0; i2 < filesChanged.length; i2++) {
     const originalPath = resolveRewindFilePath(filesChanged[i2], vaultPath);
     try {
-      const stats = await fs11.lstat(originalPath);
+      const stats = await fs12.lstat(originalPath);
       if (stats.isSymbolicLink()) {
-        const target = await fs11.readlink(originalPath);
+        const target = await fs12.readlink(originalPath);
         entries.push({ originalPath, existedBefore: true, kind: "symlink", symlinkTarget: target });
         continue;
       }
@@ -60624,7 +61333,7 @@ async function createClaudeRewindBackup(filesChanged, vaultPath) {
         continue;
       }
       if (stats.isFile()) {
-        await fs11.copyFile(originalPath, backupPath);
+        await fs12.copyFile(originalPath, backupPath);
         entries.push({ originalPath, existedBefore: true, kind: "file", backupPath });
         continue;
       }
@@ -60635,7 +61344,7 @@ async function createClaudeRewindBackup(filesChanged, vaultPath) {
         entries.push({ originalPath, existedBefore: false });
         continue;
       }
-      await fs11.rm(backupRoot, { recursive: true, force: true });
+      await fs12.rm(backupRoot, { recursive: true, force: true });
       throw error48;
     }
   }
@@ -60644,20 +61353,20 @@ async function createClaudeRewindBackup(filesChanged, vaultPath) {
     for (const entry of entries) {
       try {
         if (!entry.existedBefore) {
-          await fs11.rm(entry.originalPath, { recursive: true, force: true });
+          await fs12.rm(entry.originalPath, { recursive: true, force: true });
           continue;
         }
-        await fs11.rm(entry.originalPath, { recursive: true, force: true });
-        await fs11.mkdir(path9.dirname(entry.originalPath), { recursive: true });
+        await fs12.rm(entry.originalPath, { recursive: true, force: true });
+        await fs12.mkdir(path10.dirname(entry.originalPath), { recursive: true });
         if (entry.kind === "symlink") {
-          await fs11.symlink(entry.symlinkTarget, entry.originalPath);
+          await fs12.symlink(entry.symlinkTarget, entry.originalPath);
           continue;
         }
         if (entry.kind === "dir") {
           await copyDir(entry.backupPath, entry.originalPath);
           continue;
         }
-        await fs11.copyFile(entry.backupPath, entry.originalPath);
+        await fs12.copyFile(entry.backupPath, entry.originalPath);
       } catch (error48) {
         errors.push(error48);
       }
@@ -60667,7 +61376,7 @@ async function createClaudeRewindBackup(filesChanged, vaultPath) {
     }
   };
   const cleanup = async () => {
-    await fs11.rm(backupRoot, { recursive: true, force: true });
+    await fs12.rm(backupRoot, { recursive: true, force: true });
   };
   return { restore, cleanup };
 }
@@ -61766,8 +62475,8 @@ var ClaudianService = class {
         if (state.chunks.length > 0) {
           yield state.chunks.shift();
         } else {
-          const chunk = await new Promise((resolve5) => {
-            state.resolveChunk = resolve5;
+          const chunk = await new Promise((resolve9) => {
+            state.resolveChunk = resolve9;
           });
           if (chunk) {
             yield chunk;
@@ -62379,10 +63088,10 @@ var CodexAppServerProcess = class {
   }
   async shutdown() {
     if (!this.proc || !this.alive) return;
-    return new Promise((resolve5) => {
+    return new Promise((resolve9) => {
       const onExit = () => {
         clearTimeout(killTimer);
-        resolve5();
+        resolve9();
       };
       this.proc.once("exit", onExit);
       this.proc.kill("SIGTERM");
@@ -62475,7 +63184,7 @@ function resolveCodexExecutionTarget(options) {
 }
 
 // src/providers/codex/runtime/CodexPathMapper.ts
-var path10 = __toESM(require("path"));
+var path11 = __toESM(require("path"));
 function normalizeWindowsPath(value) {
   if (!value) {
     return "";
@@ -62486,13 +63195,13 @@ function normalizeWindowsPath(value) {
   } else if (normalized.startsWith("\\\\?\\")) {
     normalized = normalized.slice("\\\\?\\".length);
   }
-  return path10.win32.normalize(normalized);
+  return path11.win32.normalize(normalized);
 }
 function normalizePosixPath(value) {
   if (!value) {
     return "";
   }
-  const normalized = path10.posix.normalize(value.replace(/\\/g, "/"));
+  const normalized = path11.posix.normalize(value.replace(/\\/g, "/"));
   return normalized === "/" ? normalized : normalized.replace(/\/+$/, "");
 }
 function maybeMapWindowsDriveToWsl(hostPath) {
@@ -62709,13 +63418,13 @@ var CodexRpcTransport = class {
   request(method, params, timeoutMs = DEFAULT_TIMEOUT_MS) {
     const id = this.nextId++;
     const msg = { jsonrpc: "2.0", id, method, params };
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       const timer = timeoutMs > 0 ? setTimeout(() => {
         this.pending.delete(id);
         reject(new Error(`Request timeout: ${method} (${timeoutMs}ms)`));
       }, timeoutMs) : null;
       this.pending.set(id, {
-        resolve: resolve5,
+        resolve: resolve9,
         reject,
         timer
       });
@@ -62815,12 +63524,12 @@ var CodexRpcTransport = class {
 };
 
 // src/providers/codex/runtime/CodexRuntimeContext.ts
-var path11 = __toESM(require("path"));
+var path12 = __toESM(require("path"));
 function normalizeTargetPath(launchSpec, value) {
-  return launchSpec.target.platformFamily === "windows" ? path11.win32.normalize(value) : path11.posix.normalize(value.replace(/\\/g, "/"));
+  return launchSpec.target.platformFamily === "windows" ? path12.win32.normalize(value) : path12.posix.normalize(value.replace(/\\/g, "/"));
 }
 function joinTargetPath(launchSpec, ...parts) {
-  return launchSpec.target.platformFamily === "windows" ? path11.win32.join(...parts) : path11.posix.join(...parts.map((part) => part.replace(/\\/g, "/")));
+  return launchSpec.target.platformFamily === "windows" ? path12.win32.join(...parts) : path12.posix.join(...parts.map((part) => part.replace(/\\/g, "/")));
 }
 function normalizeOptionalTargetPath(launchSpec, value) {
   const trimmed = typeof value === "string" ? value.trim() : "";
@@ -62989,7 +63698,7 @@ var CodexSkillListingService = class {
 };
 
 // src/providers/codex/storage/CodexSkillStorage.ts
-var path12 = __toESM(require("path"));
+var path13 = __toESM(require("path"));
 var CODEX_VAULT_SKILLS_PATH = ".codex/skills";
 var AGENTS_VAULT_SKILLS_PATH = ".agents/skills";
 var CODEX_SKILL_ROOT_OPTIONS = [
@@ -63034,16 +63743,16 @@ function parseCodexSkillPersistenceKey(persistenceKey) {
 }
 function resolveCodexSkillLocationFromPath(skillPath, vaultPath) {
   const usesWindowsPathSemantics = /^[A-Za-z]:[\\/]/.test(skillPath) || /^[A-Za-z]:[\\/]/.test(vaultPath) || skillPath.startsWith("\\\\") || vaultPath.startsWith("\\\\");
-  const pathApi = usesWindowsPathSemantics ? path12.win32 : path12.posix;
+  const pathApi = usesWindowsPathSemantics ? path13.win32 : path13.posix;
   const normalizedSkillPath = pathApi.normalize(skillPath);
   const normalizedVaultPath = pathApi.normalize(vaultPath);
   for (const [rootId, rootPath] of Object.entries(ROOT_PATH_BY_ID)) {
     const rootDir = pathApi.normalize(pathApi.join(normalizedVaultPath, rootPath));
-    const relative3 = pathApi.relative(rootDir, normalizedSkillPath);
-    if (!relative3 || relative3.startsWith(`..${pathApi.sep}`) || relative3 === "..") {
+    const relative4 = pathApi.relative(rootDir, normalizedSkillPath);
+    if (!relative4 || relative4.startsWith(`..${pathApi.sep}`) || relative4 === "..") {
       continue;
     }
-    const parts = relative3.split(pathApi.sep);
+    const parts = relative4.split(pathApi.sep);
     if (parts.length !== 2 || parts[1] !== "SKILL.md" || !parts[0]) {
       continue;
     }
@@ -63274,70 +63983,18 @@ var CodexSkillCatalog = class {
     await this.listProvider.listSkills({ forceReload: true });
   }
 };
-var CodexAvailableCatalogSettings = class {
-  constructor(containerEl, catalog) {
-    this.containerEl = containerEl;
-    this.catalog = catalog;
-    this.entries = [];
-    void this.loadAndRender();
-  }
-  async loadAndRender() {
-    if (!this.catalog) {
-      this.renderUnavailable();
-      return;
-    }
-    this.entries = await this.catalog.listDropdownEntries({ includeBuiltIns: true });
-    this.render();
-  }
-  renderUnavailable() {
-    this.containerEl.empty();
-    const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-    emptyEl.setText("Codex catalog is unavailable.");
-  }
-  render() {
-    this.containerEl.empty();
-    const headerEl = this.containerEl.createDiv({ cls: "claudian-sp-header" });
-    headerEl.createSpan({ text: "Codex Commands & Skills", cls: "claudian-sp-label" });
-    const actionsEl = headerEl.createDiv({ cls: "claudian-sp-header-actions" });
-    const refreshBtn = actionsEl.createEl("button", {
-      cls: "claudian-settings-action-btn",
-      attr: { "aria-label": "Refresh" }
-    });
-    (0, import_obsidian17.setIcon)(refreshBtn, "refresh-cw");
-    refreshBtn.addEventListener("click", () => {
-      void this.loadAndRender();
-    });
-    if (this.entries.length === 0) {
-      const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-      emptyEl.setText("No Codex commands or skills detected.");
-      return;
-    }
-    const listEl = this.containerEl.createDiv({ cls: "claudian-sp-list" });
-    for (const entry of this.entries) {
-      const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
-      const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
-      const headerRow = infoEl.createDiv({ cls: "claudian-sp-item-header" });
-      const prefix = entry.displayPrefix || "$";
-      headerRow.createSpan({ cls: "claudian-sp-item-name", text: `${prefix}${entry.name}` });
-      headerRow.createSpan({ text: entry.kind || "skill", cls: "claudian-slash-item-badge" });
-      if (entry.description) {
-        infoEl.createDiv({ cls: "claudian-sp-item-desc", text: entry.description });
-      }
-    }
-  }
-};
 
 // src/providers/codex/runtime/CodexCliResolver.ts
 init_env();
 
 // src/providers/codex/runtime/CodexBinaryLocator.ts
-var fs12 = __toESM(require("fs"));
-var path13 = __toESM(require("path"));
+var fs13 = __toESM(require("fs"));
+var path14 = __toESM(require("path"));
 init_env();
 init_path();
 function isExistingFile2(filePath) {
   try {
-    return fs12.statSync(filePath).isFile();
+    return fs13.statSync(filePath).isFile();
   } catch (e2) {
     return false;
   }
@@ -63367,7 +64024,7 @@ function findCodexBinaryPath(additionalPath, platform = process.platform) {
   for (const dir of searchEntries) {
     if (!dir) continue;
     for (const binaryName of binaryNames) {
-      const candidate = path13.join(dir, binaryName);
+      const candidate = path14.join(dir, binaryName);
       if (isExistingFile2(candidate)) {
         return candidate;
       }
@@ -64441,10 +65098,155 @@ function serializeSubagentToml(agent) {
 }
 
 // src/providers/codex/ui/CodexSettingsTab.ts
-var fs13 = __toESM(require("fs"));
+var fs15 = __toESM(require("fs"));
 var import_obsidian17 = require("obsidian");
 init_env();
 init_path();
+
+// src/providers/codex/modelOptions.ts
+var fs14 = __toESM(require("node:fs"));
+var os10 = __toESM(require("node:os"));
+var path15 = __toESM(require("node:path"));
+
+// src/providers/codex/types/models.ts
+var DEFAULT_CODEX_MINI_MODEL = "gpt-5.4-mini";
+var DEFAULT_CODEX_PRIMARY_MODEL = "gpt-5.5";
+var FAST_TIER_CODEX_MODEL = DEFAULT_CODEX_PRIMARY_MODEL;
+function formatCodexModelSuffix(suffix) {
+  return suffix.split("-").filter(Boolean).map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1).toLowerCase()).join(" ");
+}
+function formatCodexModelLabel(model) {
+  const match = model.match(/^gpt-([^-]+)(?:-(.+))?$/i);
+  if (!match) {
+    return model;
+  }
+  const [, version2, suffix] = match;
+  return `GPT-${version2}${suffix ? ` ${formatCodexModelSuffix(suffix)}` : ""}`;
+}
+function createCodexModelOption(model, description) {
+  return {
+    value: model,
+    label: formatCodexModelLabel(model),
+    description
+  };
+}
+var DEFAULT_CODEX_MINI_MODEL_LABEL = formatCodexModelLabel(DEFAULT_CODEX_MINI_MODEL);
+var DEFAULT_CODEX_PRIMARY_MODEL_LABEL = formatCodexModelLabel(DEFAULT_CODEX_PRIMARY_MODEL);
+var FAST_TIER_CODEX_MODEL_LABEL = formatCodexModelLabel(FAST_TIER_CODEX_MODEL);
+var FAST_TIER_CODEX_DESCRIPTION = `Enable ${FAST_TIER_CODEX_MODEL_LABEL} fast mode for this conversation. Faster responses use more credits.`;
+var DEFAULT_CODEX_MODELS = [
+  createCodexModelOption(DEFAULT_CODEX_MINI_MODEL, "Fast"),
+  createCodexModelOption(DEFAULT_CODEX_PRIMARY_MODEL, "Latest")
+];
+var DEFAULT_CODEX_MODEL_SET = new Set(DEFAULT_CODEX_MODELS.map((model) => model.value));
+
+// src/providers/codex/modelOptions.ts
+function createCustomCodexModelOption(modelId, description) {
+  return {
+    value: modelId,
+    label: formatCodexModelLabel(modelId),
+    description
+  };
+}
+function getConfiguredEnvModel(settings11) {
+  var _a3;
+  const modelId = (_a3 = getRuntimeEnvironmentVariables(settings11, "codex").OPENAI_MODEL) == null ? void 0 : _a3.trim();
+  return modelId ? modelId : null;
+}
+function getConfiguredEnvCustomModel(settings11) {
+  const modelId = getConfiguredEnvModel(settings11);
+  return modelId && !DEFAULT_CODEX_MODEL_SET.has(modelId) ? modelId : null;
+}
+function parseConfiguredCustomModelIds2(value) {
+  const modelIds = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const line of value.split(/\r?\n/)) {
+    const modelId = line.trim();
+    if (!modelId || seen.has(modelId)) {
+      continue;
+    }
+    seen.add(modelId);
+    modelIds.push(modelId);
+  }
+  return modelIds;
+}
+function readCodexConfiguredModelOptions() {
+  var _a3, _b2;
+  try {
+    const configPath = path15.join(os10.homedir(), ".codex", "config.toml");
+    if (!fs14.existsSync(configPath)) {
+      return [];
+    }
+    const content = fs14.readFileSync(configPath, "utf8");
+    const models = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const match of content.matchAll(/^(?:model|review_model)\s*=\s*"([^"]+)"/gm)) {
+      const value = (_b2 = (_a3 = match[1]) == null ? void 0 : _a3.trim()) != null ? _b2 : "";
+      if (!value || seen.has(value)) {
+        continue;
+      }
+      seen.add(value);
+      models.push({
+        value,
+        label: formatCodexModelLabel(value),
+        description: "Configured in ~/.codex/config.toml"
+      });
+    }
+    return models;
+  } catch (e2) {
+    return [];
+  }
+}
+function mergeUniqueModelOptions2(...lists) {
+  var _a3;
+  const seen = /* @__PURE__ */ new Set();
+  const merged = [];
+  for (const list of lists) {
+    for (const model of list) {
+      if (!((_a3 = model == null ? void 0 : model.value) == null ? void 0 : _a3.trim()) || seen.has(model.value)) {
+        continue;
+      }
+      seen.add(model.value);
+      merged.push(model);
+    }
+  }
+  return merged;
+}
+function getCodexModelOptions(settings11) {
+  const models = [...DEFAULT_CODEX_MODELS];
+  const seenValues = new Set(models.map((model) => model.value));
+  const configuredModels = readCodexConfiguredModelOptions();
+  const envModel = getConfiguredEnvCustomModel(settings11);
+  if (envModel) {
+    seenValues.add(envModel);
+    models.unshift(createCustomCodexModelOption(envModel, "Custom (env)"));
+  }
+  const codexSettings = getCodexProviderSettings(settings11);
+  for (const modelId of parseConfiguredCustomModelIds2(codexSettings.customModels)) {
+    if (seenValues.has(modelId)) {
+      continue;
+    }
+    seenValues.add(modelId);
+    models.push(createCustomCodexModelOption(modelId, "Custom model"));
+  }
+  return mergeUniqueModelOptions2(configuredModels, models);
+}
+function resolveCodexModelSelection(settings11, currentModel) {
+  var _a3, _b2;
+  const envModel = getConfiguredEnvModel(settings11);
+  if (envModel) {
+    return envModel;
+  }
+  const configuredModels = readCodexConfiguredModelOptions();
+  if (configuredModels.length > 0) {
+    return configuredModels[0].value;
+  }
+  const modelOptions = getCodexModelOptions(settings11);
+  if (currentModel && modelOptions.some((option) => option.value === currentModel)) {
+    return currentModel;
+  }
+  return (_b2 = (_a3 = modelOptions[0]) == null ? void 0 : _a3.value) != null ? _b2 : DEFAULT_CODEX_PRIMARY_MODEL;
+}
 
 // src/providers/codex/ui/CodexSkillSettings.ts
 var import_obsidian15 = require("obsidian");
@@ -64750,7 +65552,7 @@ var CodexSubagentModal = class extends import_obsidian16.Modal {
     new import_obsidian16.Setting(details).setName("Model").setDesc("Model override (leave empty to inherit)").addText((text) => {
       var _a4, _b3;
       this._modelInput = text.inputEl;
-      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.model) != null ? _b3 : "").setPlaceholder("gpt-5.4");
+      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.model) != null ? _b3 : "").setPlaceholder(DEFAULT_CODEX_PRIMARY_MODEL);
     });
     new import_obsidian16.Setting(details).setName("Reasoning effort").setDesc("Model reasoning effort level").addDropdown((dropdown) => {
       for (const opt of REASONING_EFFORT_OPTIONS) {
@@ -64971,6 +65773,18 @@ var codexSettingsTabRenderer = {
     const hostnameKey = getHostnameKey();
     const isWindowsHost = process.platform === "win32";
     let installationMethod = codexSettings.installationMethod;
+    const reconcileActiveCodexModelSelection = () => {
+      const activeProvider = settingsBag.settingsProvider;
+      if (activeProvider !== "codex") {
+        return;
+      }
+      const currentModel = typeof settingsBag.model === "string" ? settingsBag.model : "";
+      const nextModel = resolveCodexModelSelection(settingsBag, currentModel);
+      if (!nextModel || nextModel === currentModel) {
+        return;
+      }
+      settingsBag.model = nextModel;
+    };
     new import_obsidian17.Setting(container).setName(t("settings.setup")).setHeading();
     new import_obsidian17.Setting(container).setName("Enable Codex provider").setDesc("When enabled, Codex models appear in the model selector for new conversations. Existing Codex sessions are preserved.").addToggle(
       (toggle) => toggle.setValue(codexSettings.enabled).onChange(async (value) => {
@@ -65025,10 +65839,10 @@ var codexSettingsTabRenderer = {
         return null;
       }
       const expandedPath = expandHomePath(trimmed);
-      if (!fs13.existsSync(expandedPath)) {
+      if (!fs15.existsSync(expandedPath)) {
         return t("settings.cliPath.validation.notExist");
       }
-      const stat = fs13.statSync(expandedPath);
+      const stat = fs15.statSync(expandedPath);
       if (!stat.isFile()) {
         return t("settings.cliPath.validation.isDirectory");
       }
@@ -65130,6 +65944,62 @@ var codexSettingsTabRenderer = {
       { value: "detailed", label: "Detailed" },
       { value: "none", label: "Off" }
     ];
+    new import_obsidian17.Setting(container).setName("Custom models").setDesc("Append additional Codex model IDs to the picker, one per line. OPENAI_MODEL still takes precedence when set.").addTextArea((text) => {
+      let pendingCustomModels = codexSettings.customModels;
+      let savedCustomModels = codexSettings.customModels;
+      const reconcileInactiveCodexProjection = (previousCustomModels) => {
+        if (settingsBag.settingsProvider === "codex") {
+          return false;
+        }
+        const savedProviderModel = settingsBag.savedProviderModel && typeof settingsBag.savedProviderModel === "object" ? settingsBag.savedProviderModel : {};
+        const currentSavedModel = typeof savedProviderModel.codex === "string" ? savedProviderModel.codex : "";
+        if (!currentSavedModel) {
+          return false;
+        }
+        const previousCustomModelIds = new Set(parseConfiguredCustomModelIds2(previousCustomModels));
+        if (!previousCustomModelIds.has(currentSavedModel)) {
+          return false;
+        }
+        const nextSavedModel = resolveCodexModelSelection(settingsBag, currentSavedModel);
+        if (!nextSavedModel || nextSavedModel === currentSavedModel) {
+          return false;
+        }
+        settingsBag.savedProviderModel = {
+          ...savedProviderModel,
+          codex: nextSavedModel
+        };
+        return true;
+      };
+      const commitCustomModels = async () => {
+        const previousCustomModels = savedCustomModels;
+        const previousModel = typeof settingsBag.model === "string" ? settingsBag.model : "";
+        const previousTitleModel = typeof settingsBag.titleGenerationModel === "string" ? settingsBag.titleGenerationModel : "";
+        if (pendingCustomModels !== savedCustomModels) {
+          updateCodexProviderSettings(settingsBag, { customModels: pendingCustomModels });
+          savedCustomModels = pendingCustomModels;
+        }
+        reconcileActiveCodexModelSelection();
+        const didReconcileInactiveProjection = reconcileInactiveCodexProjection(previousCustomModels);
+        const didReconcileTitleModel = ProviderSettingsCoordinator.reconcileTitleGenerationModelSelection(settingsBag);
+        const nextModel = typeof settingsBag.model === "string" ? settingsBag.model : "";
+        const nextTitleModel = typeof settingsBag.titleGenerationModel === "string" ? settingsBag.titleGenerationModel : "";
+        const didModelSelectionChange = previousModel !== nextModel;
+        const didCustomModelsChange = previousCustomModels !== savedCustomModels;
+        if (!didCustomModelsChange && !didModelSelectionChange && !didReconcileInactiveProjection && !didReconcileTitleModel && previousTitleModel === nextTitleModel) {
+          return;
+        }
+        await context.plugin.saveSettings();
+        context.refreshModelSelectors();
+      };
+      text.setPlaceholder("gpt-5.6-preview\no4-mini\nmy-custom-model").setValue(codexSettings.customModels).onChange((value) => {
+        pendingCustomModels = value;
+      });
+      text.inputEl.rows = 4;
+      text.inputEl.cols = 40;
+      text.inputEl.addEventListener("blur", () => {
+        void commitCustomModels();
+      });
+    });
     new import_obsidian17.Setting(container).setName("Reasoning summary").setDesc("Show a summary of the model's reasoning process in the thinking block.").addDropdown((dropdown) => {
       for (const opt of SUMMARY_OPTIONS) {
         dropdown.addOption(opt.value, opt.label);
@@ -65143,20 +66013,19 @@ var codexSettingsTabRenderer = {
         await context.plugin.saveSettings();
       });
     });
+    const summarizeModels = (models) => {
+      if (models.length === 0) {
+        return "No models detected.";
+      }
+      const values = models.map((model) => model.value);
+      return values.length > 3 ? `${values.slice(0, 3).join(", ")} +${values.length - 3} more` : values.join(", ");
+    };
     const codexDetectedSetting = new import_obsidian17.Setting(container).setName("Current environment models").setDesc("Read models from ~/.codex/config.toml and current Codex environment, then refresh the picker.").addButton((button) => button.setButtonText("Refresh now").onClick(async () => {
+      var _a3, _b2, _c, _d2;
       button.setDisabled(true);
       try {
-        const envModels = [];
-        const envVars = getRuntimeEnvironmentVariables(settingsBag, "codex");
-        if (envVars.OPENAI_MODEL) {
-          envModels.push({
-            value: envVars.OPENAI_MODEL,
-            label: envVars.OPENAI_MODEL,
-            description: "Custom (env)"
-          });
-        }
         const configuredModels = readCodexConfiguredModelOptions();
-        const mergedModels = mergeUniqueModelOptions(envModels, configuredModels);
+        const mergedModels = getCodexModelOptions(settingsBag);
         if (mergedModels.length === 0) {
           codexDetectedStatus.setText("No models detected from current Codex environment.");
           new import_obsidian17.Notice("No Codex models detected in the current environment.");
@@ -65164,37 +66033,22 @@ var codexSettingsTabRenderer = {
         }
         settingsBag.savedProviderModel = {
           ...settingsBag.savedProviderModel,
-          codex: mergedModels[0].value
+          codex: (_b2 = (_a3 = configuredModels[0]) == null ? void 0 : _a3.value) != null ? _b2 : mergedModels[0].value
         };
         if (settingsBag.settingsProvider === "codex") {
-          settingsBag.model = mergedModels[0].value;
+          settingsBag.model = (_d2 = (_c = configuredModels[0]) == null ? void 0 : _c.value) != null ? _d2 : mergedModels[0].value;
         }
         await context.plugin.saveSettings();
         context.refreshModelSelectors();
-        codexDetectedStatus.setText(`Detected ${mergedModels.length} model(s): ${summarizeDetectedModels(mergedModels)}`);
+        codexDetectedStatus.setText(`Detected ${mergedModels.length} model(s): ${summarizeModels(mergedModels)}`);
         new import_obsidian17.Notice(`Codex models refreshed: ${mergedModels.length} detected.`);
       } finally {
         button.setDisabled(false);
       }
     }));
     const codexDetectedStatus = codexDetectedSetting.descEl.createDiv({ cls: "claudian-sp-settings-desc" });
-    codexDetectedStatus.setText(`Detected now: ${summarizeDetectedModels(mergeUniqueModelOptions((() => {
-      const envVars = getRuntimeEnvironmentVariables(settingsBag, "codex");
-      return envVars.OPENAI_MODEL ? [{
-        value: envVars.OPENAI_MODEL,
-        label: envVars.OPENAI_MODEL,
-        description: "Custom (env)"
-      }] : [];
-    })(), readCodexConfiguredModelOptions()))}`);
+    codexDetectedStatus.setText(`Detected now: ${summarizeModels(getCodexModelOptions(settingsBag))}`);
     const codexCatalog = codexWorkspace.commandCatalog;
-    new import_obsidian17.Setting(container).setName("Commands & Skills").setHeading();
-    const codexAvailableDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
-    codexAvailableDesc.createEl("p", {
-      cls: "setting-item-description",
-      text: "Shows commands and skills currently available to Codex from the current environment."
-    });
-    const codexAvailableContainer = container.createDiv({ cls: "claudian-slash-commands-container" });
-    new CodexAvailableCatalogSettings(codexAvailableContainer, codexCatalog);
     if (codexCatalog) {
       new import_obsidian17.Setting(container).setName("Codex Skills").setHeading();
       const skillsDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
@@ -65231,8 +66085,6 @@ var codexSettingsTabRenderer = {
       text: "Learn more",
       href: "https://developers.openai.com/codex/mcp"
     });
-    const codexMcpContainer = container.createDiv({ cls: "claudian-mcp-container" });
-    new CodexMcpSettings(codexMcpContainer, codexWorkspace.mcpManager);
     renderEnvironmentSettingsSection({
       container,
       plugin: context.plugin,
@@ -65240,7 +66092,10 @@ var codexSettingsTabRenderer = {
       heading: t("settings.environment"),
       name: "Codex environment",
       desc: "Codex-owned runtime variables only. Use this for OPENAI_* and CODEX_* settings. If Codex auto-detection needs help, add its install directory to shared PATH instead of this provider section.",
-      placeholder: "OPENAI_API_KEY=your-key\nOPENAI_BASE_URL=https://api.openai.com/v1\nOPENAI_MODEL=gpt-5.4\nCODEX_SANDBOX=workspace-write",
+      placeholder: `OPENAI_API_KEY=your-key
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=${DEFAULT_CODEX_PRIMARY_MODEL}
+CODEX_SANDBOX=workspace-write`,
       renderCustomContextLimits: (target) => context.renderCustomContextLimits(target, "codex")
     });
   }
@@ -65250,70 +66105,11 @@ var codexSettingsTabRenderer = {
 function createCodexCliResolver() {
   return new CodexCliResolver();
 }
-function readCodexMcpEntries() {
-  try {
-    const fs22 = require("fs");
-    const path19 = require("path");
-    const os11 = require("os");
-    const configPath = path19.join(os11.homedir(), ".codex", "config.toml");
-    if (!fs22.existsSync(configPath)) {
-      return [];
-    }
-    const content = fs22.readFileSync(configPath, "utf-8");
-    const entries = [];
-    const seen = /* @__PURE__ */ new Set();
-    for (const match of content.matchAll(/^\[mcp_servers\.([^\].]+)\]$/gm)) {
-      const name = match[1] ? match[1].trim() : "";
-      if (!name || seen.has(name) || name.endsWith(".env")) {
-        continue;
-      }
-      seen.add(name);
-      entries.push({
-        name,
-        enabled: true,
-        contextSaving: false,
-        config: {},
-        disabledTools: []
-      });
-    }
-    return entries.sort((left, right) => left.name.localeCompare(right.name));
-  } catch (e2) {
-    return [];
-  }
-}
-var CodexMcpServerManager = class {
-  constructor() {
-    this.servers = [];
-  }
-  async loadServers() {
-    this.servers = readCodexMcpEntries();
-  }
-  getServers() {
-    return this.servers;
-  }
-  getEnabledCount() {
-    return this.servers.filter((server) => server.enabled).length;
-  }
-  getContextSavingServers() {
-    return [];
-  }
-  getContextSavingNames() {
-    return /* @__PURE__ */ new Set();
-  }
-  extractMentions(_text) {
-    return /* @__PURE__ */ new Set();
-  }
-  transformMentions(text) {
-    return text;
-  }
-};
 async function createCodexWorkspaceServices(plugin, vaultAdapter, homeAdapter) {
   const subagentStorage = new CodexSubagentStorage(vaultAdapter);
   const agentMentionProvider = new CodexAgentMentionProvider(subagentStorage);
   await agentMentionProvider.loadAgents();
   const skillListProvider = new CodexSkillListingService(plugin);
-  const mcpServerManager = new CodexMcpServerManager();
-  await mcpServerManager.loadServers();
   const commandCatalog = new CodexSkillCatalog(
     new CodexSkillStorage(
       vaultAdapter,
@@ -65326,8 +66122,6 @@ async function createCodexWorkspaceServices(plugin, vaultAdapter, homeAdapter) {
     subagentStorage,
     commandCatalog,
     agentMentionProvider,
-    mcpServerManager,
-    mcpManager: mcpServerManager,
     cliResolver: createCodexCliResolver(),
     settingsTabRenderer: codexSettingsTabRenderer,
     refreshAgentMentions: async () => {
@@ -65345,6 +66139,61 @@ var codexWorkspaceRegistration = {
 function getCodexWorkspaceServices() {
   return ProviderWorkspaceRegistry.requireServices("codex");
 }
+
+// src/core/auxiliary/QueryBackedInlineEditService.ts
+var QueryBackedInlineEditService = class {
+  constructor(runner) {
+    this.runner = runner;
+    this.abortController = null;
+    this.hasConversation = false;
+  }
+  setModelOverride(model) {
+    const trimmed = model == null ? void 0 : model.trim();
+    this.modelOverride = trimmed ? trimmed : void 0;
+  }
+  resetConversation() {
+    this.runner.reset();
+    this.hasConversation = false;
+  }
+  async editText(request) {
+    this.resetConversation();
+    return this.sendMessage(buildInlineEditPrompt(request));
+  }
+  async continueConversation(message, contextFiles) {
+    if (!this.hasConversation) {
+      return { success: false, error: "No active conversation to continue" };
+    }
+    let prompt = message;
+    if (contextFiles && contextFiles.length > 0) {
+      prompt = appendContextFiles(message, contextFiles);
+    }
+    return this.sendMessage(prompt);
+  }
+  cancel() {
+    var _a3;
+    (_a3 = this.abortController) == null ? void 0 : _a3.abort();
+    this.abortController = null;
+  }
+  async sendMessage(prompt) {
+    this.abortController = new AbortController();
+    try {
+      const text = await this.runner.query({
+        abortController: this.abortController,
+        model: this.modelOverride,
+        systemPrompt: getInlineEditSystemPrompt()
+      }, prompt);
+      this.hasConversation = true;
+      return parseInlineEditResponse(text);
+    } catch (error48) {
+      return {
+        success: false,
+        error: error48 instanceof Error ? error48.message : "Unknown error"
+      };
+    } finally {
+      this.abortController = null;
+    }
+  }
+};
 
 // src/providers/codex/runtime/CodexAuxQueryRunner.ts
 var CodexAuxQueryRunner = class {
@@ -65376,8 +66225,8 @@ var CodexAuxQueryRunner = class {
     let accumulatedText = "";
     let turnError = null;
     let resolveWait = null;
-    const donePromise = new Promise((resolve5) => {
-      resolveWait = resolve5;
+    const donePromise = new Promise((resolve9) => {
+      resolveWait = resolve9;
     });
     this.transport.onNotification("item/agentMessage/delta", (params) => {
       var _a4;
@@ -65460,7 +66309,7 @@ var CodexAuxQueryRunner = class {
       this.plugin.settings,
       "codex"
     );
-    return (_a3 = providerSettings.model) != null ? _a3 : "gpt-5.4";
+    return (_a3 = providerSettings.model) != null ? _a3 : DEFAULT_CODEX_PRIMARY_MODEL;
   }
   async startProcess() {
     this.launchSpec = resolveCodexAppServerLaunchSpec(this.plugin, "codex");
@@ -65478,50 +66327,60 @@ var CodexAuxQueryRunner = class {
 };
 
 // src/providers/codex/auxiliary/CodexInlineEditService.ts
-var CodexInlineEditService = class {
+var CodexInlineEditService = class extends QueryBackedInlineEditService {
   constructor(plugin) {
+    super(new CodexAuxQueryRunner(plugin));
+  }
+};
+
+// src/core/auxiliary/QueryBackedInstructionRefineService.ts
+var QueryBackedInstructionRefineService = class {
+  constructor(runner) {
+    this.runner = runner;
     this.abortController = null;
-    this.hasThread = false;
-    this.plugin = plugin;
-    this.runner = new CodexAuxQueryRunner(plugin);
+    this.existingInstructions = "";
+    this.hasConversation = false;
+  }
+  setModelOverride(model) {
+    const trimmed = model == null ? void 0 : model.trim();
+    this.modelOverride = trimmed ? trimmed : void 0;
   }
   resetConversation() {
     this.runner.reset();
-    this.hasThread = false;
+    this.hasConversation = false;
   }
-  async editText(request) {
+  async refineInstruction(rawInstruction, existingInstructions, onProgress) {
     this.resetConversation();
-    const prompt = buildInlineEditPrompt(request);
-    return this.sendMessage(prompt);
+    this.existingInstructions = existingInstructions;
+    return this.sendMessage(`Please refine this instruction: "${rawInstruction}"`, onProgress);
   }
-  async continueConversation(message, contextFiles) {
-    if (!this.hasThread) {
+  async continueConversation(message, onProgress) {
+    if (!this.hasConversation) {
       return { success: false, error: "No active conversation to continue" };
     }
-    let prompt = message;
-    if (contextFiles && contextFiles.length > 0) {
-      prompt = appendContextFiles(message, contextFiles);
-    }
-    return this.sendMessage(prompt);
+    return this.sendMessage(message, onProgress);
   }
   cancel() {
-    if (this.abortController) {
-      this.abortController.abort();
-      this.abortController = null;
-    }
+    var _a3;
+    (_a3 = this.abortController) == null ? void 0 : _a3.abort();
+    this.abortController = null;
   }
-  async sendMessage(prompt) {
+  async sendMessage(prompt, onProgress) {
     this.abortController = new AbortController();
     try {
       const text = await this.runner.query({
-        systemPrompt: getInlineEditSystemPrompt(),
-        abortController: this.abortController
+        abortController: this.abortController,
+        model: this.modelOverride,
+        onTextChunk: onProgress ? (accumulatedText) => onProgress(parseInstructionRefineResponse(accumulatedText)) : void 0,
+        systemPrompt: buildRefineSystemPrompt(this.existingInstructions)
       }, prompt);
-      this.hasThread = true;
-      return parseInlineEditResponse(text);
+      this.hasConversation = true;
+      return parseInstructionRefineResponse(text);
     } catch (error48) {
-      const msg = error48 instanceof Error ? error48.message : "Unknown error";
-      return { success: false, error: msg };
+      return {
+        success: false,
+        error: error48 instanceof Error ? error48.message : "Unknown error"
+      };
     } finally {
       this.abortController = null;
     }
@@ -65529,62 +66388,9 @@ var CodexInlineEditService = class {
 };
 
 // src/providers/codex/auxiliary/CodexInstructionRefineService.ts
-var CodexInstructionRefineService = class {
+var CodexInstructionRefineService = class extends QueryBackedInstructionRefineService {
   constructor(plugin) {
-    this.abortController = null;
-    this.existingInstructions = "";
-    this.hasThread = false;
-    this.runner = new CodexAuxQueryRunner(plugin);
-  }
-  resetConversation() {
-    this.runner.reset();
-    this.hasThread = false;
-  }
-  async refineInstruction(rawInstruction, existingInstructions, onProgress) {
-    this.resetConversation();
-    this.existingInstructions = existingInstructions;
-    const prompt = `Please refine this instruction: "${rawInstruction}"`;
-    return this.sendMessage(prompt, onProgress);
-  }
-  async continueConversation(message, onProgress) {
-    if (!this.hasThread) {
-      return { success: false, error: "No active conversation to continue" };
-    }
-    return this.sendMessage(message, onProgress);
-  }
-  cancel() {
-    if (this.abortController) {
-      this.abortController.abort();
-      this.abortController = null;
-    }
-  }
-  async sendMessage(prompt, onProgress) {
-    this.abortController = new AbortController();
-    try {
-      const text = await this.runner.query({
-        systemPrompt: buildRefineSystemPrompt(this.existingInstructions),
-        abortController: this.abortController,
-        onTextChunk: onProgress ? (accumulated) => onProgress(this.parseResponse(accumulated)) : void 0
-      }, prompt);
-      this.hasThread = true;
-      return this.parseResponse(text);
-    } catch (error48) {
-      const msg = error48 instanceof Error ? error48.message : "Unknown error";
-      return { success: false, error: msg };
-    } finally {
-      this.abortController = null;
-    }
-  }
-  parseResponse(text) {
-    const match = text.match(/<instruction>([\s\S]*?)<\/instruction>/);
-    if (match) {
-      return { success: true, refinedInstruction: match[1].trim() };
-    }
-    const trimmed = text.trim();
-    if (trimmed) {
-      return { success: true, clarification: trimmed };
-    }
-    return { success: false, error: "Empty response" };
+    super(new CodexAuxQueryRunner(plugin));
   }
 };
 
@@ -65607,75 +66413,150 @@ var CodexTaskResultInterpreter = class {
   }
 };
 
-// src/providers/codex/auxiliary/CodexTitleGenerationService.ts
-var CodexTitleGenerationService = class {
-  constructor(plugin) {
+// src/core/auxiliary/QueryBackedTitleGenerationService.ts
+var QueryBackedTitleGenerationService = class {
+  constructor(options) {
+    this.options = options;
     this.activeGenerations = /* @__PURE__ */ new Map();
-    this.plugin = plugin;
   }
   async generateTitle(conversationId, userMessage, callback) {
+    var _a3, _b2;
     const existing = this.activeGenerations.get(conversationId);
-    if (existing) existing.abort();
+    if (existing) {
+      existing.abortController.abort();
+      existing.runner.reset();
+    }
     const abortController = new AbortController();
-    this.activeGenerations.set(conversationId, abortController);
-    const truncated = userMessage.length > 500 ? userMessage.substring(0, 500) + "..." : userMessage;
-    const prompt = `User's request:
-"""
-${truncated}
-"""
-
-Generate a title for this conversation:`;
-    const runner = new CodexAuxQueryRunner(this.plugin);
+    const runner = this.options.createRunner();
+    const generation = { abortController, runner };
+    this.activeGenerations.set(conversationId, generation);
     try {
       const text = await runner.query({
-        systemPrompt: TITLE_GENERATION_SYSTEM_PROMPT,
-        model: this.resolveTitleModel(),
-        abortController
-      }, prompt);
-      const title = this.parseTitle(text);
-      if (title) {
-        await this.safeCallback(callback, conversationId, { success: true, title });
-      } else {
-        await this.safeCallback(callback, conversationId, {
-          success: false,
-          error: "Failed to parse title from response"
-        });
-      }
+        abortController,
+        model: (_b2 = (_a3 = this.options).resolveModel) == null ? void 0 : _b2.call(_a3),
+        systemPrompt: TITLE_GENERATION_SYSTEM_PROMPT
+      }, buildTitleGenerationPrompt(userMessage));
+      const title = parseTitleGenerationResponse(text);
+      await this.safeCallback(
+        callback,
+        conversationId,
+        title ? { success: true, title } : { success: false, error: "Failed to parse title from response" }
+      );
     } catch (error48) {
-      const msg = error48 instanceof Error ? error48.message : "Unknown error";
-      await this.safeCallback(callback, conversationId, { success: false, error: msg });
+      await this.safeCallback(callback, conversationId, {
+        success: false,
+        error: error48 instanceof Error ? error48.message : "Unknown error"
+      });
     } finally {
       runner.reset();
-      this.activeGenerations.delete(conversationId);
+      if (this.activeGenerations.get(conversationId) === generation) {
+        this.activeGenerations.delete(conversationId);
+      }
     }
   }
   cancel() {
-    for (const controller of this.activeGenerations.values()) {
-      controller.abort();
+    for (const active of this.activeGenerations.values()) {
+      active.abortController.abort();
+      active.runner.reset();
     }
     this.activeGenerations.clear();
-  }
-  resolveTitleModel() {
-    return this.plugin.settings.titleGenerationModel || void 0;
-  }
-  parseTitle(responseText) {
-    const trimmed = responseText.trim();
-    if (!trimmed) return null;
-    let title = trimmed;
-    if (title.startsWith('"') && title.endsWith('"') || title.startsWith("'") && title.endsWith("'")) {
-      title = title.slice(1, -1);
-    }
-    title = title.replace(/[.!?:;,]+$/, "");
-    if (title.length > 50) {
-      title = title.substring(0, 47) + "...";
-    }
-    return title || null;
   }
   async safeCallback(callback, conversationId, result) {
     try {
       await callback(conversationId, result);
     } catch (e2) {
     }
+  }
+};
+
+// src/providers/codex/ui/CodexChatUIConfig.ts
+var EFFORT_LEVELS2 = [
+  { value: "low", label: "Low" },
+  { value: "medium", label: "Medium" },
+  { value: "high", label: "High" },
+  { value: "xhigh", label: "XHigh" }
+];
+var CODEX_PERMISSION_MODE_TOGGLE = {
+  inactiveValue: "normal",
+  inactiveLabel: "Safe",
+  activeValue: "yolo",
+  activeLabel: "YOLO",
+  planValue: "plan",
+  planLabel: "Plan"
+};
+var CODEX_SERVICE_TIER_TOGGLE = {
+  inactiveValue: "default",
+  inactiveLabel: "Standard",
+  activeValue: "fast",
+  activeLabel: "Fast",
+  description: FAST_TIER_CODEX_DESCRIPTION
+};
+var DEFAULT_CONTEXT_WINDOW = 2e5;
+function looksLikeCodexModel(model) {
+  return /^gpt-/i.test(model) || /^o\d/i.test(model);
+}
+var codexChatUIConfig = {
+  getModelOptions(settings11) {
+    return getCodexModelOptions(settings11);
+  },
+  ownsModel(model, settings11) {
+    if (this.getModelOptions(settings11).some((option) => option.value === model)) {
+      return true;
+    }
+    return looksLikeCodexModel(model);
+  },
+  isAdaptiveReasoningModel(_model, _settings) {
+    return true;
+  },
+  getReasoningOptions(_model, _settings) {
+    return [...EFFORT_LEVELS2];
+  },
+  getDefaultReasoningValue(_model, _settings) {
+    return "medium";
+  },
+  getContextWindowSize() {
+    return DEFAULT_CONTEXT_WINDOW;
+  },
+  isDefaultModel(model) {
+    return DEFAULT_CODEX_MODEL_SET.has(model);
+  },
+  applyModelDefaults() {
+  },
+  normalizeModelVariant(model, settings11) {
+    if (getCodexModelOptions(settings11).some((option) => option.value === model)) {
+      return model;
+    }
+    return DEFAULT_CODEX_PRIMARY_MODEL;
+  },
+  getCustomModelIds(envVars) {
+    const ids = /* @__PURE__ */ new Set();
+    if (envVars.OPENAI_MODEL && !DEFAULT_CODEX_MODEL_SET.has(envVars.OPENAI_MODEL)) {
+      ids.add(envVars.OPENAI_MODEL);
+    }
+    return ids;
+  },
+  getPermissionModeToggle() {
+    return CODEX_PERMISSION_MODE_TOGGLE;
+  },
+  getServiceTierToggle(settings11) {
+    return settings11.model === FAST_TIER_CODEX_MODEL ? CODEX_SERVICE_TIER_TOGGLE : null;
+  },
+  getProviderIcon() {
+    return OPENAI_PROVIDER_ICON;
+  }
+};
+
+// src/providers/codex/auxiliary/CodexTitleGenerationService.ts
+var CodexTitleGenerationService = class extends QueryBackedTitleGenerationService {
+  constructor(plugin) {
+    super({
+      createRunner: () => new CodexAuxQueryRunner(plugin),
+      resolveModel: () => {
+        const settings11 = plugin.settings;
+        const titleModel = typeof settings11.titleGenerationModel === "string" ? settings11.titleGenerationModel : "";
+        return codexChatUIConfig.ownsModel(titleModel, settings11) ? titleModel : void 0;
+      }
+    });
   }
 };
 
@@ -65703,135 +66584,6 @@ function getCodexState(providerState) {
   return providerState != null ? providerState : {};
 }
 
-// src/providers/codex/ui/CodexChatUIConfig.ts
-var OPENAI_ICON = {
-  viewBox: "-1 -.1 949.1 959.8",
-  path: "m925.8 456.3c10.4 23.2 17 48 19.7 73.3 2.6 25.3 1.3 50.9-4.1 75.8-5.3 24.9-14.5 48.8-27.3 70.8-8.4 14.7-18.3 28.5-29.7 41.2-11.3 12.6-23.9 24-37.6 34-13.8 10-28.5 18.4-44.1 25.3-15.5 6.8-31.7 12-48.3 15.4-7.8 24.2-19.4 47.1-34.4 67.7-14.9 20.6-33 38.7-53.6 53.6-20.6 15-43.4 26.6-67.6 34.4-24.2 7.9-49.5 11.8-75 11.8-16.9.1-33.9-1.7-50.5-5.1-16.5-3.5-32.7-8.8-48.2-15.7s-30.2-15.5-43.9-25.5c-13.6-10-26.2-21.5-37.4-34.2-25 5.4-50.6 6.7-75.9 4.1-25.3-2.7-50.1-9.3-73.4-19.7-23.2-10.3-44.7-24.3-63.6-41.4s-35-37.1-47.7-59.1c-8.5-14.7-15.5-30.2-20.8-46.3s-8.8-32.7-10.6-49.6c-1.8-16.8-1.7-33.8.1-50.7 1.8-16.8 5.5-33.4 10.8-49.5-17-18.9-31-40.4-41.4-63.6-10.3-23.3-17-48-19.6-73.3-2.7-25.3-1.3-50.9 4-75.8s14.5-48.8 27.3-70.8c8.4-14.7 18.3-28.6 29.6-41.2s24-24 37.7-34 28.5-18.5 44-25.3c15.6-6.9 31.8-12 48.4-15.4 7.8-24.3 19.4-47.1 34.3-67.7 15-20.6 33.1-38.7 53.7-53.7 20.6-14.9 43.4-26.5 67.6-34.4 24.2-7.8 49.5-11.8 75-11.7 16.9-.1 33.9 1.6 50.5 5.1s32.8 8.7 48.3 15.6c15.5 7 30.2 15.5 43.9 25.5 13.7 10.1 26.3 21.5 37.5 34.2 24.9-5.3 50.5-6.6 75.8-4s50 9.3 73.3 19.6c23.2 10.4 44.7 24.3 63.6 41.4 18.9 17 35 36.9 47.7 59 8.5 14.6 15.5 30.1 20.8 46.3 5.3 16.1 8.9 32.7 10.6 49.6 1.8 16.9 1.8 33.9-.1 50.8-1.8 16.9-5.5 33.5-10.8 49.6 17.1 18.9 31 40.3 41.4 63.6zm-333.2 426.9c21.8-9 41.6-22.3 58.3-39s30-36.5 39-58.4c9-21.8 13.7-45.2 13.7-68.8v-223q-.1-.3-.2-.7-.1-.3-.3-.6-.2-.3-.5-.5-.3-.3-.6-.4l-80.7-46.6v269.4c0 2.7-.4 5.5-1.1 8.1-.7 2.7-1.7 5.2-3.1 7.6s-3 4.6-5 6.5a32.1 32.1 0 0 1-6.5 5l-191.1 110.3c-1.6 1-4.3 2.4-5.7 3.2 7.9 6.7 16.5 12.6 25.5 17.8 9.1 5.2 18.5 9.6 28.3 13.2 9.8 3.5 19.9 6.2 30.1 8 10.3 1.8 20.7 2.7 31.1 2.7 23.6 0 47-4.7 68.8-13.8zm-455.1-151.4c11.9 20.5 27.6 38.3 46.3 52.7 18.8 14.4 40.1 24.9 62.9 31s46.6 7.7 70 4.6 45.9-10.7 66.4-22.5l193.2-111.5.5-.5q.2-.2.3-.6.2-.3.3-.6v-94l-233.2 134.9c-2.4 1.4-4.9 2.4-7.5 3.2-2.7.7-5.4 1-8.2 1-2.7 0-5.4-.3-8.1-1-2.6-.8-5.2-1.8-7.6-3.2l-191.1-110.4c-1.7-1-4.2-2.5-5.6-3.4-1.8 10.3-2.7 20.7-2.7 31.1s1 20.8 2.8 31.1c1.8 10.2 4.6 20.3 8.1 30.1 3.6 9.8 8 19.2 13.2 28.2zm-50.2-417c-11.8 20.5-19.4 43.1-22.5 66.5s-1.5 47.1 4.6 70c6.1 22.8 16.6 44.1 31 62.9 14.4 18.7 32.3 34.4 52.7 46.2l193.1 111.6q.3.1.7.2h.7q.4 0 .7-.2.3-.1.6-.3l81-46.8-233.2-134.6c-2.3-1.4-4.5-3.1-6.5-5a32.1 32.1 0 0 1-5-6.5c-1.3-2.4-2.4-4.9-3.1-7.6-.7-2.6-1.1-5.3-1-8.1v-227.1c-9.8 3.6-19.3 8-28.3 13.2-9 5.3-17.5 11.3-25.5 18-7.9 6.7-15.3 14.1-22 22.1-6.7 7.9-12.6 16.5-17.8 25.5zm663.3 154.4c2.4 1.4 4.6 3 6.6 5 1.9 1.9 3.6 4.1 5 6.5 1.3 2.4 2.4 5 3.1 7.6.6 2.7 1 5.4.9 8.2v227.1c32.1-11.8 60.1-32.5 80.8-59.7 20.8-27.2 33.3-59.7 36.2-93.7s-3.9-68.2-19.7-98.5-39.9-55.5-69.5-72.5l-193.1-111.6q-.3-.1-.7-.2h-.7q-.3.1-.7.2-.3.1-.6.3l-80.6 46.6 233.2 134.7zm80.5-121h-.1v.1zm-.1-.1c5.8-33.6 1.9-68.2-11.3-99.7-13.1-31.5-35-58.6-63-78.2-28-19.5-61-30.7-95.1-32.2-34.2-1.4-68 6.9-97.6 23.9l-193.1 111.5q-.3.2-.5.5l-.4.6q-.1.3-.2.7-.1.3-.1.7v93.2l233.2-134.7c2.4-1.4 5-2.4 7.6-3.2 2.7-.7 5.4-1 8.1-1 2.8 0 5.5.3 8.2 1 2.6.8 5.1 1.8 7.5 3.2l191.1 110.4c1.7 1 4.2 2.4 5.6 3.3zm-505.3-103.2c0-2.7.4-5.4 1.1-8.1.7-2.6 1.7-5.2 3.1-7.6 1.4-2.3 3-4.5 5-6.5 1.9-1.9 4.1-3.6 6.5-4.9l191.1-110.3c1.8-1.1 4.3-2.5 5.7-3.2-26.2-21.9-58.2-35.9-92.1-40.2-33.9-4.4-68.3 1-99.2 15.5-31 14.5-57.2 37.6-75.5 66.4-18.3 28.9-28 62.3-28 96.5v223q.1.4.2.7.1.3.3.6.2.3.5.6.2.2.6.4l80.7 46.6zm43.8 294.7 103.9 60 103.9-60v-119.9l-103.8-60-103.9 60z"
-};
-var CODEX_MODELS = [
-  { value: "gpt-5.4-mini", label: "GPT-5.4 Mini", description: "Fast" },
-  { value: "gpt-5.4", label: "GPT-5.4", description: "Latest" }
-];
-var CODEX_MODEL_SET = new Set(CODEX_MODELS.map((m2) => m2.value));
-var EFFORT_LEVELS2 = [
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-  { value: "xhigh", label: "XHigh" }
-];
-var CODEX_PERMISSION_MODE_TOGGLE = {
-  inactiveValue: "normal",
-  inactiveLabel: "Safe",
-  activeValue: "yolo",
-  activeLabel: "YOLO",
-  planValue: "plan",
-  planLabel: "Plan"
-};
-var CODEX_SERVICE_TIER_TOGGLE = {
-  inactiveValue: "default",
-  inactiveLabel: "Standard",
-  activeValue: "fast",
-  activeLabel: "Fast",
-  description: "Enable GPT-5.4 fast mode for this conversation. Faster responses use more credits."
-};
-var DEFAULT_CONTEXT_WINDOW = 2e5;
-function looksLikeCodexModel(model) {
-  return /^gpt-/i.test(model) || /^o\d/i.test(model);
-}
-function readCodexConfiguredModelOptions() {
-  try {
-    const fs22 = require("fs");
-    const path19 = require("path");
-    const os11 = require("os");
-    const configPath = path19.join(os11.homedir(), ".codex", "config.toml");
-    if (!fs22.existsSync(configPath)) {
-      return [];
-    }
-    const content = fs22.readFileSync(configPath, "utf-8");
-    const models = [];
-    const seen = /* @__PURE__ */ new Set();
-    for (const match of content.matchAll(/^(?:model|review_model)\s*=\s*"([^"]+)"/gm)) {
-      const value = match[1] ? match[1].trim() : "";
-      if (!value || seen.has(value)) {
-        continue;
-      }
-      seen.add(value);
-      models.push({
-        value,
-        label: value,
-        description: "Configured in ~/.codex/config.toml"
-      });
-    }
-    return models;
-  } catch (e2) {
-    return [];
-  }
-}
-var codexChatUIConfig = {
-  getModelOptions(settings11) {
-    const envVars = getRuntimeEnvironmentVariables(settings11, "codex");
-    const configuredModels = readCodexConfiguredModelOptions();
-    if (envVars.OPENAI_MODEL) {
-      const customModel = envVars.OPENAI_MODEL;
-      if (!CODEX_MODEL_SET.has(customModel)) {
-        return mergeUniqueModelOptions([
-          { value: customModel, label: customModel, description: "Custom (env)" },
-          ...configuredModels,
-          ...CODEX_MODELS
-        ]);
-      }
-    }
-    return mergeUniqueModelOptions(configuredModels, CODEX_MODELS);
-  },
-  ownsModel(model, settings11) {
-    if (this.getModelOptions(settings11).some((option) => option.value === model)) {
-      return true;
-    }
-    return looksLikeCodexModel(model);
-  },
-  isAdaptiveReasoningModel() {
-    return true;
-  },
-  getReasoningOptions() {
-    return [...EFFORT_LEVELS2];
-  },
-  getDefaultReasoningValue() {
-    return "medium";
-  },
-  getContextWindowSize() {
-    return DEFAULT_CONTEXT_WINDOW;
-  },
-  isDefaultModel(model) {
-    return CODEX_MODEL_SET.has(model);
-  },
-  applyModelDefaults() {
-  },
-  normalizeModelVariant(model) {
-    return model;
-  },
-  getCustomModelIds(envVars) {
-    const ids = /* @__PURE__ */ new Set();
-    if (envVars.OPENAI_MODEL && !CODEX_MODEL_SET.has(envVars.OPENAI_MODEL)) {
-      ids.add(envVars.OPENAI_MODEL);
-    }
-    for (const model of readCodexConfiguredModelOptions()) {
-      if (!CODEX_MODEL_SET.has(model.value)) {
-        ids.add(model.value);
-      }
-    }
-    return ids;
-  },
-  getPermissionModeToggle() {
-    return CODEX_PERMISSION_MODE_TOGGLE;
-  },
-  getServiceTierToggle(settings11) {
-    return settings11.model === "gpt-5.4" ? CODEX_SERVICE_TIER_TOGGLE : null;
-  },
-  getProviderIcon() {
-    return OPENAI_ICON;
-  }
-};
-
 // src/providers/codex/env/CodexSettingsReconciler.ts
 var ENV_HASH_KEYS = ["OPENAI_MODEL", "OPENAI_BASE_URL", "OPENAI_API_KEY"];
 function computeCodexEnvHash(envText) {
@@ -65840,7 +66592,6 @@ function computeCodexEnvHash(envText) {
 }
 var codexSettingsReconciler = {
   reconcileModelWithEnvironment(settings11, conversations) {
-    var _a3, _b2;
     const envText = getRuntimeEnvironmentText(settings11, "codex");
     const currentHash = computeCodexEnvHash(envText);
     const savedHash = getCodexProviderSettings(settings11).environmentHash;
@@ -65856,29 +66607,32 @@ var codexSettingsReconciler = {
         invalidatedConversations.push(conv);
       }
     }
-    const envVars = parseEnvironmentVariables(envText || "");
-    if (envVars.OPENAI_MODEL) {
-      settings11.model = envVars.OPENAI_MODEL;
-    } else {
-      const configuredModels = readCodexConfiguredModelOptions();
-      if (configuredModels.length > 0) {
-        settings11.model = configuredModels[0].value;
-      } else if (typeof settings11.model === "string" && settings11.model.length > 0 && !codexChatUIConfig.isDefaultModel(settings11.model)) {
-        settings11.model = (_b2 = (_a3 = codexChatUIConfig.getModelOptions({})[0]) == null ? void 0 : _a3.value) != null ? _b2 : "gpt-5.4";
-      }
+    const currentModel = typeof settings11.model === "string" ? settings11.model : "";
+    const nextModel = resolveCodexModelSelection(settings11, currentModel);
+    if (nextModel) {
+      settings11.model = nextModel;
     }
     updateCodexProviderSettings(settings11, { environmentHash: currentHash });
     return { changed: true, invalidatedConversations };
   },
-  normalizeModelVariantSettings() {
-    return false;
+  normalizeModelVariantSettings(settings11) {
+    const model = settings11.model;
+    if (!model) {
+      return false;
+    }
+    const normalizedModel = codexChatUIConfig.normalizeModelVariant(model, settings11);
+    if (normalizedModel === model) {
+      return false;
+    }
+    settings11.model = normalizedModel;
+    return true;
   }
 };
 
 // src/providers/codex/history/CodexHistoryStore.ts
-var fs14 = __toESM(require("fs"));
-var os9 = __toESM(require("os"));
-var path14 = __toESM(require("path"));
+var fs16 = __toESM(require("fs"));
+var os11 = __toESM(require("os"));
+var path16 = __toESM(require("path"));
 
 // src/providers/codex/normalization/codexToolNormalization.ts
 var TOOL_NAME_MAP = {
@@ -65997,7 +66751,7 @@ function normalizeCommandValue(value) {
 function normalizeWebSearchInput(input) {
   var _a3;
   const action = input.action && typeof input.action === "object" ? input.action : {};
-  const queries = normalizeStringArray3((_a3 = action.queries) != null ? _a3 : input.queries);
+  const queries = normalizeStringArray2((_a3 = action.queries) != null ? _a3 : input.queries);
   const query = firstNonEmptyString(action.query, input.query, queries[0]);
   const url2 = firstNonEmptyString(action.url, input.url);
   const pattern = firstNonEmptyString(action.pattern, input.pattern);
@@ -66027,7 +66781,7 @@ function firstNonEmptyString(...values) {
   }
   return "";
 }
-function normalizeStringArray3(value) {
+function normalizeStringArray2(value) {
   if (!Array.isArray(value)) return [];
   const uniqueValues = /* @__PURE__ */ new Set();
   for (const entry of value) {
@@ -66777,7 +67531,7 @@ function flushBubbleTurnMessages(turn, msgIndex) {
 }
 var SAFE_SESSION_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 function getPathModuleForSessionPath(sessionPath) {
-  return sessionPath.includes("\\") || /^[A-Za-z]:/.test(sessionPath) ? path14.win32 : path14.posix;
+  return sessionPath.includes("\\") || /^[A-Za-z]:/.test(sessionPath) ? path16.win32 : path16.posix;
 }
 function deriveCodexSessionsRootFromSessionPath(sessionFilePath) {
   if (!sessionFilePath) {
@@ -66802,12 +67556,12 @@ function deriveCodexMemoriesDirFromSessionsRoot(sessionsDir) {
   const pathModule = getPathModuleForSessionPath(sessionsDir);
   return pathModule.join(pathModule.dirname(sessionsDir), "memories");
 }
-function findCodexSessionFile(threadId, root = path14.join(os9.homedir(), ".codex", "sessions")) {
-  if (!threadId || !SAFE_SESSION_ID_PATTERN.test(threadId) || !fs14.existsSync(root)) {
+function findCodexSessionFile(threadId, root = path16.join(os11.homedir(), ".codex", "sessions")) {
+  if (!threadId || !SAFE_SESSION_ID_PATTERN.test(threadId) || !fs16.existsSync(root)) {
     return null;
   }
-  const directPath = path14.join(root, `${threadId}.jsonl`);
-  if (fs14.existsSync(directPath)) {
+  const directPath = path16.join(root, `${threadId}.jsonl`);
+  if (fs16.existsSync(directPath)) {
     return directPath;
   }
   const stack = [root];
@@ -66818,12 +67572,12 @@ function findCodexSessionFile(threadId, root = path14.join(os9.homedir(), ".code
     }
     let entries;
     try {
-      entries = fs14.readdirSync(current, { withFileTypes: true });
+      entries = fs16.readdirSync(current, { withFileTypes: true });
     } catch (e2) {
       continue;
     }
     for (const entry of entries) {
-      const fullPath = path14.join(current, entry.name);
+      const fullPath = path16.join(current, entry.name);
       if (entry.isDirectory()) {
         stack.push(fullPath);
         continue;
@@ -66838,7 +67592,7 @@ function findCodexSessionFile(threadId, root = path14.join(os9.homedir(), ".code
 function parseCodexSessionFile(filePath) {
   let content;
   try {
-    content = fs14.readFileSync(filePath, "utf-8");
+    content = fs16.readFileSync(filePath, "utf-8");
   } catch (e2) {
     return [];
   }
@@ -67441,9 +68195,9 @@ var codexSubagentLifecycleAdapter = {
 };
 
 // src/providers/codex/runtime/CodexChatRuntime.ts
-var fs16 = __toESM(require("fs"));
-var os10 = __toESM(require("os"));
-var path15 = __toESM(require("path"));
+var fs18 = __toESM(require("fs"));
+var os12 = __toESM(require("os"));
+var path17 = __toESM(require("path"));
 init_path();
 
 // src/providers/codex/prompt/encodeCodexTurn.ts
@@ -68137,7 +68891,7 @@ function decodeCommandApprovalDecision(value) {
 }
 
 // src/providers/codex/runtime/CodexSessionFileTail.ts
-var fs15 = __toESM(require("fs"));
+var fs17 = __toESM(require("fs"));
 var DEFAULT_CONTEXT_WINDOW2 = 2e5;
 function getNonEmptyString(value, fallback) {
   return typeof value === "string" && value.length > 0 ? value : fallback;
@@ -68471,7 +69225,7 @@ function buildUsageInfo(contextTokens, contextWindow, contextWindowIsAuthoritati
   };
 }
 function sleep(ms) {
-  return new Promise((resolve5) => setTimeout(resolve5, ms));
+  return new Promise((resolve9) => setTimeout(resolve9, ms));
 }
 var CodexFileTailEngine = class {
   constructor(sessionsDir, defaultContextWindow) {
@@ -68622,13 +69376,13 @@ var CodexFileTailEngine = class {
     return chunks;
   }
   findSessionFile(sessionId, sessionFilePath) {
-    if (sessionFilePath && fs15.existsSync(sessionFilePath)) {
+    if (sessionFilePath && fs17.existsSync(sessionFilePath)) {
       this.tailSessionFile = sessionFilePath;
       return sessionFilePath;
     }
     if (this.tailSessionFile) {
       try {
-        if (fs15.existsSync(this.tailSessionFile)) {
+        if (fs17.existsSync(this.tailSessionFile)) {
           return this.tailSessionFile;
         }
       } catch (e2) {
@@ -68642,7 +69396,7 @@ var CodexFileTailEngine = class {
     return filePath;
   }
   readFileLines(filePath) {
-    const content = fs15.readFileSync(filePath, "utf-8");
+    const content = fs17.readFileSync(filePath, "utf-8");
     return content.split("\n").filter((line) => line.trim());
   }
   trackTailFlags(events) {
@@ -68705,7 +69459,7 @@ function resolveCodexSandboxConfig(permissionMode, codexSafeMode = "workspace-wr
   return { approvalPolicy: "on-request", sandbox: codexSafeMode };
 }
 function resolveCodexServiceTier(serviceTier, model) {
-  if (model !== "gpt-5.4") {
+  if (model !== FAST_TIER_CODEX_MODEL) {
     return null;
   }
   return serviceTier === "fast" ? "fast" : null;
@@ -68956,10 +69710,10 @@ var CodexChatRuntime = class {
         const permissionMode = this.resolveSandboxConfig();
         await this.transport.request("thread/resume", {
           threadId,
-          model: model != null ? model : "gpt-5.4",
+          model: model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL,
           approvalPolicy: permissionMode.approvalPolicy,
           sandbox: permissionMode.sandbox,
-          serviceTier: resolveCodexServiceTier(this.getProviderSettings().serviceTier, model != null ? model : "gpt-5.4"),
+          serviceTier: resolveCodexServiceTier(this.getProviderSettings().serviceTier, model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL),
           baseInstructions: promptText,
           persistExtendedHistory: true
         });
@@ -68992,10 +69746,10 @@ User: ${turn.prompt}`
         const permissionMode = this.resolveSandboxConfig();
         const resumeResult = await this.transport.request("thread/resume", {
           threadId: existingThreadId,
-          model: model != null ? model : "gpt-5.4",
+          model: model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL,
           approvalPolicy: permissionMode.approvalPolicy,
           sandbox: permissionMode.sandbox,
-          serviceTier: resolveCodexServiceTier(this.getProviderSettings().serviceTier, model != null ? model : "gpt-5.4"),
+          serviceTier: resolveCodexServiceTier(this.getProviderSettings().serviceTier, model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL),
           baseInstructions: promptText,
           persistExtendedHistory: true
         });
@@ -69008,11 +69762,11 @@ User: ${turn.prompt}`
       } else {
         const permissionMode = this.resolveSandboxConfig();
         const startResult = await this.transport.request("thread/start", {
-          model: model != null ? model : "gpt-5.4",
+          model: model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL,
           cwd: (_f = (_e = (_d2 = this.launchSpec) == null ? void 0 : _d2.targetCwd) != null ? _e : getVaultPath(this.plugin.app)) != null ? _f : void 0,
           approvalPolicy: permissionMode.approvalPolicy,
           sandbox: permissionMode.sandbox,
-          serviceTier: resolveCodexServiceTier(this.getProviderSettings().serviceTier, model != null ? model : "gpt-5.4"),
+          serviceTier: resolveCodexServiceTier(this.getProviderSettings().serviceTier, model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL),
           baseInstructions: promptText,
           experimentalRawEvents: false,
           persistExtendedHistory: true
@@ -69037,7 +69791,7 @@ User: ${turn.prompt}`
         this.recordTurnMetadata({ wasSent: true });
       } else {
         tailEngine = new CodexFileTailEngine(
-          (_j2 = this.resolveTranscriptRootHost(threadPath)) != null ? _j2 : path15.join(os10.homedir(), ".codex", "sessions"),
+          (_j2 = this.resolveTranscriptRootHost(threadPath)) != null ? _j2 : path17.join(os12.homedir(), ".codex", "sessions"),
           2e5
         );
         tailEngine.resetForNewTurn();
@@ -69054,7 +69808,7 @@ User: ${turn.prompt}`
         this.registerActiveInputBundle(turnInputBundle);
         const providerSettings = this.getProviderSettings();
         const effort = (_l = EFFORT_MAP[providerSettings.effortLevel]) != null ? _l : "medium";
-        const resolvedModel = model != null ? model : "gpt-5.4";
+        const resolvedModel = model != null ? model : DEFAULT_CODEX_PRIMARY_MODEL;
         const isPlanMode = providerSettings.permissionMode === "plan";
         const externalContextPaths = this.resolveExternalContextPaths(turn, queryOptions);
         const permissionMode = this.resolveSandboxConfig();
@@ -69118,10 +69872,10 @@ User: ${turn.prompt}`
           return;
         }
         if (this.chunkBuffer.length === 0) {
-          await new Promise((resolve5) => {
-            this.chunkResolve = resolve5;
+          await new Promise((resolve9) => {
+            this.chunkResolve = resolve9;
             if (this.chunkBuffer.length > 0 || this.canceled) {
-              resolve5();
+              resolve9();
               this.chunkResolve = null;
             }
           });
@@ -69362,6 +70116,10 @@ User: ${turn.prompt}`
       this.providerId
     );
   }
+  getAuxiliaryModel() {
+    var _a3;
+    return (_a3 = this.resolveModel()) != null ? _a3 : null;
+  }
   resolveModel(queryOptions) {
     var _a3;
     const providerSettings = this.getProviderSettings();
@@ -69471,12 +70229,12 @@ User: ${turn.prompt}`
       externalContextPaths,
       "external context path"
     );
-    const memoriesDirTarget = (_c = (_a3 = deriveCodexMemoriesDirFromSessionsRoot(transcriptRootTargetHint)) != null ? _a3 : this.resolveMemoriesDirTarget(sessionFilePathHint)) != null ? _c : ((_b2 = this.launchSpec) == null ? void 0 : _b2.target.method) === "wsl" ? null : path15.join(os10.homedir(), ".codex", "memories");
+    const memoriesDirTarget = (_c = (_a3 = deriveCodexMemoriesDirFromSessionsRoot(transcriptRootTargetHint)) != null ? _a3 : this.resolveMemoriesDirTarget(sessionFilePathHint)) != null ? _c : ((_b2 = this.launchSpec) == null ? void 0 : _b2.target.method) === "wsl" ? null : path17.join(os12.homedir(), ".codex", "memories");
     const writableRoots = [
       (_e = (_d2 = this.launchSpec) == null ? void 0 : _d2.targetCwd) != null ? _e : getVaultPath(this.plugin.app),
       ...mappedExternalContextPaths,
       memoriesDirTarget,
-      this.mapHostPathToTarget(os10.tmpdir()),
+      this.mapHostPathToTarget(os12.tmpdir()),
       ((_f = this.launchSpec) == null ? void 0 : _f.target.platformFamily) === "unix" ? "/tmp" : null,
       this.mapHostPathToTarget(process.env.TMPDIR)
     ].filter((value) => typeof value === "string" && value.trim().length > 0);
@@ -69608,19 +70366,19 @@ User: ${turn.prompt}`
         return;
       }
       try {
-        fs16.rmSync(tempDir, { recursive: true, force: true });
+        fs18.rmSync(tempDir, { recursive: true, force: true });
       } catch (e2) {
       }
     };
     try {
       if (images && images.length > 0) {
-        tempDir = fs16.mkdtempSync(path15.join(os10.tmpdir(), "claudian-codex-images-"));
+        tempDir = fs18.mkdtempSync(path17.join(os12.tmpdir(), "claudian-codex-images-"));
         for (let i2 = 0; i2 < images.length; i2++) {
           const img = images[i2];
           if (!img.mediaType.startsWith("image/")) continue;
           const filename = toAttachmentFilename(img, i2);
-          const filePath = path15.join(tempDir, `${i2 + 1}-${filename}`);
-          fs16.writeFileSync(filePath, Buffer.from(img.data, "base64"));
+          const filePath = path17.join(tempDir, `${i2 + 1}-${filename}`);
+          fs18.writeFileSync(filePath, Buffer.from(img.data, "base64"));
           const targetFilePath = this.mapHostPathToTarget(filePath);
           if (!targetFilePath) {
             throw new Error(`Codex cannot access image attachment path from the selected target: ${filePath}`);
@@ -69720,7 +70478,7 @@ function toAttachmentFilename(attachment, index) {
 // src/providers/codex/registration.ts
 var codexProviderRegistration = {
   displayName: "Codex",
-  blankTabOrder: 10,
+  blankTabOrder: 15,
   isEnabled: (settings11) => getCodexProviderSettings(settings11).enabled,
   capabilities: CODEX_PROVIDER_CAPABILITIES,
   environmentKeyPatterns: [/^OPENAI_/i, /^CODEX_/i],
@@ -69735,768 +70493,971 @@ var codexProviderRegistration = {
   subagentLifecycleAdapter: codexSubagentLifecycleAdapter
 };
 
-// src/providers/opencode/history/OpenCodeConversationHistoryService.ts
+// src/providers/opencode/app/OpencodeWorkspaceServices.ts
 init_path();
 
-// src/providers/opencode/history/OpenCodeTranscriptStore.ts
-var fs17 = __toESM(require("fs"));
-var path16 = __toESM(require("path"));
-var OPENCODE_TRANSCRIPT_DIR = path16.join(CLAUDIAN_STORAGE_PATH, "opencode");
-function getOpenCodeTranscriptPath(vaultPath, conversationId) {
-  return path16.join(vaultPath, OPENCODE_TRANSCRIPT_DIR, `${conversationId}.json`);
-}
-function loadOpenCodeTranscript(vaultPath, conversationId) {
-  const transcriptPath = getOpenCodeTranscriptPath(vaultPath, conversationId);
-  try {
-    const content = fs17.readFileSync(transcriptPath, "utf-8");
-    const parsed = JSON.parse(content);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e2) {
-    return [];
+// src/providers/opencode/agents/OpencodeAgentMentionProvider.ts
+var OpencodeAgentMentionProvider = class {
+  constructor(storage) {
+    this.storage = storage;
+    this.agents = [];
   }
-}
-function saveOpenCodeTranscript(vaultPath, conversationId, messages) {
-  const transcriptPath = getOpenCodeTranscriptPath(vaultPath, conversationId);
-  fs17.mkdirSync(path16.dirname(transcriptPath), { recursive: true });
-  fs17.writeFileSync(transcriptPath, JSON.stringify(messages, null, 2), "utf-8");
-}
-function deleteOpenCodeTranscript(vaultPath, conversationId) {
-  const transcriptPath = getOpenCodeTranscriptPath(vaultPath, conversationId);
-  try {
-    fs17.unlinkSync(transcriptPath);
-  } catch (e2) {
+  async loadAgents() {
+    this.agents = await this.storage.loadAll();
   }
-}
-
-// src/providers/opencode/history/OpenCodeConversationHistoryService.ts
-var OpenCodeConversationHistoryService = class {
-  constructor() {
-    this.plugin = null;
-  }
-  bindPlugin(plugin) {
-    this.plugin = plugin;
-  }
-  async hydrateConversationHistory(conversation, vaultPath) {
-    if (conversation.messages.length > 0) {
-      return;
-    }
-    if (!vaultPath) {
-      return;
-    }
-    conversation.messages = loadOpenCodeTranscript(vaultPath, conversation.id);
-  }
-  async deleteConversationSession(conversation, vaultPath) {
-    if (!vaultPath) {
-      return;
-    }
-    deleteOpenCodeTranscript(vaultPath, conversation.id);
-  }
-  resolveSessionIdForConversation(conversation) {
-    var _a3;
-    return (_a3 = conversation == null ? void 0 : conversation.sessionId) != null ? _a3 : null;
-  }
-  isPendingForkConversation(_conversation) {
-    return false;
-  }
-  buildForkProviderState() {
-    return {};
-  }
-  buildPersistedProviderState(conversation) {
-    const vaultPath = this.plugin ? getVaultPath(this.plugin.app) : null;
-    if (!vaultPath) {
-      return void 0;
-    }
-    if (conversation.messages.length > 0) {
-      saveOpenCodeTranscript(vaultPath, conversation.id, conversation.messages);
-    } else {
-      deleteOpenCodeTranscript(vaultPath, conversation.id);
-    }
-    return void 0;
-  }
-};
-
-// src/providers/opencode/models/OpenCodeModelDiscoveryService.ts
-var import_child_process7 = require("child_process");
-init_env();
-init_path();
-var OpenCodeModelDiscoveryService = class {
-  constructor(plugin) {
-    this.plugin = plugin;
-    this.inFlight = null;
-  }
-  async refresh() {
-    if (this.inFlight) {
-      return this.inFlight;
-    }
-    this.inFlight = this.discover().finally(() => {
-      this.inFlight = null;
-    });
-    return this.inFlight;
-  }
-  async discover() {
-    const resolvedCliPath = this.plugin.getResolvedProviderCliPath("opencode");
-    if (!resolvedCliPath) {
-      return getOpenCodeProviderSettings(this.plugin.settings).detectedModels;
-    }
-    const customEnv = parseEnvironmentVariables(this.plugin.getActiveEnvironmentVariables("opencode"));
-    const enhancedPath = getEnhancedPath(customEnv.PATH, resolvedCliPath);
-    const missingNodeError = getMissingNodeError(resolvedCliPath, enhancedPath);
-    if (missingNodeError) {
-      return getOpenCodeProviderSettings(this.plugin.settings).detectedModels;
-    }
-    let command = resolvedCliPath;
-    let args = ["models"];
-    if (cliPathRequiresNode(resolvedCliPath)) {
-      const nodePath2 = findNodeExecutable(enhancedPath);
-      if (!nodePath2) {
-        return getOpenCodeProviderSettings(this.plugin.settings).detectedModels;
-      }
-      command = nodePath2;
-      args = [resolvedCliPath, ...args];
-    }
-    const models = await new Promise((resolve5) => {
-      var _a3;
-      const child = (0, import_child_process7.spawn)(command, args, {
-        cwd: (_a3 = getVaultPath(this.plugin.app)) != null ? _a3 : process.cwd(),
-        env: buildOpenCodeProcessEnv(customEnv, enhancedPath),
-        stdio: ["ignore", "pipe", "pipe"]
-      });
-      let stdout = "";
-      let stderr = "";
-      child.stdout.on("data", (chunk) => {
-        stdout += chunk.toString();
-      });
-      child.stderr.on("data", (chunk) => {
-        stderr += chunk.toString();
-      });
-      child.once("error", () => {
-        resolve5([]);
-      });
-      child.once("close", (code) => {
-        if (code !== 0 && !stdout.trim()) {
-          resolve5([]);
-          return;
-        }
-        const entries = stdout.split(/\r?\n/).map((line) => line.trim()).filter((line) => isModelLine(line));
-        if (entries.length === 0 && stderr.trim()) {
-          resolve5([]);
-          return;
-        }
-        resolve5(dedupe(entries));
-      });
-    });
-    const settingsBag = this.plugin.settings;
-    const current = getOpenCodeProviderSettings(settingsBag).detectedModels;
-    if (JSON.stringify(current) !== JSON.stringify(models)) {
-      updateOpenCodeProviderSettings(settingsBag, { detectedModels: models });
-      await this.plugin.saveSettings();
-    }
-    return models;
-  }
-};
-function isModelLine(line) {
-  return /^[^/\s]+\/\S+$/.test(line);
-}
-function dedupe(values) {
-  const seen = /* @__PURE__ */ new Set();
-  const result = [];
-  for (const value of values) {
-    if (seen.has(value)) {
-      continue;
-    }
-    seen.add(value);
-    result.push(value);
-  }
-  return result;
-}
-
-// src/providers/opencode/runtime/OpenCodeCliResolver.ts
-init_env();
-
-// src/providers/opencode/runtime/OpenCodeBinaryLocator.ts
-var fs18 = __toESM(require("fs"));
-var path17 = __toESM(require("path"));
-init_env();
-init_path();
-function isExistingFile3(filePath) {
-  try {
-    return fs18.statSync(filePath).isFile();
-  } catch (e2) {
-    return false;
-  }
-}
-function resolveConfiguredPath3(configuredPath) {
-  const trimmed = (configuredPath != null ? configuredPath : "").trim();
-  if (!trimmed) {
-    return null;
-  }
-  try {
-    const expandedPath = expandHomePath(trimmed);
-    return isExistingFile3(expandedPath) ? expandedPath : null;
-  } catch (e2) {
-    return null;
-  }
-}
-function findOpenCodeBinaryPath(additionalPath, platform = process.platform) {
-  const binaryNames = platform === "win32" ? ["opencode.exe", "opencode.cmd", "opencode"] : ["opencode"];
-  const searchEntries = parsePathEntries(getEnhancedPath(additionalPath));
-  for (const dir of searchEntries) {
-    if (!dir) continue;
-    for (const binaryName of binaryNames) {
-      const candidate = path17.join(dir, binaryName);
-      if (isExistingFile3(candidate)) {
-        return candidate;
-      }
-    }
-  }
-  return null;
-}
-function resolveOpenCodeCliPath(hostnamePath, legacyPath, envText, hostPlatform = process.platform) {
-  const configuredHostnamePath = resolveConfiguredPath3(hostnamePath);
-  if (configuredHostnamePath) {
-    return configuredHostnamePath;
-  }
-  const configuredLegacyPath = resolveConfiguredPath3(legacyPath);
-  if (configuredLegacyPath) {
-    return configuredLegacyPath;
-  }
-  const customEnv = parseEnvironmentVariables(envText || "");
-  return findOpenCodeBinaryPath(customEnv.PATH, hostPlatform);
-}
-
-// src/providers/opencode/runtime/OpenCodeCliResolver.ts
-var OpenCodeCliResolver = class {
-  constructor() {
-    this.resolvedPath = null;
-    this.lastHostnamePath = "";
-    this.lastLegacyPath = "";
-    this.lastEnvText = "";
-    this.cachedHostname = getHostnameKey();
-  }
-  resolveFromSettings(settings11) {
-    var _a3;
-    const openCodeSettings = getOpenCodeProviderSettings(settings11);
-    const hostnamePath = ((_a3 = openCodeSettings.cliPathsByHost[this.cachedHostname]) != null ? _a3 : "").trim();
-    const legacyPath = openCodeSettings.cliPath.trim();
-    const envText = getRuntimeEnvironmentText(settings11, "opencode");
-    if (this.resolvedPath && hostnamePath === this.lastHostnamePath && legacyPath === this.lastLegacyPath && envText === this.lastEnvText) {
-      return this.resolvedPath;
-    }
-    this.lastHostnamePath = hostnamePath;
-    this.lastLegacyPath = legacyPath;
-    this.lastEnvText = envText;
-    this.resolvedPath = resolveOpenCodeCliPath(hostnamePath, legacyPath, envText);
-    return this.resolvedPath;
-  }
-  reset() {
-    this.resolvedPath = null;
-    this.lastHostnamePath = "";
-    this.lastLegacyPath = "";
-    this.lastEnvText = "";
-  }
-};
-
-// src/providers/opencode/ui/OpenCodeSettingsTab.ts
-var fs19 = __toESM(require("fs"));
-var import_obsidian18 = require("obsidian");
-init_env();
-init_path();
-var openCodeSettingsTabRenderer = {
-  render(container, context) {
-    const openCodeWorkspace = getOpenCodeWorkspaceServices();
-    const settingsBag = context.plugin.settings;
-    let openCodeSettings = getOpenCodeProviderSettings(settingsBag);
-    const hostnameKey = getHostnameKey();
-    const cliPathsByHost = { ...openCodeSettings.cliPathsByHost };
-    new import_obsidian18.Setting(container).setName("Setup").setHeading();
-    new import_obsidian18.Setting(container).setName("Enable OpenCode").setDesc("Show OpenCode-backed models in the picker for new conversations.").addToggle(
-      (toggle) => toggle.setValue(openCodeSettings.enabled).onChange(async (value) => {
-        updateOpenCodeProviderSettings(settingsBag, { enabled: value });
-        await context.plugin.saveSettings();
-        if (value) {
-          await openCodeWorkspace.modelDiscoveryService.refresh().catch(() => []);
-        }
-        context.refreshModelSelectors();
-      })
-    );
-    const cliPathSetting = new import_obsidian18.Setting(container).setName(`CLI executable (${hostnameKey})`).setDesc("Path to your local OpenCode CLI. Leave empty to use automatic discovery from PATH.");
-    const validationEl = container.createDiv({ cls: "claudian-cli-path-validation" });
-    validationEl.style.color = "var(--text-error)";
-    validationEl.style.fontSize = "0.85em";
-    validationEl.style.marginTop = "-0.5em";
-    validationEl.style.marginBottom = "0.5em";
-    validationEl.style.display = "none";
-    const validatePath = (value, inputEl) => {
-      const trimmed = value.trim();
-      if (!trimmed) {
-        validationEl.style.display = "none";
-        if (inputEl) {
-          inputEl.style.borderColor = "";
-        }
-        return true;
-      }
-      const expanded = expandHomePath(trimmed);
-      if (!fs19.existsSync(expanded)) {
-        validationEl.setText("The configured CLI path does not exist.");
-        validationEl.style.display = "block";
-        if (inputEl) inputEl.style.borderColor = "var(--text-error)";
-        return false;
-      }
-      const stat = fs19.statSync(expanded);
-      if (!stat.isFile()) {
-        validationEl.setText("The configured CLI path points to a directory, not a file.");
-        validationEl.style.display = "block";
-        if (inputEl) inputEl.style.borderColor = "var(--text-error)";
-        return false;
-      }
-      validationEl.style.display = "none";
-      if (inputEl) inputEl.style.borderColor = "";
-      return true;
-    };
-    cliPathSetting.addText((text) => {
-      text.setPlaceholder("/usr/local/bin/opencode").setValue(openCodeSettings.cliPathsByHost[hostnameKey] || openCodeSettings.cliPath).onChange(async (value) => {
-        if (!validatePath(value, text.inputEl)) {
-          return;
-        }
-        const trimmed = value.trim();
-        if (trimmed) {
-          cliPathsByHost[hostnameKey] = trimmed;
-        } else {
-          delete cliPathsByHost[hostnameKey];
-        }
-        updateOpenCodeProviderSettings(settingsBag, {
-          cliPath: trimmed,
-          cliPathsByHost: { ...cliPathsByHost }
-        });
-        openCodeWorkspace.cliResolver.reset();
-        await context.plugin.saveSettings();
-        await openCodeWorkspace.modelDiscoveryService.refresh().catch(() => []);
-        context.refreshModelSelectors();
-      });
-      text.inputEl.addClass("claudian-settings-cli-path-input");
-      text.inputEl.style.width = "100%";
-      validatePath(text.getValue(), text.inputEl);
-    });
-    new import_obsidian18.Setting(container).setName("Preferred agent").setDesc("Optional OpenCode agent name to use by default for new requests.").addText(
-      (text) => text.setPlaceholder("Leave blank for the default agent").setValue(openCodeSettings.agent).onChange(async (value) => {
-        updateOpenCodeProviderSettings(settingsBag, { agent: value });
-        await context.plugin.saveSettings();
-      })
-    );
-    new import_obsidian18.Setting(container).setName("Additional models").setDesc("Extra model ids to show in the picker, one per line, using provider/model format.").addTextArea((text) => {
-      text.setPlaceholder("openrouter/openai/gpt-5\nopencode/gpt-5.1-codex").setValue(openCodeSettings.customModels).onChange(async (value) => {
-        updateOpenCodeProviderSettings(settingsBag, { customModels: value });
-        await context.plugin.saveSettings();
-        context.refreshModelSelectors();
-      });
-      text.inputEl.rows = 4;
-      text.inputEl.cols = 50;
-    });
-    const providerFilterSetting = new import_obsidian18.Setting(container).setName("Visible model providers").setDesc("Choose which provider groups appear in the OpenCode model picker. Leave all unselected to show every provider.");
-    const providerFilterEl = providerFilterSetting.settingEl.createDiv({ cls: "claudian-provider-filter-list" });
-    const renderOpenCodeProviderFilter = () => {
-      providerFilterEl.empty();
-      const latestSettings = getOpenCodeProviderSettings(settingsBag);
-      const selected = new Set(latestSettings.visibleProviders);
-      const choices = getOpenCodeProviderChoices(settingsBag);
-      const providerStats = getOpenCodeProviderCounts(settingsBag);
-      const allButton = providerFilterEl.createEl("button", {
-        cls: "claudian-provider-filter-btn",
-        text: `All (${providerStats.total})`
-      });
-      if (selected.size === 0) {
-        allButton.addClass("selected");
-      }
-      allButton.addEventListener("click", async () => {
-        updateOpenCodeProviderSettings(settingsBag, { visibleProviders: [] });
-        await context.plugin.saveSettings();
-        context.refreshModelSelectors();
-        renderOpenCodeProviderFilter();
-      });
-      for (const providerId of choices) {
-        const count = providerStats.counts.get(providerId) || 0;
-        const button = providerFilterEl.createEl("button", {
-          cls: "claudian-provider-filter-btn",
-          text: `${getProviderGroupLabel(providerId)} (${count})`
-        });
-        if (selected.has(providerId)) {
-          button.addClass("selected");
-        }
-        button.addEventListener("click", async () => {
-          const next = new Set(getOpenCodeProviderSettings(settingsBag).visibleProviders);
-          if (next.has(providerId)) {
-            next.delete(providerId);
-          } else {
-            next.add(providerId);
-          }
-          updateOpenCodeProviderSettings(settingsBag, { visibleProviders: [...next] });
-          await context.plugin.saveSettings();
-          context.refreshModelSelectors();
-          renderOpenCodeProviderFilter();
-        });
-      }
-    };
-    renderOpenCodeProviderFilter();
-    const openCodeDetectedSetting = new import_obsidian18.Setting(container).setName("Current environment models").setDesc("Fetch models from the current OpenCode environment and refresh the picker.").addButton((button) => button.setButtonText("Sync now").onClick(async () => {
-      button.setDisabled(true);
-      try {
-        const models = await openCodeWorkspace.modelDiscoveryService.refresh();
-        openCodeSettings = getOpenCodeProviderSettings(settingsBag);
-        openCodeDetectedStatus.setText(`Detected ${models.length} model(s): ${summarizeDetectedModels(models.map((value) => ({ value })))}`);
-        context.refreshModelSelectors();
-        renderOpenCodeProviderFilter();
-        new import_obsidian18.Notice(`OpenCode models synced: ${models.length} detected.`);
-      } finally {
-        button.setDisabled(false);
-      }
+  searchAgents(query) {
+    const q10 = query.toLowerCase();
+    return this.agents.filter((agent) => isMentionableSubagent(agent)).filter((agent) => agent.name.toLowerCase().includes(q10) || agent.description.toLowerCase().includes(q10)).map((agent) => ({
+      id: agent.name,
+      name: agent.name,
+      description: agent.description,
+      source: "vault"
     }));
-    const openCodeDetectedStatus = openCodeDetectedSetting.descEl.createDiv({ cls: "claudian-sp-settings-desc" });
-    openCodeDetectedStatus.setText(`Detected now: ${summarizeDetectedModels(openCodeSettings.detectedModels.map((value) => ({ value })))}`);
-    new import_obsidian18.Setting(container).setName("Available models").setDesc(`Synced from \`opencode models\` and cached locally. Current cache: ${openCodeSettings.detectedModels.length} model(s).`).addButton(
-      (button) => button.setButtonText("Refresh list").onClick(async () => {
-        button.setDisabled(true);
-        try {
-          const models = await openCodeWorkspace.modelDiscoveryService.refresh();
-          openCodeSettings = getOpenCodeProviderSettings(settingsBag);
-          openCodeDetectedStatus.setText(`Detected ${models.length} model(s): ${summarizeDetectedModels(models.map((value) => ({ value })))}`);
-          new import_obsidian18.Notice(`OpenCode models refreshed: ${models.length} detected.`);
-          context.refreshModelSelectors();
-          renderOpenCodeProviderFilter();
-        } finally {
-          button.setDisabled(false);
-        }
-      })
-    );
-    new import_obsidian18.Setting(container).setName("Commands & Skills").setHeading();
-    const openCodeCommandsDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
-    openCodeCommandsDesc.createEl("p", {
-      cls: "setting-item-description",
-      text: "Shows commands and skills currently available to OpenCode from OMO and local skill sources."
-    });
-    const openCodeCommandsContainer = container.createDiv({ cls: "claudian-slash-commands-container" });
-    new OpenCodeCatalogSettings(openCodeCommandsContainer, openCodeWorkspace.commandCatalog);
-    context.renderHiddenProviderCommandSetting(container, "opencode", {
-      name: "Hidden Skills / Commands",
-      desc: "Hide specific OpenCode commands or skills from the dropdown. Enter names without the leading slash, one per line.",
-      placeholder: "init-deep\nobsidian-cli\nfind-skills"
-    });
-    new import_obsidian18.Setting(container).setName("MCP Servers").setHeading();
-    const openCodeMcpDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
-    openCodeMcpDesc.createEl("p", {
-      cls: "setting-item-description",
-      text: "Lists MCP servers currently configured for OpenCode. Manage them through your OpenCode config and CLI."
-    });
-    const openCodeMcpContainer = container.createDiv({ cls: "claudian-mcp-container" });
-    new OpenCodeMcpSettings(openCodeMcpContainer);
-    new import_obsidian18.Setting(container).setName("Runtime").setHeading();
-    const note = container.createDiv({ cls: "claudian-sp-settings-desc" });
-    note.createEl("p", {
-      cls: "setting-item-description",
-      text: "Claudian-Studio connects to OpenCode through the local CLI. Safe mode blocks permission prompts. Switch a conversation to YOLO when you want OpenCode to edit files without interruption."
-    });
-    new import_obsidian18.Setting(container).setName("Environment").setHeading();
-    renderEnvironmentSettingsSection({
-      container,
-      plugin: context.plugin,
-      scope: "provider:opencode",
-      heading: "Provider environment",
-      name: "Provider environment",
-      desc: "OpenCode-specific runtime variables only. Use this section for OPENCODE_* settings. Shared provider credentials such as OPENAI_API_KEY or ANTHROPIC_API_KEY should usually stay in the shared environment section.",
-      placeholder: "OPENCODE_MODEL=openai/gpt-5.4\nOPENCODE_MODELS_URL=https://example.com/models.json",
-      renderCustomContextLimits: (target) => context.renderCustomContextLimits(target, "opencode")
-    });
   }
 };
-
-// src/providers/opencode/app/OpenCodeWorkspaceServices.ts
-var openCodeConversationHistoryService = new OpenCodeConversationHistoryService();
-async function createOpenCodeWorkspaceServices(plugin) {
-  openCodeConversationHistoryService.bindPlugin(plugin);
-  const modelDiscoveryService = new OpenCodeModelDiscoveryService(plugin);
-  await modelDiscoveryService.refresh().catch(() => []);
-  const commandCatalog = createOpenCodeCommandCatalog(plugin);
-  return {
-    cliResolver: new OpenCodeCliResolver(),
-    commandCatalog,
-    agentMentionProvider: null,
-    modelDiscoveryService,
-    settingsTabRenderer: openCodeSettingsTabRenderer,
-    refreshAgentMentions: async () => {
-    }
-  };
-}
-var openCodeWorkspaceRegistration = {
-  initialize: async ({ plugin }) => createOpenCodeWorkspaceServices(plugin)
-};
-function getOpenCodeWorkspaceServices() {
-  return ProviderWorkspaceRegistry.requireServices("opencode");
-}
-
-var OPENCODE_RUNTIME_COMMANDS = [
-  {
-    id: "opencode:init-deep",
-    name: "init-deep",
-    description: "(OMO) Generate hierarchical AGENTS.md files",
-    content: "",
-    source: "sdk",
-    kind: "command"
-  },
-  {
-    id: "opencode:ulw-loop",
-    name: "ulw-loop",
-    description: "(OMO) Start ultrawork loop",
-    content: "",
-    source: "sdk",
-    kind: "command"
-  },
-  {
-    id: "opencode:ralph-loop",
-    name: "ralph-loop",
-    description: "(OMO) Continue until completion",
-    content: "",
-    source: "sdk",
-    kind: "command"
-  },
-  {
-    id: "opencode:cancel-ralph",
-    name: "cancel-ralph",
-    description: "(OMO) Stop active loop",
-    content: "",
-    source: "sdk",
-    kind: "command"
-  },
-  {
-    id: "opencode:start-work",
-    name: "start-work",
-    description: "(OMO) Kick off a structured implementation run",
-    content: "",
-    source: "sdk",
-    kind: "command"
+function isMentionableSubagent(agent) {
+  if (agent.hidden || agent.disable) {
+    return false;
   }
-];
-function createOpenCodeCommandCatalog(plugin) {
-  let runtimeCommands = [];
-  return {
-    setRuntimeCommands(commands) {
-      runtimeCommands = Array.isArray(commands) && commands.length > 0 ? commands : [];
-    },
-    getDropdownConfig() {
-      return {
-        providerId: "opencode",
-        triggerChars: ["/"],
-        builtInPrefix: "/",
-        skillPrefix: "/",
-        commandPrefix: "/"
-      };
-    },
-    async listDropdownEntries(_context) {
-      const commands = runtimeCommands.length > 0 ? runtimeCommands : OPENCODE_RUNTIME_COMMANDS;
-      const skills = discoverOpenCodeSkillEntries(getVaultPath(plugin.app));
-      return [...skills, ...commands.map(openCodeCommandToEntry)];
-    },
-    async listVaultEntries() {
-      return this.listDropdownEntries({ includeBuiltIns: true });
-    },
-    async refresh() {
-    }
-  };
+  return agent.mode === "subagent";
 }
-function openCodeCommandToEntry(command) {
+
+// src/providers/opencode/commands/OpencodeCommandCatalog.ts
+function slashCommandToEntry2(command) {
+  var _a3;
   return {
     id: command.id,
     providerId: "opencode",
-    kind: "command",
+    kind: command.kind === "skill" ? "skill" : "command",
     name: command.name,
     description: command.description,
     content: command.content,
+    argumentHint: command.argumentHint,
+    allowedTools: command.allowedTools,
+    model: command.model,
+    disableModelInvocation: command.disableModelInvocation,
+    userInvocable: command.userInvocable,
+    context: command.context,
+    agent: command.agent,
+    hooks: command.hooks,
     scope: "runtime",
-    source: command.source || "sdk",
+    source: (_a3 = command.source) != null ? _a3 : "sdk",
     isEditable: false,
     isDeletable: false,
     displayPrefix: "/",
     insertPrefix: "/"
   };
 }
-function discoverOpenCodeSkillEntries(vaultPath) {
-  const fs22 = require("fs");
-  const path19 = require("path");
-  const os11 = require("os");
+function dedupeRuntimeCommands(commands) {
+  const deduped = [];
   const seen = /* @__PURE__ */ new Set();
-  const entries = [];
-  for (const source of getOpenCodeSkillSources(vaultPath, os11.homedir(), path19, fs22)) {
-    for (const skillPath of scanOpenCodeSkillFiles(source.path, source.recursive, path19, fs22)) {
-      try {
-        const content = fs22.readFileSync(skillPath, "utf-8");
-        const parsed = parseFrontmatter(content);
-        const fm = parsed == null ? void 0 : parsed.frontmatter;
-        const body = parsed ? parsed.body : content;
-        const name = extractString(fm != null ? fm : {}, "name") || inferOpenCodeSkillName(skillPath, path19);
-        if (!name) {
-          continue;
-        }
-        const normalizedName = name.toLowerCase();
-        if (seen.has(normalizedName)) {
-          continue;
-        }
-        seen.add(normalizedName);
-        const description = extractString(fm != null ? fm : {}, "description") || extractFirstParagraph(body) || "OpenCode skill";
-        entries.push({
-          id: `opencode-skill:${name}`,
-          providerId: "opencode",
-          kind: "skill",
-          name,
-          description,
-          content: "",
-          scope: "user",
-          source: "user",
-          isEditable: false,
-          isDeletable: false,
-          displayPrefix: "/",
-          insertPrefix: "/",
-          argumentHint: extractString(fm != null ? fm : {}, "argument-hint") || extractString(fm != null ? fm : {}, "argumentHint")
-        });
-      } catch (e2) {
-      }
+  for (const command of commands) {
+    const normalizedName = command.name.trim().replace(/^\/+/, "");
+    if (!normalizedName) {
+      continue;
     }
-  }
-  return entries.sort((left, right) => left.name.localeCompare(right.name));
-}
-function getOpenCodeSkillSources(vaultPath, homeDir, path19, fs22) {
-  const defaultSources = [
-    { path: path19.join(homeDir, ".cache", "opencode", "skills"), recursive: true },
-    { path: path19.join(homeDir, ".opencode", "skills"), recursive: true },
-    { path: path19.join(homeDir, ".opencode", "skill"), recursive: true },
-    { path: path19.join(homeDir, ".agents", "skills"), recursive: true },
-    { path: path19.join(homeDir, ".claude", "skills"), recursive: true }
-  ];
-  if (!vaultPath) {
-    return defaultSources;
-  }
-  const configPath = path19.join(vaultPath, ".opencode", "oh-my-openagent.json");
-  try {
-    if (!fs22.existsSync(configPath)) {
-      return defaultSources;
+    const key = normalizedName.toLowerCase();
+    if (seen.has(key)) {
+      continue;
     }
-    const parsed = JSON.parse(fs22.readFileSync(configPath, "utf-8"));
-    const sources = (((parsed == null ? void 0 : parsed.skills) == null ? void 0 : parsed.skills.sources) || []).flatMap((entry) => {
-      if (typeof entry === "string") {
-        return [{ path: expandHomePath(entry), recursive: true }];
-      }
-      if (!entry || typeof entry !== "object" || typeof entry.path !== "string") {
-        return [];
-      }
-      return [{ path: expandHomePath(entry.path), recursive: entry.recursive !== false }];
+    seen.add(key);
+    deduped.push({
+      ...command,
+      name: normalizedName
     });
-    return sources.length > 0 ? sources : defaultSources;
-  } catch (e2) {
-    return defaultSources;
   }
+  return deduped;
 }
-function scanOpenCodeSkillFiles(rootPath, recursive, path19, fs22, depth = 0) {
-  if (!rootPath || !fs22.existsSync(rootPath)) {
+var OpencodeCommandCatalog = class {
+  constructor() {
+    this.runtimeCommands = [];
+  }
+  setRuntimeCommands(commands) {
+    this.runtimeCommands = dedupeRuntimeCommands(commands);
+  }
+  async listDropdownEntries(_context) {
+    return this.runtimeCommands.map(slashCommandToEntry2);
+  }
+  async listVaultEntries() {
     return [];
   }
-  const stat = safeOpenCodeStat(rootPath, fs22);
-  if (!stat) {
-    return [];
+  async saveVaultEntry(_entry) {
+    throw new Error("OpenCode runtime commands are not editable from Claudian.");
   }
-  if (stat.isFile()) {
-    return path19.basename(rootPath).toLowerCase() === "skill.md" ? [rootPath] : [];
+  async deleteVaultEntry(_entry) {
+    throw new Error("OpenCode runtime commands are not deletable from Claudian.");
   }
-  if (!stat.isDirectory()) {
-    return [];
+  getDropdownConfig() {
+    return {
+      providerId: "opencode",
+      triggerChars: ["/"],
+      builtInPrefix: "/",
+      skillPrefix: "/",
+      commandPrefix: "/"
+    };
   }
-  const entries = [];
-  const children = safeOpenCodeReadDir(rootPath, fs22);
-  for (const child of children) {
-    if (!child || child.startsWith(".")) {
-      continue;
-    }
-    const childPath = path19.join(rootPath, child);
-    const childStat = safeOpenCodeStat(childPath, fs22);
-    if (!childStat) {
-      continue;
-    }
-    if (childStat.isFile() && child.toLowerCase() === "skill.md") {
-      entries.push(childPath);
-      continue;
-    }
-    if (childStat.isDirectory() && recursive && depth < 8) {
-      entries.push(...scanOpenCodeSkillFiles(childPath, recursive, path19, fs22, depth + 1));
-    }
+  async refresh() {
   }
-  return entries;
+};
+
+// src/providers/opencode/mcp/configuredMcp.ts
+var fs19 = __toESM(require("node:fs"));
+var fsp = __toESM(require("node:fs/promises"));
+var os13 = __toESM(require("node:os"));
+var path18 = __toESM(require("node:path"));
+init_path();
+
+// src/providers/opencode/runtime/OpencodeRuntimeEnvironment.ts
+init_env();
+function buildOpencodeRuntimeEnv(settings11, cliPath, databasePathOverride) {
+  const envText = getRuntimeEnvironmentText(settings11, "opencode");
+  const envVars = parseEnvironmentVariables(envText);
+  return {
+    ...process.env,
+    ...envVars,
+    OPENCODE_DISABLE_CLAUDE_CODE_PROMPT: "true",
+    ...databasePathOverride ? { OPENCODE_DB: databasePathOverride } : {},
+    PATH: getEnhancedPath(envVars.PATH, cliPath || void 0)
+  };
 }
-function safeOpenCodeReadDir(rootPath, fs22) {
+
+// src/providers/opencode/mcp/configuredMcp.ts
+async function loadOpencodeConfiguredMcpOverview(settings11, vaultPath) {
+  const env = resolveOpencodeOverviewEnv(settings11);
+  const searchedPaths = resolveOpencodeConfigCandidates(env, vaultPath);
+  const loadedPaths = [];
+  const servers = [];
+  const seenNames = /* @__PURE__ */ new Set();
+  for (const candidatePath of searchedPaths) {
+    if (!candidatePath || !fs19.existsSync(candidatePath)) {
+      continue;
+    }
+    try {
+      const rawConfig = await fsp.readFile(candidatePath, "utf8");
+      const parsedServers = extractConfiguredMcpServers(rawConfig, candidatePath);
+      if (parsedServers.length === 0) {
+        loadedPaths.push(candidatePath);
+        continue;
+      }
+      loadedPaths.push(candidatePath);
+      for (const server of parsedServers) {
+        const key = server.name.toLowerCase();
+        if (seenNames.has(key)) {
+          continue;
+        }
+        seenNames.add(key);
+        servers.push(server);
+      }
+    } catch (e2) {
+    }
+  }
+  servers.sort((left, right) => left.name.localeCompare(right.name));
+  return { loadedPaths, searchedPaths, servers };
+}
+async function loadManagedOpencodeMcpServers(settings11, vaultPath) {
+  const overview = await loadOpencodeConfiguredMcpOverview(settings11, vaultPath);
+  return overview.servers.map((server) => ({
+    config: server.config,
+    contextSaving: server.contextSaving,
+    ...server.description ? { description: server.description } : {},
+    ...server.disabledTools && server.disabledTools.length > 0 ? { disabledTools: [...server.disabledTools] } : {},
+    enabled: server.enabled,
+    name: server.name
+  }));
+}
+function resolveOpencodeOverviewEnv(settings11) {
+  var _a3, _b2, _c;
+  const env = buildOpencodeRuntimeEnv(settings11, "");
+  const home = ((_a3 = env.HOME) == null ? void 0 : _a3.trim()) || os13.homedir();
+  const xdgConfigHome = ((_b2 = env.XDG_CONFIG_HOME) == null ? void 0 : _b2.trim()) || path18.join(home, ".config");
+  return {
+    ...env,
+    HOME: home,
+    OPENCODE_CONFIG_DIR: ((_c = env.OPENCODE_CONFIG_DIR) == null ? void 0 : _c.trim()) || path18.join(xdgConfigHome, "opencode"),
+    XDG_CONFIG_HOME: xdgConfigHome
+  };
+}
+function resolveOpencodeConfigCandidates(env, vaultPath) {
+  var _a3, _b2, _c, _d2;
+  const candidates = [];
+  const seen = /* @__PURE__ */ new Set();
+  const home = ((_a3 = env.HOME) == null ? void 0 : _a3.trim()) || os13.homedir();
+  const projectConfigDisabled = isTruthyEnvValue(env.OPENCODE_DISABLE_PROJECT_CONFIG);
+  const configuredConfig = (_b2 = env.OPENCODE_CONFIG) == null ? void 0 : _b2.trim();
+  const configDir = ((_c = env.OPENCODE_CONFIG_DIR) == null ? void 0 : _c.trim()) || path18.join(((_d2 = env.XDG_CONFIG_HOME) == null ? void 0 : _d2.trim()) || path18.join(home, ".config"), "opencode");
+  const pushCandidate2 = (candidate) => {
+    const normalized = candidate == null ? void 0 : candidate.trim();
+    if (!normalized || seen.has(normalized)) {
+      return;
+    }
+    seen.add(normalized);
+    candidates.push(normalized);
+  };
+  pushCandidate2(resolveConfiguredConfigPath(configuredConfig, vaultPath));
+  if (!projectConfigDisabled && vaultPath) {
+    pushCandidate2(path18.join(vaultPath, ".opencode", "opencode.json"));
+    pushCandidate2(path18.join(vaultPath, ".opencode", "config.json"));
+  }
+  pushCandidate2(path18.join(configDir, "opencode.json"));
+  pushCandidate2(path18.join(configDir, "config.json"));
+  if (process.platform === "darwin") {
+    const appSupportDir = path18.join(home, "Library", "Application Support", "opencode");
+    pushCandidate2(path18.join(appSupportDir, "opencode.json"));
+    pushCandidate2(path18.join(appSupportDir, "config.json"));
+  }
+  return candidates;
+}
+function resolveConfiguredConfigPath(configuredPath, vaultPath) {
+  const trimmed = configuredPath == null ? void 0 : configuredPath.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const expanded = expandHomePath(trimmed);
+  if (path18.isAbsolute(expanded)) {
+    return expanded;
+  }
+  return vaultPath ? path18.resolve(vaultPath, expanded) : path18.resolve(expanded);
+}
+function extractConfiguredMcpServers(rawConfig, sourcePath) {
+  var _a3;
+  const parsed = JSON.parse(rawConfig);
+  if (!isPlainObject3(parsed)) {
+    return [];
+  }
+  const serverMaps = [
+    extractNamedMcpServerConfigs(parsed.mcpServers, parsed),
+    extractNamedMcpServerConfigs(parsed.mcp, parsed),
+    extractNamedMcpServerConfigs(
+      isPlainObject3(parsed.mcp) ? parsed.mcp.servers : void 0,
+      parsed
+    )
+  ];
+  const servers = (_a3 = serverMaps.find((entries) => entries.length > 0)) != null ? _a3 : [];
+  return servers.map((server) => ({
+    ...server,
+    sourcePath
+  }));
+}
+function extractNamedMcpServerConfigs(value, rootConfig) {
+  var _a3, _b2;
+  if (!isPlainObject3(value)) {
+    return [];
+  }
+  const servers = [];
+  for (const [name, config2] of Object.entries(value)) {
+    const normalizedName = name.trim();
+    if (!normalizedName) {
+      continue;
+    }
+    const normalizedConfig = normalizeOpencodeMcpServerConfig(config2);
+    if (!normalizedConfig) {
+      continue;
+    }
+    const metadata = extractServerMetadata(normalizedName, config2, rootConfig);
+    servers.push({
+      config: normalizedConfig,
+      contextSaving: (_a3 = metadata.contextSaving) != null ? _a3 : DEFAULT_MCP_SERVER.contextSaving,
+      ...metadata.description ? { description: metadata.description } : {},
+      ...metadata.disabledTools && metadata.disabledTools.length > 0 ? { disabledTools: metadata.disabledTools } : {},
+      enabled: (_b2 = metadata.enabled) != null ? _b2 : DEFAULT_MCP_SERVER.enabled,
+      name: normalizedName
+    });
+  }
+  return servers;
+}
+function extractServerMetadata(serverName, config2, rootConfig) {
+  const configRecord = isPlainObject3(config2) ? config2 : {};
+  const claudianServerMetadata = resolveClaudianServerMetadata(rootConfig, serverName);
+  return {
+    ...extractMetadataRecord(configRecord),
+    ...extractMetadataRecord(claudianServerMetadata)
+  };
+}
+function resolveClaudianServerMetadata(rootConfig, serverName) {
+  const claudian = isPlainObject3(rootConfig._claudian) ? rootConfig._claudian : null;
+  const servers = claudian && isPlainObject3(claudian.servers) ? claudian.servers : null;
+  const serverMeta = servers && isPlainObject3(servers[serverName]) ? servers[serverName] : null;
+  return serverMeta;
+}
+function extractMetadataRecord(value) {
+  if (!value) {
+    return {};
+  }
+  const disabledTools = Array.isArray(value.disabledTools) ? value.disabledTools.filter((entry) => typeof entry === "string" && entry.trim().length > 0) : [];
+  return {
+    ...typeof value.enabled === "boolean" ? { enabled: value.enabled } : {},
+    ...typeof value.contextSaving === "boolean" ? { contextSaving: value.contextSaving } : {},
+    ...typeof value.description === "string" && value.description.trim() ? { description: value.description.trim() } : {},
+    ...disabledTools.length > 0 ? { disabledTools } : {}
+  };
+}
+function normalizeOpencodeMcpServerConfig(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return null;
+  }
+  const config2 = value;
+  const commandValue = config2.command;
+  if (typeof commandValue === "string" && commandValue.trim()) {
+    return {
+      command: commandValue.trim(),
+      ...Array.isArray(config2.args) ? { args: config2.args.filter((entry) => typeof entry === "string") } : {},
+      ...isPlainObject3(config2.env) ? { env: normalizeStringRecord(config2.env) } : isPlainObject3(config2.environment) ? { env: normalizeStringRecord(config2.environment) } : {}
+    };
+  }
+  if (Array.isArray(commandValue)) {
+    const segments = commandValue.filter((entry) => typeof entry === "string" && entry.trim().length > 0);
+    const [command, ...args] = segments;
+    if (!command) {
+      return null;
+    }
+    return {
+      ...args.length > 0 ? { args } : {},
+      command,
+      ...isPlainObject3(config2.environment) ? { env: normalizeStringRecord(config2.environment) } : isPlainObject3(config2.env) ? { env: normalizeStringRecord(config2.env) } : {}
+    };
+  }
+  const urlValue = typeof config2.url === "string" ? config2.url.trim() : "";
+  if (!urlValue) {
+    return null;
+  }
+  const typeValue = typeof config2.type === "string" ? config2.type.trim().toLowerCase() : "";
+  return {
+    ...isPlainObject3(config2.headers) ? { headers: normalizeStringRecord(config2.headers) } : {},
+    type: typeValue === "sse" ? "sse" : "http",
+    url: urlValue
+  };
+}
+function normalizeStringRecord(value) {
+  const normalized = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === "string") {
+      normalized[key] = entry;
+    }
+  }
+  return normalized;
+}
+function isPlainObject3(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function isTruthyEnvValue(value) {
+  const normalized = value == null ? void 0 : value.trim().toLowerCase();
+  if (!normalized) {
+    return false;
+  }
+  return normalized !== "0" && normalized !== "false" && normalized !== "no";
+}
+
+// src/providers/opencode/runtime/OpencodeCliResolver.ts
+var fs20 = __toESM(require("node:fs"));
+init_env();
+init_path();
+var OpencodeCliResolver = class {
+  constructor() {
+    this.cachedHostname = getHostnameKey();
+    this.lastCliPath = "";
+    this.lastHostnamePath = "";
+    this.lastEnvText = "";
+    this.resolvedPath = null;
+  }
+  resolveFromSettings(settings11) {
+    var _a3;
+    const opencodeSettings = getOpencodeProviderSettings(settings11);
+    const cliPath = opencodeSettings.cliPath.trim();
+    const hostnamePath = ((_a3 = opencodeSettings.cliPathsByHost[this.cachedHostname]) != null ? _a3 : "").trim();
+    const envText = getRuntimeEnvironmentText(settings11, "opencode");
+    if (this.resolvedPath !== null && cliPath === this.lastCliPath && hostnamePath === this.lastHostnamePath && envText === this.lastEnvText) {
+      return this.resolvedPath;
+    }
+    this.lastCliPath = cliPath;
+    this.lastHostnamePath = hostnamePath;
+    this.lastEnvText = envText;
+    this.resolvedPath = this.resolve(
+      opencodeSettings.cliPathsByHost,
+      cliPath,
+      envText
+    );
+    return this.resolvedPath;
+  }
+  resolve(hostnamePaths, legacyPath, _envText) {
+    var _a3, _b2;
+    const hostnamePath = ((_a3 = hostnamePaths == null ? void 0 : hostnamePaths[this.cachedHostname]) != null ? _a3 : "").trim();
+    return (_b2 = resolveConfiguredCliPath(hostnamePath)) != null ? _b2 : resolveConfiguredCliPath(legacyPath.trim());
+  }
+  reset() {
+    this.lastCliPath = "";
+    this.lastHostnamePath = "";
+    this.lastEnvText = "";
+    this.resolvedPath = null;
+  }
+};
+function resolveConfiguredCliPath(cliPath) {
+  if (!cliPath) {
+    return null;
+  }
   try {
-    return fs22.readdirSync(rootPath);
-  } catch (e2) {
-    return [];
-  }
-}
-function safeOpenCodeStat(targetPath, fs22) {
-  try {
-    return fs22.statSync(targetPath);
+    const expanded = expandHomePath(cliPath);
+    if (fs20.existsSync(expanded) && fs20.statSync(expanded).isFile()) {
+      return expanded;
+    }
   } catch (e2) {
     return null;
   }
+  return null;
 }
-function inferOpenCodeSkillName(skillPath, path19) {
-  const parent = path19.basename(path19.dirname(skillPath));
-  if (parent && parent.toLowerCase() !== "skills" && parent.toLowerCase() !== "skill") {
-    return parent;
+
+// src/providers/opencode/storage/OpencodeAgentStorage.ts
+var path19 = __toESM(require("node:path"));
+
+// src/providers/opencode/types/agent.ts
+var OPENCODE_AGENT_KNOWN_KEYS = /* @__PURE__ */ new Set([
+  "name",
+  "description",
+  "mode",
+  "model",
+  "variant",
+  "temperature",
+  "top_p",
+  "steps",
+  "maxSteps",
+  "hidden",
+  "color",
+  "disable",
+  "tools",
+  "options",
+  "permission"
+]);
+
+// src/providers/opencode/storage/OpencodeAgentStorage.ts
+var OPENCODE_AGENT_PATH = ".opencode/agent";
+var OPENCODE_AGENTS_PATH = ".opencode/agents";
+var OPENCODE_AGENT_SCAN_PATHS = [
+  OPENCODE_AGENTS_PATH,
+  OPENCODE_AGENT_PATH
+];
+var OPENCODE_DEFAULT_AGENT_SAVE_PATH = OPENCODE_AGENT_PATH;
+var OPENCODE_AGENT_PERSISTENCE_PREFIX = "opencode-agent";
+function createOpencodeAgentPersistenceKey(location) {
+  return `${OPENCODE_AGENT_PERSISTENCE_PREFIX}:${encodeURIComponent(normalizeVaultPath(location.filePath))}`;
+}
+function parseOpencodeAgentPersistenceKey(persistenceKey) {
+  if (!persistenceKey) {
+    return null;
   }
-  return path19.basename(skillPath, path19.extname(skillPath));
-}
-function readOpenCodeMcpEntries() {
-  try {
-    const fs22 = require("fs");
-    const path19 = require("path");
-    const os11 = require("os");
-    const configPath = path19.join(os11.homedir(), ".config", "opencode", "opencode.json");
-    if (!fs22.existsSync(configPath)) {
-      return [];
-    }
-    const parsed = JSON.parse(fs22.readFileSync(configPath, "utf-8"));
-    const mcp = parsed == null ? void 0 : parsed.mcp;
-    if (!mcp || typeof mcp !== "object" || Array.isArray(mcp)) {
-      return [];
-    }
-    return Object.entries(mcp).map(([name, config2]) => {
-      const entry = config2 && typeof config2 === "object" ? config2 : {};
-      const type = typeof entry.type === "string" ? entry.type : "unknown";
-      const enabled = entry.enabled !== false;
-      const detail = type === "remote" ? entry.url || "" : Array.isArray(entry.command) ? entry.command.join(" ") : "";
-      return { name, type, enabled, detail };
-    }).sort((left, right) => left.name.localeCompare(right.name));
-  } catch (e2) {
-    return [];
+  const normalizedKey = normalizeVaultPath(persistenceKey);
+  if (isSupportedAgentFilePath(normalizedKey)) {
+    return { filePath: normalizedKey };
   }
+  const [prefix, encodedRelativePath] = persistenceKey.split(":");
+  if (prefix !== OPENCODE_AGENT_PERSISTENCE_PREFIX || !encodedRelativePath) {
+    return null;
+  }
+  const decoded = normalizeVaultPath(decodeURIComponent(encodedRelativePath));
+  if (isSupportedAgentFilePath(decoded)) {
+    return { filePath: decoded };
+  }
+  return decoded.endsWith(".md") ? { filePath: `${OPENCODE_AGENTS_PATH}/${decoded}` } : null;
 }
-var OpenCodeCatalogSettings = class {
-  constructor(containerEl, catalog) {
+var OpencodeAgentStorage = class {
+  constructor(vaultAdapter) {
+    this.vaultAdapter = vaultAdapter;
+  }
+  async loadAll() {
+    return this.scanAdapter(this.vaultAdapter);
+  }
+  async load(agent) {
+    const filePath = this.resolveCurrentPath(agent);
+    try {
+      if (!await this.vaultAdapter.exists(filePath)) return null;
+      const content = await this.vaultAdapter.read(filePath);
+      return parseOpencodeAgentMarkdown(content, filePath);
+    } catch (e2) {
+      return null;
+    }
+  }
+  async save(agent, previous) {
+    const filePath = this.resolveTargetPath(agent, previous);
+    const previousPath = previous ? this.resolveCurrentPath(previous) : null;
+    await this.vaultAdapter.ensureFolder(path19.posix.dirname(filePath));
+    const content = serializeOpencodeAgentMarkdown(agent);
+    await this.vaultAdapter.write(filePath, content);
+    if (previousPath && previousPath !== filePath) {
+      await this.vaultAdapter.delete(previousPath);
+    }
+  }
+  async delete(agent) {
+    const filePath = this.resolveCurrentPath(agent);
+    await this.vaultAdapter.delete(filePath);
+  }
+  resolveCurrentPath(agent) {
+    const persistedLocation = parseOpencodeAgentPersistenceKey(agent.persistenceKey);
+    if (persistedLocation) {
+      return persistedLocation.filePath;
+    }
+    return `${OPENCODE_DEFAULT_AGENT_SAVE_PATH}/${agent.name}.md`;
+  }
+  resolveTargetPath(agent, previous) {
+    if (previous && previous.name === agent.name) {
+      return this.resolveCurrentPath(previous);
+    }
+    return `${OPENCODE_DEFAULT_AGENT_SAVE_PATH}/${agent.name}.md`;
+  }
+  async scanAdapter(adapter) {
+    const agentsByName = /* @__PURE__ */ new Map();
+    for (const rootPath of OPENCODE_AGENT_SCAN_PATHS) {
+      try {
+        const files = await adapter.listFilesRecursive(rootPath);
+        for (const filePath of files) {
+          if (!filePath.endsWith(".md")) continue;
+          try {
+            const content = await adapter.read(filePath);
+            const agent = parseOpencodeAgentMarkdown(content, filePath);
+            if (!agent) continue;
+            const dedupeKey = agent.name.toLowerCase();
+            agentsByName.delete(dedupeKey);
+            agentsByName.set(dedupeKey, agent);
+          } catch (e2) {
+          }
+        }
+      } catch (e2) {
+      }
+    }
+    return Array.from(agentsByName.values());
+  }
+};
+function parseOpencodeAgentMarkdown(content, filePath) {
+  var _a3;
+  const parsed = parseFrontmatter(content);
+  if (!parsed) {
+    return null;
+  }
+  const fileName = normalizeAgentNameFromPath(filePath);
+  const frontmatter = parsed.frontmatter;
+  const rawName = typeof frontmatter.name === "string" ? frontmatter.name.trim() : "";
+  const name = rawName || fileName;
+  const description = typeof frontmatter.description === "string" ? frontmatter.description.trim() : "";
+  if (!name || !description) {
+    return null;
+  }
+  const result = {
+    name,
+    description,
+    prompt: parsed.body.trim(),
+    persistenceKey: createOpencodeAgentPersistenceKey({
+      filePath: normalizeVaultPath(filePath)
+    })
+  };
+  const mode = normalizeMode(frontmatter.mode);
+  if (mode) result.mode = mode;
+  if (typeof frontmatter.model === "string" && frontmatter.model.trim()) {
+    result.model = frontmatter.model.trim();
+  }
+  if (typeof frontmatter.variant === "string" && frontmatter.variant.trim()) {
+    result.variant = frontmatter.variant.trim();
+  }
+  if (typeof frontmatter.temperature === "number" && Number.isFinite(frontmatter.temperature)) {
+    result.temperature = frontmatter.temperature;
+  }
+  const topP = normalizeFiniteNumber(frontmatter.top_p);
+  if (topP !== void 0) {
+    result.topP = topP;
+  }
+  if (typeof frontmatter.color === "string" && frontmatter.color.trim()) {
+    result.color = frontmatter.color.trim();
+  }
+  const steps = (_a3 = normalizePositiveInteger(frontmatter.steps)) != null ? _a3 : normalizePositiveInteger(frontmatter.maxSteps);
+  if (steps !== void 0) {
+    result.steps = steps;
+  }
+  if (extractBoolean(frontmatter, "hidden") !== void 0) {
+    result.hidden = extractBoolean(frontmatter, "hidden");
+  }
+  if (extractBoolean(frontmatter, "disable") !== void 0) {
+    result.disable = extractBoolean(frontmatter, "disable");
+  }
+  if (isBooleanRecord(frontmatter.tools)) {
+    result.tools = { ...frontmatter.tools };
+  }
+  if (isRecord(frontmatter.options)) {
+    result.options = { ...frontmatter.options };
+  }
+  if (frontmatter.permission !== void 0) {
+    result.permission = frontmatter.permission;
+  }
+  const extraFrontmatter = {};
+  for (const [key, value] of Object.entries(frontmatter)) {
+    if (!OPENCODE_AGENT_KNOWN_KEYS.has(key)) {
+      extraFrontmatter[key] = value;
+    }
+  }
+  if (Object.keys(extraFrontmatter).length > 0) {
+    result.extraFrontmatter = extraFrontmatter;
+  }
+  return result;
+}
+function serializeOpencodeAgentMarkdown(agent) {
+  const lines = ["---"];
+  lines.push(`name: ${yamlString(agent.name)}`);
+  lines.push(`description: ${yamlString(agent.description)}`);
+  if (agent.mode) {
+    lines.push(`mode: ${agent.mode}`);
+  }
+  if (agent.model) {
+    lines.push(`model: ${serializeYamlValue(agent.model)}`);
+  }
+  if (agent.variant) {
+    lines.push(`variant: ${serializeYamlValue(agent.variant)}`);
+  }
+  if (agent.temperature !== void 0) {
+    lines.push(`temperature: ${serializeYamlValue(agent.temperature)}`);
+  }
+  if (agent.topP !== void 0) {
+    lines.push(`top_p: ${serializeYamlValue(agent.topP)}`);
+  }
+  if (agent.color) {
+    lines.push(`color: ${serializeYamlValue(agent.color)}`);
+  }
+  if (agent.steps !== void 0) {
+    lines.push(`steps: ${serializeYamlValue(agent.steps)}`);
+  }
+  if (agent.hidden) {
+    lines.push("hidden: true");
+  }
+  if (agent.disable) {
+    lines.push("disable: true");
+  }
+  if (agent.tools && Object.keys(agent.tools).length > 0) {
+    lines.push(`tools: ${serializeYamlValue(agent.tools)}`);
+  }
+  if (agent.options && Object.keys(agent.options).length > 0) {
+    lines.push(`options: ${serializeYamlValue(agent.options)}`);
+  }
+  if (agent.permission !== void 0) {
+    lines.push(`permission: ${serializeYamlValue(agent.permission)}`);
+  }
+  if (agent.extraFrontmatter) {
+    for (const [key, value] of Object.entries(agent.extraFrontmatter)) {
+      lines.push(`${key}: ${serializeYamlValue(value)}`);
+    }
+  }
+  lines.push("---");
+  lines.push(agent.prompt);
+  return lines.join("\n");
+}
+function normalizeAgentNameFromPath(filePath) {
+  const relativePath = toRelativeAgentPath(filePath);
+  return relativePath.replace(/\.md$/i, "");
+}
+function toRelativeAgentPath(filePath) {
+  var _a3;
+  const normalized = normalizeVaultPath(filePath);
+  for (const rootPath of OPENCODE_AGENT_SCAN_PATHS) {
+    const prefix = `${rootPath}/`;
+    const index = normalized.lastIndexOf(prefix);
+    if (index >= 0) {
+      return normalized.slice(index + prefix.length);
+    }
+  }
+  return (_a3 = normalized.split("/").pop()) != null ? _a3 : normalized;
+}
+function normalizeMode(value) {
+  return value === "subagent" || value === "primary" || value === "all" ? value : void 0;
+}
+function normalizeFiniteNumber(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : void 0;
+}
+function normalizePositiveInteger(value) {
+  return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : void 0;
+}
+function isBooleanRecord(value) {
+  if (!isRecord(value)) {
+    return false;
+  }
+  return Object.values(value).every((entry) => typeof entry === "boolean");
+}
+function serializeYamlValue(value) {
+  if (typeof value === "string") {
+    return yamlString(value);
+  }
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+  if (value === null) {
+    return "null";
+  }
+  return JSON.stringify(value);
+}
+function normalizeVaultPath(filePath) {
+  return filePath.replace(/\\/g, "/");
+}
+function isSupportedAgentFilePath(filePath) {
+  return OPENCODE_AGENT_SCAN_PATHS.some((rootPath) => filePath.startsWith(`${rootPath}/`)) && filePath.endsWith(".md");
+}
+
+// src/providers/opencode/ui/OpencodeSettingsTab.ts
+var fs21 = __toESM(require("fs"));
+var os14 = __toESM(require("node:os"));
+var import_obsidian19 = require("obsidian");
+init_env();
+init_path();
+
+// src/providers/opencode/ui/OpencodeAgentSettings.ts
+var import_obsidian18 = require("obsidian");
+var OPENCODE_AGENT_INVALID_SEGMENT_PATTERN = /[<>:"\\|?*]/;
+function validateOpencodeAgentName(name) {
+  if (!name) return "Agent name is required";
+  const segments = name.split("/");
+  if (segments.length === 0 || segments.some((segment) => segment.length === 0)) {
+    return "Agent name must use slash-separated path segments without leading or trailing slashes";
+  }
+  for (const segment of segments) {
+    if (!segment.trim()) {
+      return "Agent name path segments cannot be empty or whitespace-only";
+    }
+    if (segment !== segment.trim()) {
+      return "Agent name path segments cannot start or end with whitespace";
+    }
+    if (segment === "." || segment === "..") {
+      return 'Agent name cannot include "." or ".." path segments';
+    }
+    if (segment.includes("\0") || OPENCODE_AGENT_INVALID_SEGMENT_PATTERN.test(segment)) {
+      return "Agent name path segments cannot contain Windows-reserved filename characters";
+    }
+  }
+  return null;
+}
+function findOpencodeAgentNameConflict(agents, name, currentPersistenceKey) {
+  var _a3;
+  const normalizedName = name.toLowerCase();
+  return (_a3 = agents.find(
+    (agent) => agent.name.toLowerCase() === normalizedName && agent.persistenceKey !== currentPersistenceKey
+  )) != null ? _a3 : null;
+}
+var OpencodeAgentModal = class extends import_obsidian18.Modal {
+  constructor(app, existing, allAgents, onSave) {
+    super(app);
+    this.existing = existing;
+    this.allAgents = allAgents;
+    this.onSave = onSave;
+  }
+  onOpen() {
+    var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o, _p2, _q;
+    this.setTitle(this.existing ? "Edit OpenCode Subagent" : "Add OpenCode Subagent");
+    this.modalEl.addClass("claudian-sp-modal");
+    const { contentEl } = this;
+    let nameInput;
+    let descriptionInput;
+    let modelInput;
+    let variantInput;
+    let temperatureInput;
+    let topPInput;
+    let colorInput;
+    let stepsInput;
+    let hiddenValue = (_b2 = (_a3 = this.existing) == null ? void 0 : _a3.hidden) != null ? _b2 : false;
+    let disableValue = (_d2 = (_c = this.existing) == null ? void 0 : _c.disable) != null ? _d2 : false;
+    let toolsInput;
+    let permissionInput;
+    let optionsInput;
+    new import_obsidian18.Setting(contentEl).setName("Name").setDesc("OpenCode agent name. Use slash-separated segments for nested agents.").addText((text) => {
+      var _a4, _b3;
+      nameInput = text.inputEl;
+      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.name) != null ? _b3 : "").setPlaceholder("review");
+    });
+    new import_obsidian18.Setting(contentEl).setName("Description").setDesc("When OpenCode should use this subagent").addText((text) => {
+      var _a4, _b3;
+      descriptionInput = text.inputEl;
+      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.description) != null ? _b3 : "").setPlaceholder("Reviews code for correctness and maintainability");
+    });
+    const details = contentEl.createEl("details", { cls: "claudian-sp-advanced-section" });
+    details.createEl("summary", {
+      text: "Advanced options",
+      cls: "claudian-sp-advanced-summary"
+    });
+    if (((_e = this.existing) == null ? void 0 : _e.model) || ((_f = this.existing) == null ? void 0 : _f.variant) || ((_g = this.existing) == null ? void 0 : _g.temperature) !== void 0 || ((_h = this.existing) == null ? void 0 : _h.topP) !== void 0 || ((_i = this.existing) == null ? void 0 : _i.color) || ((_j2 = this.existing) == null ? void 0 : _j2.steps) !== void 0 || ((_k = this.existing) == null ? void 0 : _k.hidden) || ((_l = this.existing) == null ? void 0 : _l.disable) || ((_m = this.existing) == null ? void 0 : _m.tools) || ((_n = this.existing) == null ? void 0 : _n.permission) !== void 0 || ((_o = this.existing) == null ? void 0 : _o.options)) {
+      details.open = true;
+    }
+    new import_obsidian18.Setting(details).setName("Model").setDesc("Model override in provider/model format").addText((text) => {
+      var _a4, _b3;
+      modelInput = text.inputEl;
+      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.model) != null ? _b3 : "").setPlaceholder("anthropic/claude-sonnet-4-20250514");
+    });
+    new import_obsidian18.Setting(details).setName("Variant").setDesc("Model variant override").addText((text) => {
+      var _a4, _b3;
+      variantInput = text.inputEl;
+      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.variant) != null ? _b3 : "").setPlaceholder("high");
+    });
+    new import_obsidian18.Setting(details).setName("Temperature").setDesc("Optional sampling temperature").addText((text) => {
+      var _a4;
+      temperatureInput = text.inputEl;
+      text.setValue(((_a4 = this.existing) == null ? void 0 : _a4.temperature) !== void 0 ? String(this.existing.temperature) : "").setPlaceholder("0.1");
+    });
+    new import_obsidian18.Setting(details).setName("Top P").setDesc("Optional nucleus sampling value").addText((text) => {
+      var _a4;
+      topPInput = text.inputEl;
+      text.setValue(((_a4 = this.existing) == null ? void 0 : _a4.topP) !== void 0 ? String(this.existing.topP) : "").setPlaceholder("0.9");
+    });
+    new import_obsidian18.Setting(details).setName("Color").setDesc("Hex color or theme token").addText((text) => {
+      var _a4, _b3;
+      colorInput = text.inputEl;
+      text.setValue((_b3 = (_a4 = this.existing) == null ? void 0 : _a4.color) != null ? _b3 : "").setPlaceholder("#FF5733");
+    });
+    new import_obsidian18.Setting(details).setName("Steps").setDesc("Maximum agentic iterations before forcing text-only output").addText((text) => {
+      var _a4;
+      stepsInput = text.inputEl;
+      text.setValue(((_a4 = this.existing) == null ? void 0 : _a4.steps) !== void 0 ? String(this.existing.steps) : "").setPlaceholder("10");
+    });
+    new import_obsidian18.Setting(details).setName("Hide From @mention").setDesc("Hide this subagent from the @ autocomplete menu").addToggle((toggle) => {
+      toggle.setValue(hiddenValue).onChange((value) => {
+        hiddenValue = value;
+      });
+    });
+    new import_obsidian18.Setting(details).setName("Disable Agent").setDesc("Disable the agent without deleting the file").addToggle((toggle) => {
+      toggle.setValue(disableValue).onChange((value) => {
+        disableValue = value;
+      });
+    });
+    new import_obsidian18.Setting(details).setName("Enabled Tools (JSON)").setDesc('Optional deprecated tools map, e.g. {"write":false,"edit":false}').addTextArea((text) => {
+      var _a4;
+      toolsInput = text.inputEl;
+      text.setValue(((_a4 = this.existing) == null ? void 0 : _a4.tools) ? JSON.stringify(this.existing.tools, null, 2) : "").setPlaceholder('{\n  "write": false,\n  "edit": false\n}');
+    });
+    new import_obsidian18.Setting(details).setName("Permission (JSON)").setDesc('Optional permission config, e.g. {"edit":"deny","bash":"allow"}').addTextArea((text) => {
+      var _a4;
+      permissionInput = text.inputEl;
+      text.setValue(((_a4 = this.existing) == null ? void 0 : _a4.permission) !== void 0 ? JSON.stringify(this.existing.permission, null, 2) : "").setPlaceholder('{\n  "edit": "deny"\n}');
+    });
+    new import_obsidian18.Setting(details).setName("Options (JSON)").setDesc("Optional custom agent options").addTextArea((text) => {
+      var _a4;
+      optionsInput = text.inputEl;
+      text.setValue(((_a4 = this.existing) == null ? void 0 : _a4.options) ? JSON.stringify(this.existing.options, null, 2) : "").setPlaceholder('{\n  "focus": "security"\n}');
+    });
+    new import_obsidian18.Setting(contentEl).setName("Prompt").setDesc("Markdown body used as the agent prompt");
+    const promptArea = contentEl.createEl("textarea", {
+      cls: "claudian-sp-content-area",
+      attr: {
+        rows: "10",
+        placeholder: "Review code changes carefully and call out correctness, regressions, and missing coverage."
+      }
+    });
+    promptArea.value = (_q = (_p2 = this.existing) == null ? void 0 : _p2.prompt) != null ? _q : "";
+    const buttonContainer = contentEl.createDiv({ cls: "claudian-sp-modal-buttons" });
+    const cancelBtn = buttonContainer.createEl("button", {
+      text: "Cancel",
+      cls: "claudian-cancel-btn"
+    });
+    cancelBtn.addEventListener("click", () => this.close());
+    const saveBtn = buttonContainer.createEl("button", {
+      text: "Save",
+      cls: "claudian-save-btn"
+    });
+    saveBtn.addEventListener("click", async () => {
+      var _a4, _b3, _c2;
+      const name = nameInput.value.trim();
+      const nameError = validateOpencodeAgentName(name);
+      if (nameError) {
+        new import_obsidian18.Notice(nameError);
+        return;
+      }
+      const description = descriptionInput.value.trim();
+      if (!description) {
+        new import_obsidian18.Notice("Description is required");
+        return;
+      }
+      const prompt = promptArea.value;
+      if (!prompt.trim()) {
+        new import_obsidian18.Notice("Prompt is required");
+        return;
+      }
+      const duplicate = findOpencodeAgentNameConflict(
+        this.allAgents,
+        name,
+        (_a4 = this.existing) == null ? void 0 : _a4.persistenceKey
+      );
+      if (duplicate) {
+        new import_obsidian18.Notice(`A subagent named "${name}" already exists`);
+        return;
+      }
+      const temperature = parseOptionalNumber(temperatureInput.value, "Temperature");
+      if (temperature.error) {
+        new import_obsidian18.Notice(temperature.error);
+        return;
+      }
+      const topP = parseOptionalNumber(topPInput.value, "Top P");
+      if (topP.error) {
+        new import_obsidian18.Notice(topP.error);
+        return;
+      }
+      const steps = parseOptionalPositiveInteger(stepsInput.value, "Steps");
+      if (steps.error) {
+        new import_obsidian18.Notice(steps.error);
+        return;
+      }
+      const tools = parseOptionalJsonObjectOfBooleans(toolsInput.value, "Enabled Tools");
+      if (tools.error) {
+        new import_obsidian18.Notice(tools.error);
+        return;
+      }
+      const permission = parseOptionalJson(permissionInput.value, "Permission");
+      if (permission.error) {
+        new import_obsidian18.Notice(permission.error);
+        return;
+      }
+      const options = parseOptionalJsonObject(optionsInput.value, "Options");
+      if (options.error) {
+        new import_obsidian18.Notice(options.error);
+        return;
+      }
+      const agent = {
+        name,
+        description,
+        prompt,
+        mode: "subagent",
+        hidden: hiddenValue || void 0,
+        disable: disableValue || void 0,
+        model: modelInput.value.trim() || void 0,
+        variant: variantInput.value.trim() || void 0,
+        temperature: temperature.value,
+        topP: topP.value,
+        color: colorInput.value.trim() || void 0,
+        steps: steps.value,
+        tools: tools.value,
+        permission: permission.value,
+        options: options.value,
+        persistenceKey: (_b3 = this.existing) == null ? void 0 : _b3.persistenceKey,
+        extraFrontmatter: (_c2 = this.existing) == null ? void 0 : _c2.extraFrontmatter
+      };
+      try {
+        await this.onSave(agent);
+      } catch (error48) {
+        const message = error48 instanceof Error ? error48.message : "Unknown error";
+        new import_obsidian18.Notice(`Failed to save subagent: ${message}`);
+        return;
+      }
+      this.close();
+    });
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+var OpencodeAgentSettings = class {
+  constructor(containerEl, storage, app, onChanged) {
+    this.agents = [];
     this.containerEl = containerEl;
-    this.catalog = catalog;
-    this.entries = [];
-    void this.loadAndRender();
+    this.storage = storage;
+    this.app = app;
+    this.onChanged = onChanged;
+    void this.render();
   }
-  async loadAndRender() {
-    if (!this.catalog) {
-      this.renderUnavailable();
-      return;
+  async render() {
+    this.containerEl.empty();
+    try {
+      this.agents = await this.storage.loadAll();
+    } catch (e2) {
+      this.agents = [];
     }
-    this.entries = await this.catalog.listVaultEntries();
-    this.render();
-  }
-  renderUnavailable() {
-    this.containerEl.empty();
-    const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-    emptyEl.setText("OpenCode catalog is unavailable.");
-  }
-  render() {
-    this.containerEl.empty();
+    const visibleAgents = this.agents.filter((agent) => agent.mode === "subagent");
     const headerEl = this.containerEl.createDiv({ cls: "claudian-sp-header" });
-    headerEl.createSpan({ text: "OpenCode Commands & Skills", cls: "claudian-sp-label" });
+    headerEl.createSpan({ text: "OpenCode Subagents", cls: "claudian-sp-label" });
     const actionsEl = headerEl.createDiv({ cls: "claudian-sp-header-actions" });
     const refreshBtn = actionsEl.createEl("button", {
       cls: "claudian-settings-action-btn",
@@ -70504,757 +71465,4336 @@ var OpenCodeCatalogSettings = class {
     });
     (0, import_obsidian18.setIcon)(refreshBtn, "refresh-cw");
     refreshBtn.addEventListener("click", () => {
-      void this.loadAndRender();
+      void this.render();
     });
-    if (this.entries.length === 0) {
+    const addBtn = actionsEl.createEl("button", {
+      cls: "claudian-settings-action-btn",
+      attr: { "aria-label": "Add" }
+    });
+    (0, import_obsidian18.setIcon)(addBtn, "plus");
+    addBtn.addEventListener("click", () => this.openModal(null));
+    if (visibleAgents.length === 0) {
       const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-      emptyEl.setText("No OpenCode skills or commands detected.");
+      emptyEl.setText("No OpenCode subagents in vault. Click + to create one.");
       return;
     }
     const listEl = this.containerEl.createDiv({ cls: "claudian-sp-list" });
-    for (const entry of this.entries) {
-      const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
-      const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
-      const headerRow = infoEl.createDiv({ cls: "claudian-sp-item-header" });
-      headerRow.createSpan({ cls: "claudian-sp-item-name", text: `/${entry.name}` });
-      headerRow.createSpan({ text: entry.kind === "skill" ? "skill" : "command", cls: "claudian-slash-item-badge" });
-      if (entry.description) {
-        infoEl.createDiv({ cls: "claudian-sp-item-desc", text: entry.description });
+    for (const agent of visibleAgents) {
+      this.renderItem(listEl, agent);
+    }
+  }
+  renderItem(listEl, agent) {
+    const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
+    const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
+    const headerRow = infoEl.createDiv({ cls: "claudian-sp-item-header" });
+    const nameEl = headerRow.createSpan({ cls: "claudian-sp-item-name" });
+    nameEl.setText(agent.name);
+    headerRow.createSpan({
+      text: "subagent",
+      cls: "claudian-slash-item-badge"
+    });
+    if (agent.model) {
+      headerRow.createSpan({ text: agent.model, cls: "claudian-slash-item-badge" });
+    }
+    if (agent.description) {
+      const descEl = infoEl.createDiv({ cls: "claudian-sp-item-desc" });
+      descEl.setText(agent.description);
+    }
+    const actionsEl = itemEl.createDiv({ cls: "claudian-sp-item-actions" });
+    const editBtn = actionsEl.createEl("button", {
+      cls: "claudian-settings-action-btn",
+      attr: { "aria-label": "Edit" }
+    });
+    (0, import_obsidian18.setIcon)(editBtn, "pencil");
+    editBtn.addEventListener("click", () => this.openModal(agent));
+    const deleteBtn = actionsEl.createEl("button", {
+      cls: "claudian-settings-action-btn claudian-settings-delete-btn",
+      attr: { "aria-label": "Delete" }
+    });
+    (0, import_obsidian18.setIcon)(deleteBtn, "trash-2");
+    deleteBtn.addEventListener("click", async () => {
+      var _a3;
+      if (!this.app) return;
+      const confirmed = await confirmDelete(
+        this.app,
+        `Delete subagent "${agent.name}"?`
+      );
+      if (!confirmed) return;
+      try {
+        await this.storage.delete(agent);
+        await this.render();
+        await ((_a3 = this.onChanged) == null ? void 0 : _a3.call(this));
+        new import_obsidian18.Notice(`Subagent "${agent.name}" deleted`);
+      } catch (e2) {
+        new import_obsidian18.Notice("Failed to delete subagent");
       }
-    }
+    });
   }
-};
-var OpenCodeMcpSettings = class {
-  constructor(containerEl) {
-    this.containerEl = containerEl;
-    this.render();
-  }
-  render() {
-    this.containerEl.empty();
-    const entries = readOpenCodeMcpEntries();
-    if (entries.length === 0) {
-      const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-      emptyEl.setText("No OpenCode MCP servers detected.");
-      return;
-    }
-    const listEl = this.containerEl.createDiv({ cls: "claudian-sp-list" });
-    for (const entry of entries) {
-      const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
-      const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
-      const headerRow = infoEl.createDiv({ cls: "claudian-sp-item-header" });
-      headerRow.createSpan({ cls: "claudian-sp-item-name", text: entry.name });
-      headerRow.createSpan({ text: entry.type, cls: "claudian-slash-item-badge" });
-      headerRow.createSpan({ text: entry.enabled ? "enabled" : "disabled", cls: "claudian-slash-item-hint" });
-      if (entry.detail) {
-        infoEl.createDiv({ cls: "claudian-sp-item-desc", text: entry.detail });
+  openModal(existing) {
+    if (!this.app) return;
+    const modal = new OpencodeAgentModal(
+      this.app,
+      existing,
+      this.agents,
+      async (agent) => {
+        var _a3;
+        await this.storage.save(agent, existing);
+        await this.render();
+        await ((_a3 = this.onChanged) == null ? void 0 : _a3.call(this));
+        new import_obsidian18.Notice(
+          existing ? `Subagent "${agent.name}" updated` : `Subagent "${agent.name}" created`
+        );
       }
-    }
+    );
+    modal.open();
   }
 };
-var CodexMcpSettings = class {
-  constructor(containerEl, manager) {
-    this.containerEl = containerEl;
-    this.manager = manager;
-    void this.render();
+function parseOptionalNumber(value, label) {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return {};
   }
-  async render() {
-    this.containerEl.empty();
-    await this.manager.loadServers();
-    const entries = this.manager.getServers();
-    if (entries.length === 0) {
-      const emptyEl = this.containerEl.createDiv({ cls: "claudian-sp-empty-state" });
-      emptyEl.setText("No Codex MCP servers detected.");
-      return;
-    }
-    const listEl = this.containerEl.createDiv({ cls: "claudian-sp-list" });
-    for (const entry of entries) {
-      const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
-      const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
-      const headerRow = infoEl.createDiv({ cls: "claudian-sp-item-header" });
-      headerRow.createSpan({ cls: "claudian-sp-item-name", text: entry.name });
-      headerRow.createSpan({ text: "mcp-server", cls: "claudian-slash-item-badge" });
-      headerRow.createSpan({ text: entry.enabled ? "enabled" : "disabled", cls: "claudian-slash-item-hint" });
-    }
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed)) {
+    return { error: `${label} must be a valid number` };
   }
-};
+  return { value: parsed };
+}
+function parseOptionalPositiveInteger(value, label) {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return {};
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isInteger(parsed) || parsed <= 0) {
+    return { error: `${label} must be a positive integer` };
+  }
+  return { value: parsed };
+}
+function parseOptionalJson(value, label) {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return {};
+  }
+  try {
+    return { value: JSON.parse(trimmed) };
+  } catch (e2) {
+    return { error: `${label} must be valid JSON` };
+  }
+}
+function parseOptionalJsonObject(value, label) {
+  const parsed = parseOptionalJson(value, label);
+  if (parsed.error || parsed.value === void 0) {
+    return parsed.error ? { error: parsed.error } : {};
+  }
+  if (!isJsonObject(parsed.value)) {
+    return { error: `${label} must be a JSON object` };
+  }
+  return { value: parsed.value };
+}
+function parseOptionalJsonObjectOfBooleans(value, label) {
+  const parsed = parseOptionalJsonObject(value, label);
+  if (parsed.error || parsed.value === void 0) {
+    return parsed.error ? { error: parsed.error } : {};
+  }
+  if (!Object.values(parsed.value).every((entry) => typeof entry === "boolean")) {
+    return { error: `${label} must map tool names to boolean values` };
+  }
+  return { value: parsed.value };
+}
+function isJsonObject(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
 
-// src/providers/opencode/runtime/OpenCodeCliBridge.ts
-var import_child_process8 = require("child_process");
+// src/providers/opencode/ui/OpencodeSettingsTab.ts
+var ALL_PROVIDERS_KEY = "all";
+var opencodeSettingsTabRenderer = {
+  render(container, context) {
+    const opencodeWorkspace = maybeGetOpencodeWorkspaceServices();
+    const settingsBag = context.plugin.settings;
+    const opencodeSettings = getOpencodeProviderSettings(settingsBag);
+    const hostnameKey = getHostnameKey();
+    const vaultPath = context.plugin.app ? getVaultPath(context.plugin.app) : null;
+    let commandOverviewSummaryEl = null;
+    let commandOverviewBodyEl = null;
+    let mcpOverviewSummaryEl = null;
+    let mcpOverviewBodyEl = null;
+    new import_obsidian19.Setting(container).setName("Setup").setHeading();
+    new import_obsidian19.Setting(container).setName("Enable OpenCode").setDesc("Launch `opencode acp` as a provider.").addToggle(
+      (toggle) => toggle.setValue(opencodeSettings.enabled).onChange(async (value) => {
+        updateOpencodeProviderSettings(settingsBag, { enabled: value });
+        await context.plugin.saveSettings();
+        context.refreshModelSelectors();
+      })
+    );
+    const cliPathSetting = new import_obsidian19.Setting(container).setName(`CLI Path (${hostnameKey})`).setDesc("Optional absolute path to the OpenCode CLI for this computer. Leave empty to use `opencode` from PATH.");
+    const validationEl = container.createDiv({ cls: "claudian-cli-path-validation" });
+    validationEl.style.color = "var(--text-error)";
+    validationEl.style.fontSize = "0.85em";
+    validationEl.style.marginTop = "-0.5em";
+    validationEl.style.marginBottom = "0.5em";
+    validationEl.style.display = "none";
+    const validatePath = (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) {
+        return null;
+      }
+      const expandedPath = expandHomePath(trimmed);
+      if (!fs21.existsSync(expandedPath)) {
+        return "Path does not exist";
+      }
+      const stat = fs21.statSync(expandedPath);
+      if (!stat.isFile()) {
+        return "Path must point to a file";
+      }
+      return null;
+    };
+    const updateCliPathValidation = (value, inputEl) => {
+      const error48 = validatePath(value);
+      if (error48) {
+        validationEl.setText(error48);
+        validationEl.style.display = "block";
+        if (inputEl) {
+          inputEl.style.borderColor = "var(--text-error)";
+        }
+        return false;
+      }
+      validationEl.style.display = "none";
+      if (inputEl) {
+        inputEl.style.borderColor = "";
+      }
+      return true;
+    };
+    const cliPathsByHost = { ...opencodeSettings.cliPathsByHost };
+    const currentValue = opencodeSettings.cliPathsByHost[hostnameKey] || "";
+    let cliPathInputEl = null;
+    const persistCliPath = async (value) => {
+      var _a3;
+      const isValid2 = updateCliPathValidation(value, cliPathInputEl != null ? cliPathInputEl : void 0);
+      if (!isValid2) {
+        return false;
+      }
+      const trimmed = value.trim();
+      if (trimmed) {
+        cliPathsByHost[hostnameKey] = trimmed;
+      } else {
+        delete cliPathsByHost[hostnameKey];
+      }
+      updateOpencodeProviderSettings(settingsBag, { cliPathsByHost: { ...cliPathsByHost } });
+      clearOpencodeDiscoveryState(settingsBag);
+      await context.plugin.saveSettings();
+      (_a3 = opencodeWorkspace == null ? void 0 : opencodeWorkspace.cliResolver) == null ? void 0 : _a3.reset();
+      await recycleOpencodeRuntime();
+      return true;
+    };
+    const recycleOpencodeRuntime = async () => {
+      var _a3, _b2;
+      for (const view of context.plugin.getAllViews()) {
+        const tabManager = view.getTabManager();
+        if (tabManager == null ? void 0 : tabManager.broadcastToProviderTabs) {
+          await tabManager.broadcastToProviderTabs("opencode", (service) => Promise.resolve(service.cleanup()));
+        } else {
+          await (tabManager == null ? void 0 : tabManager.broadcastToAllTabs(
+            (service) => Promise.resolve(service.cleanup())
+          ));
+        }
+        (_a3 = view.invalidateProviderCommandCaches) == null ? void 0 : _a3.call(view, ["opencode"]);
+        (_b2 = view.refreshModelSelector) == null ? void 0 : _b2.call(view);
+      }
+    };
+    cliPathSetting.addText((text) => {
+      text.setPlaceholder(process.platform === "win32" ? "C:\\Users\\you\\AppData\\Roaming\\npm\\opencode.cmd" : "/usr/local/bin/opencode").setValue(currentValue).onChange(async (value) => {
+        await persistCliPath(value);
+      });
+      text.inputEl.addClass("claudian-settings-cli-path-input");
+      text.inputEl.style.width = "100%";
+      cliPathInputEl = text.inputEl;
+      updateCliPathValidation(currentValue, text.inputEl);
+    });
+    const refreshOpenCodeOverviews = async () => {
+      if (commandOverviewSummaryEl && commandOverviewBodyEl) {
+        await renderOpencodeCommandOverview(
+          commandOverviewSummaryEl,
+          commandOverviewBodyEl,
+          opencodeWorkspace == null ? void 0 : opencodeWorkspace.commandCatalog
+        );
+      }
+      if (mcpOverviewSummaryEl && mcpOverviewBodyEl) {
+        await renderOpencodeMcpOverview(
+          mcpOverviewSummaryEl,
+          mcpOverviewBodyEl,
+          settingsBag,
+          vaultPath
+        );
+      }
+    };
+    const environmentSetting = new import_obsidian19.Setting(container).setName("Current environment models").setDesc("Start a short-lived OpenCode ACP session to refresh detected models, modes, and runtime slash commands from the current environment.").addButton((button) => button.setButtonText("Sync now").onClick(async () => {
+      var _a3;
+      const loader = opencodeWorkspace == null ? void 0 : opencodeWorkspace.runtimeCommandLoader;
+      const catalog = opencodeWorkspace == null ? void 0 : opencodeWorkspace.commandCatalog;
+      if (!loader || !catalog) {
+        new import_obsidian19.Notice("OpenCode runtime discovery is not available.");
+        return;
+      }
+      button.setDisabled(true);
+      try {
+        const commands = await loader.loadCommands({
+          allowSessionCreation: true,
+          conversation: null,
+          externalContextPaths: [],
+          plugin: context.plugin,
+          runtime: null
+        });
+        catalog.setRuntimeCommands(commands);
+        const latest = getOpencodeProviderSettings(settingsBag);
+        renderAll();
+        context.refreshModelSelectors();
+        for (const view of context.plugin.getAllViews()) {
+          (_a3 = view.invalidateProviderCommandCaches) == null ? void 0 : _a3.call(view, ["opencode"]);
+        }
+        await refreshOpenCodeOverviews();
+        const summary = buildEnvironmentDiscoverySummary(
+          latest,
+          commands.map((command) => command.kind === "skill" ? "skill" : "command")
+        );
+        environmentStatus.setText(`Detected now: ${summary}`);
+        new import_obsidian19.Notice(`OpenCode refreshed: ${summary}`);
+      } finally {
+        button.setDisabled(false);
+      }
+    }));
+    const environmentStatus = environmentSetting.descEl.createDiv({ cls: "claudian-sp-settings-desc" });
+    void refreshEnvironmentStatus(
+      environmentStatus,
+      getOpencodeProviderSettings(settingsBag),
+      opencodeWorkspace == null ? void 0 : opencodeWorkspace.commandCatalog
+    );
+    new import_obsidian19.Setting(container).setName("Models").setHeading();
+    new import_obsidian19.Setting(container).setName("Visible Models").setDesc("Choose which OpenCode models appear in the chat selector. Filter by provider or type to search. The current session model stays pinned even if it is not selected here.");
+    const pickerEl = container.createDiv({ cls: "claudian-opencode-model-picker" });
+    let searchQuery = "";
+    let providerFilter = ALL_PROVIDERS_KEY;
+    const summaryEl = pickerEl.createDiv({ cls: "claudian-opencode-model-picker-summary" });
+    const selectedEl = pickerEl.createDiv({ cls: "claudian-opencode-model-picker-selected" });
+    const catalogEl = pickerEl.createEl("details", { cls: "claudian-opencode-model-picker-catalog" });
+    catalogEl.open = getOpencodeProviderSettings(settingsBag).visibleModels.length === 0;
+    const catalogSummaryEl = catalogEl.createEl("summary", {
+      cls: "claudian-opencode-model-picker-catalog-summary"
+    });
+    catalogSummaryEl.createSpan({
+      cls: "claudian-opencode-model-picker-catalog-caret",
+      text: "\u25B8"
+    });
+    catalogSummaryEl.createSpan({
+      cls: "claudian-opencode-model-picker-catalog-title",
+      text: "Browse models"
+    });
+    const catalogSummaryCountEl = catalogSummaryEl.createSpan({
+      cls: "claudian-opencode-model-picker-catalog-count"
+    });
+    const controlsEl = catalogEl.createDiv({ cls: "claudian-opencode-model-picker-controls" });
+    const searchInput = controlsEl.createEl("input", {
+      cls: "claudian-opencode-model-picker-search",
+      type: "search"
+    });
+    searchInput.placeholder = "Filter by model, provider, or id\u2026";
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      renderList();
+    });
+    const providerSelectEl = controlsEl.createEl("select", {
+      cls: "claudian-opencode-model-picker-provider"
+    });
+    providerSelectEl.addEventListener("change", () => {
+      providerFilter = providerSelectEl.value;
+      renderList();
+    });
+    const listEl = catalogEl.createDiv({ cls: "claudian-opencode-model-picker-list" });
+    const getEnrichedModels = () => {
+      const current = getOpencodeProviderSettings(settingsBag);
+      return buildEnrichedModels(current.discoveredModels, current.visibleModels);
+    };
+    const filterModels = (models) => {
+      return models.filter((model) => {
+        if (providerFilter !== ALL_PROVIDERS_KEY && model.providerKey !== providerFilter) {
+          return false;
+        }
+        if (!searchQuery) {
+          return true;
+        }
+        return model.rawId.toLowerCase().includes(searchQuery) || model.modelLabel.toLowerCase().includes(searchQuery) || model.providerLabel.toLowerCase().includes(searchQuery) || model.description.toLowerCase().includes(searchQuery);
+      });
+    };
+    const persistVisibleModels = async (visibleModels) => {
+      const currentVisibleModels = getOpencodeProviderSettings(settingsBag).visibleModels;
+      const normalized = normalizeOpencodeVisibleModels(
+        visibleModels,
+        getOpencodeProviderSettings(settingsBag).discoveredModels
+      );
+      if (sameStringList(currentVisibleModels, normalized)) {
+        return;
+      }
+      updateOpencodeProviderSettings(settingsBag, { visibleModels: normalized });
+      await context.plugin.saveSettings();
+      renderAll();
+      context.refreshModelSelectors();
+    };
+    const persistModelAliases = async (modelAliases) => {
+      updateOpencodeProviderSettings(settingsBag, { modelAliases });
+      await context.plugin.saveSettings();
+      renderSelected();
+      context.refreshModelSelectors();
+    };
+    const renderSummary = () => {
+      summaryEl.empty();
+      const current = getOpencodeProviderSettings(settingsBag);
+      const enriched = getEnrichedModels();
+      const providerCount = new Set(enriched.map((model) => model.providerKey)).size;
+      const providerWord = providerCount === 1 ? "provider" : "providers";
+      summaryEl.createSpan({ text: "Visible: " });
+      summaryEl.createSpan({
+        cls: "claudian-opencode-model-picker-summary-value",
+        text: String(current.visibleModels.length)
+      });
+      summaryEl.createSpan({
+        text: ` of ${current.discoveredModels.length} discovered \u2022 ${providerCount} ${providerWord}`
+      });
+      catalogSummaryCountEl.setText(
+        current.discoveredModels.length > 0 ? `${current.discoveredModels.length} available` : "No models discovered yet"
+      );
+    };
+    const renderSelected = () => {
+      var _a3;
+      selectedEl.empty();
+      const current = getOpencodeProviderSettings(settingsBag);
+      if (current.visibleModels.length === 0) {
+        selectedEl.style.display = "none";
+        return;
+      }
+      selectedEl.style.display = "";
+      const enrichedByRawId = new Map(
+        getEnrichedModels().map((model) => [model.rawId, model])
+      );
+      const headerEl = selectedEl.createDiv({ cls: "claudian-opencode-model-picker-selected-header" });
+      headerEl.createEl("span", {
+        cls: "claudian-opencode-model-picker-selected-label",
+        text: `Selected (${current.visibleModels.length})`
+      });
+      const clearAllBtn = headerEl.createEl("button", {
+        cls: "claudian-opencode-model-picker-selected-clear",
+        text: "Clear all"
+      });
+      clearAllBtn.setAttribute("aria-label", "Clear all selected models");
+      clearAllBtn.addEventListener("click", () => {
+        void persistVisibleModels([]);
+      });
+      const rowsEl = selectedEl.createDiv({ cls: "claudian-opencode-model-picker-selected-rows" });
+      for (const rawId of current.visibleModels) {
+        const enriched = enrichedByRawId.get(rawId);
+        const defaultLabel = enriched ? `${enriched.providerLabel}/${enriched.modelLabel}` : rawId;
+        const rowEl = rowsEl.createDiv({ cls: "claudian-opencode-model-picker-selected-row" });
+        if (enriched && !enriched.isAvailable) {
+          rowEl.classList.add("claudian-opencode-model-picker-selected-row--unavailable");
+        }
+        const infoEl = rowEl.createDiv({ cls: "claudian-opencode-model-picker-selected-info" });
+        const titleEl = infoEl.createDiv({ cls: "claudian-opencode-model-picker-selected-title" });
+        if (enriched) {
+          titleEl.createEl("span", {
+            cls: "claudian-opencode-model-picker-selected-badge",
+            text: enriched.providerLabel
+          });
+          titleEl.createEl("span", {
+            cls: "claudian-opencode-model-picker-selected-name",
+            text: enriched.modelLabel
+          });
+        } else {
+          titleEl.createEl("span", {
+            cls: "claudian-opencode-model-picker-selected-name",
+            text: rawId
+          });
+        }
+        if (enriched && !enriched.isAvailable) {
+          infoEl.createEl("div", {
+            cls: "claudian-opencode-model-picker-selected-unavailable",
+            text: "Not currently reported by OpenCode"
+          });
+        }
+        infoEl.createEl("div", {
+          cls: "claudian-opencode-model-picker-selected-id",
+          text: rawId
+        });
+        const controlsEl2 = rowEl.createDiv({ cls: "claudian-opencode-model-picker-selected-controls" });
+        const aliasInput = controlsEl2.createEl("input", {
+          cls: "claudian-opencode-model-picker-selected-alias",
+          type: "text"
+        });
+        aliasInput.placeholder = defaultLabel;
+        aliasInput.value = (_a3 = current.modelAliases[rawId]) != null ? _a3 : "";
+        aliasInput.setAttribute("aria-label", `Alias for ${defaultLabel}`);
+        aliasInput.title = "Custom label shown in the model selector. Leave empty to use the default.";
+        const commitAlias = () => {
+          var _a4;
+          const latest = getOpencodeProviderSettings(settingsBag);
+          const existing = (_a4 = latest.modelAliases[rawId]) != null ? _a4 : "";
+          const next = aliasInput.value.trim();
+          if (next === existing) {
+            aliasInput.value = existing;
+            return;
+          }
+          const nextAliases = { ...latest.modelAliases };
+          if (next) {
+            nextAliases[rawId] = next;
+          } else {
+            delete nextAliases[rawId];
+          }
+          void persistModelAliases(nextAliases);
+        };
+        aliasInput.addEventListener("blur", commitAlias);
+        aliasInput.addEventListener("keydown", (event) => {
+          var _a4;
+          if (event.key === "Enter") {
+            event.preventDefault();
+            aliasInput.blur();
+          } else if (event.key === "Escape") {
+            event.preventDefault();
+            aliasInput.value = (_a4 = getOpencodeProviderSettings(settingsBag).modelAliases[rawId]) != null ? _a4 : "";
+            aliasInput.blur();
+          }
+        });
+        const removeBtn = controlsEl2.createEl("button", {
+          cls: "claudian-opencode-model-picker-selected-remove",
+          text: "\xD7"
+        });
+        removeBtn.setAttribute("aria-label", `Remove ${defaultLabel}`);
+        removeBtn.addEventListener("click", () => {
+          void persistVisibleModels(current.visibleModels.filter((entry) => entry !== rawId));
+        });
+      }
+    };
+    const renderProviderSelect = () => {
+      const enriched = getEnrichedModels();
+      const providers = /* @__PURE__ */ new Map();
+      for (const model of enriched) {
+        const existing = providers.get(model.providerKey);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          providers.set(model.providerKey, { count: 1, label: model.providerLabel });
+        }
+      }
+      providerSelectEl.empty();
+      providerSelectEl.createEl("option", {
+        text: `All providers (${enriched.length})`,
+        value: ALL_PROVIDERS_KEY
+      });
+      const sortedProviders = Array.from(providers.entries()).sort(([, left], [, right]) => left.label.localeCompare(right.label));
+      for (const [key, { count, label }] of sortedProviders) {
+        providerSelectEl.createEl("option", {
+          text: `${label} (${count})`,
+          value: key
+        });
+      }
+      if (providerFilter !== ALL_PROVIDERS_KEY && !providers.has(providerFilter)) {
+        providerFilter = ALL_PROVIDERS_KEY;
+      }
+      providerSelectEl.value = providerFilter;
+    };
+    const renderList = () => {
+      listEl.empty();
+      const current = getOpencodeProviderSettings(settingsBag);
+      const selectedIds = new Set(current.visibleModels);
+      const enriched = getEnrichedModels();
+      const filtered = filterModels(enriched);
+      if (filtered.length === 0) {
+        const emptyEl = listEl.createDiv({ cls: "claudian-opencode-model-picker-empty" });
+        emptyEl.setText(enriched.length === 0 ? "Start OpenCode once to load its model catalog. Claudian will then let you pick visible models." : "No models match your filter.");
+        return;
+      }
+      for (const model of filtered) {
+        const rowEl = listEl.createEl("label", { cls: "claudian-opencode-model-picker-row" });
+        const isSelected = selectedIds.has(model.rawId);
+        if (isSelected) {
+          rowEl.classList.add("claudian-opencode-model-picker-row--selected");
+        }
+        rowEl.title = model.rawId;
+        const checkboxEl = rowEl.createEl("input", { type: "checkbox" });
+        checkboxEl.checked = isSelected;
+        checkboxEl.addEventListener("change", () => {
+          const currentVisibleModels = getOpencodeProviderSettings(settingsBag).visibleModels;
+          const next = checkboxEl.checked ? [...currentVisibleModels, model.rawId] : currentVisibleModels.filter((id) => id !== model.rawId);
+          void persistVisibleModels(next);
+        });
+        const textEl = rowEl.createDiv({ cls: "claudian-opencode-model-picker-row-text" });
+        const headerEl = textEl.createDiv({ cls: "claudian-opencode-model-picker-row-header" });
+        headerEl.createEl("span", {
+          cls: "claudian-opencode-model-picker-row-name",
+          text: model.modelLabel
+        });
+        const badgeEl = headerEl.createEl("span", {
+          cls: "claudian-opencode-model-picker-row-badge",
+          text: model.providerLabel
+        });
+        if (!model.isAvailable) {
+          badgeEl.classList.add("claudian-opencode-model-picker-row-badge--unavailable");
+          badgeEl.setText("Unavailable");
+          badgeEl.title = "Configured model not currently reported by OpenCode";
+        }
+        textEl.createDiv({
+          cls: "claudian-opencode-model-picker-row-meta",
+          text: model.rawId
+        });
+        if (model.description) {
+          textEl.createDiv({
+            cls: "claudian-opencode-model-picker-row-desc",
+            text: model.description
+          });
+        }
+      }
+    };
+    const renderAll = () => {
+      renderSummary();
+      renderSelected();
+      renderProviderSelect();
+      renderList();
+    };
+    renderAll();
+    new import_obsidian19.Setting(container).setName("Commands and Skills").setHeading();
+    const commandsDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
+    commandsDesc.createEl("p", {
+      cls: "setting-item-description",
+      text: "OpenCode can auto-detect vault-level Claude slash commands from .claude/commands/ and skills from .claude/skills/, .codex/skills/, and .agents/skills/. Manage those entries in the Claude or Codex settings tab. This setting only hides entries from the OpenCode dropdown."
+    });
+    const commandsOverviewSection = container.createEl("details", {
+      cls: "claudian-sp-advanced-section"
+    });
+    commandOverviewSummaryEl = commandsOverviewSection.createEl("summary", {
+      cls: "claudian-sp-advanced-summary",
+      text: "Detected runtime entries"
+    });
+    commandOverviewBodyEl = commandsOverviewSection.createDiv({
+      cls: "claudian-opencode-overview"
+    });
+    void renderOpencodeCommandOverview(
+      commandOverviewSummaryEl,
+      commandOverviewBodyEl,
+      opencodeWorkspace == null ? void 0 : opencodeWorkspace.commandCatalog
+    );
+    context.renderHiddenProviderCommandSetting(container, "opencode", {
+      name: "Hidden Commands and Skills",
+      desc: "Hide specific OpenCode commands and skills from the dropdown. Enter names without the leading slash, one per line.",
+      placeholder: "compact\nreview\nfix"
+    });
+    new import_obsidian19.Setting(container).setName("MCP Servers").setHeading();
+    const mcpDesc = container.createDiv({ cls: "claudian-mcp-settings-desc" });
+    mcpDesc.createEl("p", {
+      cls: "setting-item-description",
+      text: "OpenCode reads MCP servers from its own config files. Claudian shows detected servers here for inspection, but does not edit or toggle them in-app yet."
+    });
+    const mcpOverviewSection = container.createEl("details", {
+      cls: "claudian-sp-advanced-section"
+    });
+    mcpOverviewSummaryEl = mcpOverviewSection.createEl("summary", {
+      cls: "claudian-sp-advanced-summary",
+      text: "Detected config servers"
+    });
+    mcpOverviewBodyEl = mcpOverviewSection.createDiv({
+      cls: "claudian-opencode-overview"
+    });
+    void renderOpencodeMcpOverview(
+      mcpOverviewSummaryEl,
+      mcpOverviewBodyEl,
+      settingsBag,
+      vaultPath
+    );
+    if (opencodeWorkspace == null ? void 0 : opencodeWorkspace.agentStorage) {
+      new import_obsidian19.Setting(container).setName("Subagents").setHeading();
+      const subagentsDesc = container.createDiv({ cls: "claudian-sp-settings-desc" });
+      subagentsDesc.createEl("p", {
+        cls: "setting-item-description",
+        text: "Manage vault-level OpenCode subagents from .opencode/agent/ and legacy .opencode/agents/. New entries are saved as subagent-only files and appear in the @mention menu."
+      });
+      const subagentsContainer = container.createDiv({ cls: "claudian-slash-commands-container" });
+      new OpencodeAgentSettings(
+        subagentsContainer,
+        opencodeWorkspace.agentStorage,
+        context.plugin.app,
+        async () => {
+          var _a3;
+          await ((_a3 = opencodeWorkspace.refreshAgentMentions) == null ? void 0 : _a3.call(opencodeWorkspace));
+          await recycleOpencodeRuntime();
+        }
+      );
+    }
+    renderEnvironmentSettingsSection({
+      container,
+      plugin: context.plugin,
+      scope: "provider:opencode",
+      heading: "Environment",
+      name: "Environment Variables",
+      desc: "Extra environment variables passed to OpenCode. `OPENCODE_ENABLE_EXA=1` is enabled by default.",
+      placeholder: `${OPENCODE_DEFAULT_ENVIRONMENT_VARIABLES}
+OPENCODE_DB=/path/to/opencode.db`,
+      renderCustomContextLimits: (target) => context.renderCustomContextLimits(target, "opencode")
+    });
+  }
+};
+function buildEnrichedModels(discoveredModels, visibleModels) {
+  var _a3;
+  const enriched = [];
+  const discoveredIds = /* @__PURE__ */ new Set();
+  const baseModels = buildOpencodeBaseModels(discoveredModels);
+  for (const model of baseModels) {
+    const { modelLabel, providerLabel } = splitOpencodeModelLabel(model.label || model.rawId);
+    discoveredIds.add(model.rawId);
+    enriched.push({
+      description: (_a3 = model.description) != null ? _a3 : "",
+      isAvailable: true,
+      modelLabel,
+      providerKey: providerLabel.toLowerCase(),
+      providerLabel,
+      rawId: model.rawId
+    });
+  }
+  for (const rawId of visibleModels) {
+    if (discoveredIds.has(rawId)) {
+      continue;
+    }
+    const { modelLabel, providerLabel } = splitOpencodeModelLabel(rawId);
+    enriched.push({
+      description: "",
+      isAvailable: false,
+      modelLabel,
+      providerKey: providerLabel.toLowerCase(),
+      providerLabel,
+      rawId
+    });
+  }
+  return enriched.sort((left, right) => {
+    const providerCmp = left.providerLabel.localeCompare(right.providerLabel);
+    if (providerCmp !== 0) {
+      return providerCmp;
+    }
+    return left.modelLabel.localeCompare(right.modelLabel);
+  });
+}
+async function refreshEnvironmentStatus(target, settings11, catalog) {
+  const runtimeEntries = catalog ? await catalog.listDropdownEntries({ includeBuiltIns: true }) : [];
+  const commandKinds = runtimeEntries.map((entry) => entry.kind);
+  target.setText(`Detected now: ${buildEnvironmentDiscoverySummary(settings11, commandKinds)}`);
+}
+function buildEnvironmentDiscoverySummary(settings11, commandKinds) {
+  if (settings11.discoveredModels.length === 0 && commandKinds.length === 0) {
+    return "No models or runtime commands detected yet.";
+  }
+  const enriched = buildEnrichedModels(settings11.discoveredModels, settings11.visibleModels);
+  const providerCount = new Set(enriched.map((model) => model.providerKey)).size;
+  const providerWord = providerCount === 1 ? "provider" : "providers";
+  const modeCount = settings11.availableModes.length;
+  const modeWord = modeCount === 1 ? "mode" : "modes";
+  const skillCount = commandKinds.filter((kind) => kind === "skill").length;
+  const commandCount = commandKinds.length - skillCount;
+  const skillWord = skillCount === 1 ? "skill" : "skills";
+  const commandWord = commandCount === 1 ? "command" : "commands";
+  return [
+    `${settings11.discoveredModels.length} model(s) across ${providerCount} ${providerWord}`,
+    `${modeCount} ${modeWord}`,
+    `${commandCount} ${commandWord}`,
+    `${skillCount} ${skillWord}`
+  ].join(" \u2022 ");
+}
+async function renderOpencodeCommandOverview(summaryEl, bodyEl, catalog) {
+  bodyEl.empty();
+  const entries = catalog ? await catalog.listDropdownEntries({ includeBuiltIns: true }) : [];
+  const skillCount = entries.filter((entry) => entry.kind === "skill").length;
+  const commandCount = entries.length - skillCount;
+  summaryEl.setText(
+    entries.length > 0 ? `Detected runtime entries (${entries.length})` : "Detected runtime entries"
+  );
+  if (entries.length === 0) {
+    bodyEl.createDiv({
+      cls: "claudian-opencode-overview-empty",
+      text: 'Run "Sync now" above or start an OpenCode chat session to populate runtime commands and skills.'
+    });
+    return;
+  }
+  bodyEl.createDiv({
+    cls: "claudian-opencode-overview-summary",
+    text: `${commandCount} command${commandCount === 1 ? "" : "s"} \u2022 ${skillCount} skill${skillCount === 1 ? "" : "s"}`
+  });
+  const listEl = bodyEl.createDiv({ cls: "claudian-opencode-overview-list" });
+  const sortedEntries = [...entries].sort((left, right) => {
+    if (left.kind !== right.kind) {
+      return left.kind === "skill" ? -1 : 1;
+    }
+    return left.name.localeCompare(right.name);
+  });
+  for (const entry of sortedEntries) {
+    renderOpencodeCommandOverviewEntry(listEl, entry);
+  }
+}
+async function renderOpencodeMcpOverview(summaryEl, bodyEl, settings11, vaultPath) {
+  bodyEl.empty();
+  const overview = await readConfiguredOpencodeMcpOverview(settings11, vaultPath);
+  summaryEl.setText(
+    overview.servers.length > 0 ? `Detected config servers (${overview.servers.length})` : "Detected config servers"
+  );
+  if (overview.servers.length === 0) {
+    bodyEl.createDiv({
+      cls: "claudian-opencode-overview-empty",
+      text: overview.loadedPaths.length > 0 ? "Detected OpenCode config files, but none of them currently declare MCP servers." : "No OpenCode MCP servers detected in project or home config files."
+    });
+    if (overview.searchedPaths.length > 0) {
+      bodyEl.createDiv({
+        cls: "claudian-opencode-overview-meta",
+        text: `Checked: ${overview.searchedPaths.map(shortenDisplayPath).join(" \u2022 ")}`
+      });
+    }
+    return;
+  }
+  bodyEl.createDiv({
+    cls: "claudian-opencode-overview-summary",
+    text: `Loaded from ${overview.loadedPaths.length} config file${overview.loadedPaths.length === 1 ? "" : "s"}. OpenCode continues to manage MCP behavior through those files.`
+  });
+  const listEl = bodyEl.createDiv({ cls: "claudian-opencode-overview-list" });
+  for (const server of overview.servers) {
+    renderOpencodeMcpOverviewEntry(listEl, server);
+  }
+}
+function renderOpencodeCommandOverviewEntry(listEl, entry) {
+  const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
+  const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
+  const headerEl = infoEl.createDiv({ cls: "claudian-sp-item-header" });
+  headerEl.createEl("span", {
+    cls: "claudian-sp-item-name",
+    text: `${entry.displayPrefix}${entry.name}`
+  });
+  headerEl.createEl("span", {
+    cls: "claudian-opencode-overview-badge",
+    text: entry.kind === "skill" ? "Skill" : "Command"
+  });
+  if (entry.description) {
+    infoEl.createDiv({
+      cls: "claudian-sp-item-desc",
+      text: entry.description
+    });
+  }
+  infoEl.createDiv({
+    cls: "claudian-opencode-overview-meta",
+    text: `Runtime \u2022 ${entry.source}`
+  });
+}
+function renderOpencodeMcpOverviewEntry(listEl, server) {
+  const itemEl = listEl.createDiv({ cls: "claudian-sp-item" });
+  const infoEl = itemEl.createDiv({ cls: "claudian-sp-info" });
+  const headerEl = infoEl.createDiv({ cls: "claudian-sp-item-header" });
+  headerEl.createEl("span", {
+    cls: "claudian-sp-item-name",
+    text: server.name
+  });
+  headerEl.createEl("span", {
+    cls: "claudian-opencode-overview-badge",
+    text: getMcpServerType(server.config).toUpperCase()
+  });
+  infoEl.createDiv({
+    cls: "claudian-sp-item-desc",
+    text: describeMcpServerTarget(server.config)
+  });
+  infoEl.createDiv({
+    cls: "claudian-opencode-overview-meta",
+    text: shortenDisplayPath(server.sourcePath)
+  });
+}
+async function readConfiguredOpencodeMcpOverview(settings11, vaultPath) {
+  return loadOpencodeConfiguredMcpOverview(settings11, vaultPath);
+}
+function describeMcpServerTarget(config2) {
+  var _a3, _b2;
+  if ("command" in config2) {
+    const args = (_b2 = (_a3 = config2.args) == null ? void 0 : _a3.join(" ")) != null ? _b2 : "";
+    return args ? `${config2.command} ${args}` : config2.command;
+  }
+  return config2.url;
+}
+function shortenDisplayPath(fullPath) {
+  const home = os14.homedir();
+  return fullPath.startsWith(home) ? `~${fullPath.slice(home.length)}` : fullPath;
+}
+
+// src/providers/opencode/runtime/OpencodeChatRuntime.ts
+var fs24 = __toESM(require("node:fs/promises"));
+var path22 = __toESM(require("node:path"));
 init_env();
 init_path();
 
-// src/providers/opencode/ui/OpenCodeChatUIConfig.ts
-var OPENCODE_ICON = {
-  dataUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAJYCAYAAAC6pTUQAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAlWSURBVHgB7deBicJQFADBl8M6PqSju+tbLUGwkdhFFsNME8tu+1rHAACn+hkA4HQCDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAI3IZLe73f2wBfaV/rGC7LAQNAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAIHbcGnPx/0Y4Cv9//4N1+WAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAwLavdQwAcCoHDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABD65pg/HXSRplwAAAABJRU5ErkJggg=="
+// src/providers/acp/AcpJsonRpcTransport.ts
+var import_node_readline = require("node:readline");
+var DEFAULT_TIMEOUT_MS2 = 3e4;
+var JsonRpcTransportClosedError = class extends Error {
+  constructor(message = "JSON-RPC transport closed") {
+    super(message);
+    this.name = "JsonRpcTransportClosedError";
+  }
 };
+var JsonRpcErrorResponse = class extends Error {
+  constructor(method, code, message, data) {
+    super(message);
+    this.method = method;
+    this.code = code;
+    this.data = data;
+    this.name = "JsonRpcErrorResponse";
+  }
+};
+var AcpJsonRpcTransport = class {
+  constructor(streams, defaultTimeoutMs = DEFAULT_TIMEOUT_MS2) {
+    this.streams = streams;
+    this.defaultTimeoutMs = defaultTimeoutMs;
+    this.abortController = new AbortController();
+    this.closeListeners = /* @__PURE__ */ new Set();
+    this.disposed = false;
+    this.nextId = 1;
+    this.notificationHandlers = /* @__PURE__ */ new Map();
+    this.pending = /* @__PURE__ */ new Map();
+    this.readline = null;
+    this.requestHandlers = /* @__PURE__ */ new Map();
+  }
+  get signal() {
+    return this.abortController.signal;
+  }
+  get isClosed() {
+    return this.disposed;
+  }
+  start() {
+    var _a3, _b2;
+    if (this.readline || this.disposed) {
+      return;
+    }
+    this.readline = (0, import_node_readline.createInterface)({
+      crlfDelay: Infinity,
+      input: this.streams.input
+    });
+    this.readline.on("line", (line) => this.handleLine(line));
+    this.readline.on("close", () => {
+      if (!this.disposed) {
+        this.dispose(new JsonRpcTransportClosedError("JSON-RPC input closed"));
+      }
+    });
+    this.unregisterClose = (_b2 = (_a3 = this.streams).onClose) == null ? void 0 : _b2.call(_a3, (error48) => {
+      if (!this.disposed) {
+        this.dispose(error48 != null ? error48 : new JsonRpcTransportClosedError());
+      }
+    });
+  }
+  onClose(listener) {
+    this.closeListeners.add(listener);
+    return () => {
+      this.closeListeners.delete(listener);
+    };
+  }
+  onNotification(method, handler) {
+    let handlers = this.notificationHandlers.get(method);
+    if (!handlers) {
+      handlers = /* @__PURE__ */ new Set();
+      this.notificationHandlers.set(method, handlers);
+    }
+    handlers.add(handler);
+    return () => {
+      const current = this.notificationHandlers.get(method);
+      if (!current) return;
+      current.delete(handler);
+      if (current.size === 0) {
+        this.notificationHandlers.delete(method);
+      }
+    };
+  }
+  onRequest(method, handler) {
+    this.requestHandlers.set(method, handler);
+    return () => {
+      if (this.requestHandlers.get(method) === handler) {
+        this.requestHandlers.delete(method);
+      }
+    };
+  }
+  async request(method, params, options = {}) {
+    var _a3;
+    this.start();
+    if (this.disposed) {
+      throw new JsonRpcTransportClosedError();
+    }
+    const id = this.nextId++;
+    const timeoutMs = (_a3 = options.timeoutMs) != null ? _a3 : this.defaultTimeoutMs;
+    return new Promise((resolve9, reject) => {
+      let timer;
+      let onAbort;
+      const cleanup = () => {
+        if (timer) clearTimeout(timer);
+        if (onAbort && options.signal) {
+          options.signal.removeEventListener("abort", onAbort);
+        }
+      };
+      const pending = {
+        cleanup,
+        method,
+        reject,
+        resolve: resolve9
+      };
+      if (timeoutMs > 0) {
+        timer = setTimeout(() => {
+          this.pending.delete(id);
+          cleanup();
+          reject(new Error(`Request timeout: ${method} (${timeoutMs}ms)`));
+        }, timeoutMs);
+      }
+      if (options.signal) {
+        if (options.signal.aborted) {
+          cleanup();
+          reject(new Error(`Request aborted: ${method}`));
+          return;
+        }
+        onAbort = () => {
+          this.pending.delete(id);
+          cleanup();
+          reject(new Error(`Request aborted: ${method}`));
+        };
+        options.signal.addEventListener("abort", onAbort, { once: true });
+      }
+      this.pending.set(id, pending);
+      try {
+        this.sendRaw({ id, jsonrpc: "2.0", method, params });
+      } catch (error48) {
+        this.pending.delete(id);
+        cleanup();
+        reject(error48 instanceof Error ? error48 : new Error(String(error48)));
+      }
+    });
+  }
+  notify(method, params) {
+    this.start();
+    if (this.disposed) {
+      return;
+    }
+    this.sendRaw({ jsonrpc: "2.0", method, params });
+  }
+  dispose(error48 = new JsonRpcTransportClosedError("JSON-RPC transport disposed")) {
+    var _a3;
+    if (this.disposed) {
+      return;
+    }
+    this.disposed = true;
+    this.abortController.abort();
+    (_a3 = this.unregisterClose) == null ? void 0 : _a3.call(this);
+    this.unregisterClose = void 0;
+    if (this.readline) {
+      this.readline.removeAllListeners();
+      this.readline.close();
+      this.readline = null;
+    }
+    for (const [id, pending] of this.pending) {
+      pending.cleanup();
+      pending.reject(error48);
+      this.pending.delete(id);
+    }
+    for (const listener of this.closeListeners) {
+      try {
+        listener(error48);
+      } catch (e2) {
+      }
+    }
+  }
+  handleLine(line) {
+    if (line.trim().length === 0) {
+      return;
+    }
+    let message;
+    try {
+      message = JSON.parse(line);
+    } catch (e2) {
+      return;
+    }
+    if ("id" in message && !("method" in message)) {
+      this.handleResponse(message);
+      return;
+    }
+    if ("method" in message && "id" in message) {
+      this.handleRequest(message);
+      return;
+    }
+    if ("method" in message) {
+      this.handleNotification(message);
+    }
+  }
+  handleResponse(message) {
+    if (typeof message.id !== "number") {
+      return;
+    }
+    const pending = this.pending.get(message.id);
+    if (!pending) {
+      return;
+    }
+    this.pending.delete(message.id);
+    pending.cleanup();
+    if (message.error) {
+      pending.reject(new JsonRpcErrorResponse(
+        pending.method,
+        message.error.code,
+        message.error.message,
+        message.error.data
+      ));
+      return;
+    }
+    pending.resolve(message.result);
+  }
+  handleNotification(message) {
+    const handlers = this.notificationHandlers.get(message.method);
+    if (!handlers || handlers.size === 0) {
+      return;
+    }
+    for (const handler of handlers) {
+      void Promise.resolve(handler(message.params)).catch(() => {
+      });
+    }
+  }
+  handleRequest(message) {
+    const handler = this.requestHandlers.get(message.method);
+    if (!handler) {
+      this.sendRaw({
+        error: {
+          code: -32601,
+          message: `Unhandled server request: ${message.method}`
+        },
+        id: message.id,
+        jsonrpc: "2.0"
+      });
+      return;
+    }
+    void Promise.resolve(handler(message.params)).then(
+      (result) => {
+        this.sendRaw({ id: message.id, jsonrpc: "2.0", result });
+      },
+      (error48) => {
+        this.sendRaw({
+          error: {
+            code: -32603,
+            message: error48 instanceof Error ? error48.message : "Internal error"
+          },
+          id: message.id,
+          jsonrpc: "2.0"
+        });
+      }
+    );
+  }
+  sendRaw(message) {
+    if (this.disposed) {
+      throw new JsonRpcTransportClosedError();
+    }
+    this.streams.output.write(`${JSON.stringify(message)}
+`);
+  }
+};
+
+// src/providers/acp/methodNames.ts
+var ACP_METHOD_CANDIDATES = {
+  authenticate: ["authenticate"],
+  cancel: ["session/cancel", "cancel"],
+  initialize: ["initialize"],
+  listSessions: ["session/list", "listSessions"],
+  loadSession: ["session/load", "loadSession"],
+  newSession: ["session/new", "newSession"],
+  prompt: ["session/prompt", "prompt"],
+  setConfigOption: ["session/set_config_option", "setSessionConfigOption"],
+  setMode: ["session/set_mode", "setSessionMode"]
+};
+var ACP_SERVER_NOTIFICATION_ALIASES = {
+  sessionUpdate: ["session/update", "sessionUpdate"]
+};
+var ACP_SERVER_REQUEST_ALIASES = {
+  createTerminal: ["terminal/create", "terminalCreate"],
+  killTerminal: ["terminal/kill", "terminalKill"],
+  readTextFile: ["fs/read_text_file", "fs/readTextFile"],
+  releaseTerminal: ["terminal/release", "terminalRelease"],
+  requestPermission: ["session/request_permission", "requestPermission"],
+  terminalOutput: ["terminal/output", "terminalOutput"],
+  waitForTerminalExit: ["terminal/wait_for_exit", "terminalWaitForExit"],
+  writeTextFile: ["fs/write_text_file", "fs/writeTextFile"]
+};
+function getAcpMethodCandidates(logicalMethod, overrides) {
+  const override = overrides == null ? void 0 : overrides[logicalMethod];
+  if (override) {
+    return Array.isArray(override) ? [...override] : [override];
+  }
+  return [...ACP_METHOD_CANDIDATES[logicalMethod]];
+}
+
+// src/providers/acp/AcpClientConnection.ts
+var AcpClientConnection = class {
+  constructor(options) {
+    this.options = options;
+    this.agentInfo = null;
+    this.agentCapabilities = null;
+    this.authMethods = null;
+    this.methodCache = /* @__PURE__ */ new Map();
+    this.sessionNotificationListeners = /* @__PURE__ */ new Set();
+    this.unsubscribeHandlers = [];
+    this.registerServerHandlers();
+  }
+  get signal() {
+    return this.options.transport.signal;
+  }
+  get negotiatedAgentInfo() {
+    return this.agentInfo;
+  }
+  get negotiatedAgentCapabilities() {
+    return this.agentCapabilities;
+  }
+  get negotiatedAuthMethods() {
+    return this.authMethods;
+  }
+  onSessionNotification(listener) {
+    this.sessionNotificationListeners.add(listener);
+    return () => {
+      this.sessionNotificationListeners.delete(listener);
+    };
+  }
+  dispose() {
+    var _a3;
+    while (this.unsubscribeHandlers.length > 0) {
+      (_a3 = this.unsubscribeHandlers.pop()) == null ? void 0 : _a3();
+    }
+    this.sessionNotificationListeners.clear();
+  }
+  async initialize(partialRequest = {}) {
+    var _a3, _b2, _c, _d2, _e, _f;
+    const request = {
+      clientCapabilities: mergeCapabilities2(
+        this.buildClientCapabilities(),
+        partialRequest.clientCapabilities
+      ),
+      clientInfo: (_b2 = (_a3 = partialRequest.clientInfo) != null ? _a3 : this.options.clientInfo) != null ? _b2 : null,
+      protocolVersion: (_c = partialRequest.protocolVersion) != null ? _c : 1
+    };
+    const response = await this.requestWithFallback("initialize", request);
+    this.agentInfo = (_d2 = response.agentInfo) != null ? _d2 : null;
+    this.agentCapabilities = (_e = response.agentCapabilities) != null ? _e : null;
+    this.authMethods = (_f = response.authMethods) != null ? _f : null;
+    return response;
+  }
+  authenticate(request) {
+    return this.requestWithFallback("authenticate", request);
+  }
+  newSession(request) {
+    return this.requestWithFallback("newSession", request);
+  }
+  loadSession(request) {
+    return this.requestWithFallback("loadSession", request);
+  }
+  listSessions(request = {}) {
+    return this.requestWithFallback("listSessions", request);
+  }
+  prompt(request) {
+    return this.requestWithFallback("prompt", request);
+  }
+  cancel(notification) {
+    this.notifyLogicalMethod("cancel", notification, { sendAllCandidatesIfUncached: true });
+  }
+  setMode(request) {
+    return this.requestWithFallback("setMode", request);
+  }
+  setConfigOption(request) {
+    return this.requestWithFallback("setConfigOption", request);
+  }
+  buildClientCapabilities() {
+    var _a3, _b2;
+    const capabilities = { ...this.options.clientCapabilities };
+    const fileSystem = (_a3 = this.options.delegate) == null ? void 0 : _a3.fileSystem;
+    const terminal = (_b2 = this.options.delegate) == null ? void 0 : _b2.terminal;
+    if ((fileSystem == null ? void 0 : fileSystem.readTextFile) || (fileSystem == null ? void 0 : fileSystem.writeTextFile)) {
+      capabilities.fs = {
+        ...capabilities.fs,
+        ...fileSystem.readTextFile ? { readTextFile: true } : {},
+        ...fileSystem.writeTextFile ? { writeTextFile: true } : {}
+      };
+    }
+    if (terminal) {
+      capabilities.terminal = true;
+    }
+    return Object.keys(capabilities).length === 0 ? void 0 : capabilities;
+  }
+  registerServerHandlers() {
+    const transport = this.options.transport;
+    const delegate = this.options.delegate;
+    const subscribeNotification = (aliases, handler) => {
+      for (const alias of aliases) {
+        this.unsubscribeHandlers.push(transport.onNotification(alias, handler));
+      }
+    };
+    const subscribeRequest = (aliases, handler) => {
+      for (const alias of aliases) {
+        this.unsubscribeHandlers.push(transport.onRequest(alias, handler));
+      }
+    };
+    subscribeNotification(
+      ACP_SERVER_NOTIFICATION_ALIASES.sessionUpdate,
+      async (params) => this.dispatchSessionNotification(params)
+    );
+    if (delegate == null ? void 0 : delegate.requestPermission) {
+      const requestPermission = delegate.requestPermission;
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.requestPermission,
+        (params) => requestPermission(params)
+      );
+    }
+    const fileSystem = delegate == null ? void 0 : delegate.fileSystem;
+    if (fileSystem == null ? void 0 : fileSystem.readTextFile) {
+      const readTextFile = fileSystem.readTextFile;
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.readTextFile,
+        (params) => readTextFile(params)
+      );
+    }
+    if (fileSystem == null ? void 0 : fileSystem.writeTextFile) {
+      const writeTextFile = fileSystem.writeTextFile;
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.writeTextFile,
+        (params) => writeTextFile(params)
+      );
+    }
+    const terminal = delegate == null ? void 0 : delegate.terminal;
+    if (terminal) {
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.createTerminal,
+        (params) => terminal.createTerminal(params)
+      );
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.terminalOutput,
+        (params) => terminal.terminalOutput(params)
+      );
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.waitForTerminalExit,
+        (params) => terminal.waitForTerminalExit(params)
+      );
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.killTerminal,
+        (params) => terminal.killTerminal(params)
+      );
+      subscribeRequest(
+        ACP_SERVER_REQUEST_ALIASES.releaseTerminal,
+        (params) => terminal.releaseTerminal(params)
+      );
+    }
+  }
+  async dispatchSessionNotification(notification) {
+    var _a3;
+    if ((_a3 = this.options.delegate) == null ? void 0 : _a3.onSessionNotification) {
+      await this.options.delegate.onSessionNotification(notification);
+    }
+    for (const listener of this.sessionNotificationListeners) {
+      await listener(notification);
+    }
+  }
+  // -32601 (Method not found) is the only error we absorb; agents that advertise legacy
+  // method names only reject unknown candidates with it, so every other code is real.
+  async requestWithFallback(logicalMethod, params) {
+    const cachedMethod = this.methodCache.get(logicalMethod);
+    if (cachedMethod) {
+      return this.options.transport.request(cachedMethod, params);
+    }
+    const candidates = getAcpMethodCandidates(logicalMethod, this.options.methodOverrides);
+    let lastError = null;
+    for (const methodName of candidates) {
+      try {
+        const result = await this.options.transport.request(methodName, params);
+        this.methodCache.set(logicalMethod, methodName);
+        return result;
+      } catch (error48) {
+        if (!(error48 instanceof JsonRpcErrorResponse) || error48.code !== -32601) {
+          throw error48;
+        }
+        lastError = error48;
+      }
+    }
+    if (lastError) {
+      throw lastError;
+    }
+    throw new Error(`No ACP method candidates configured for ${logicalMethod}`);
+  }
+  notifyLogicalMethod(logicalMethod, params, options = {}) {
+    const cachedMethod = this.methodCache.get(logicalMethod);
+    if (cachedMethod) {
+      this.options.transport.notify(cachedMethod, params);
+      return;
+    }
+    const candidates = getAcpMethodCandidates(logicalMethod, this.options.methodOverrides);
+    const methodNames = options.sendAllCandidatesIfUncached ? Array.from(new Set(candidates)) : candidates.slice(0, 1);
+    for (const methodName of methodNames) {
+      this.options.transport.notify(methodName, params);
+    }
+  }
+};
+function mergeCapabilities2(base, override) {
+  if (!base && !override) {
+    return void 0;
+  }
+  const merged = { ...base, ...override };
+  if ((base == null ? void 0 : base.auth) || (override == null ? void 0 : override.auth)) {
+    merged.auth = { ...base == null ? void 0 : base.auth, ...override == null ? void 0 : override.auth };
+  }
+  if ((base == null ? void 0 : base.fs) || (override == null ? void 0 : override.fs)) {
+    merged.fs = { ...base == null ? void 0 : base.fs, ...override == null ? void 0 : override.fs };
+  }
+  return Object.keys(merged).length === 0 ? void 0 : merged;
+}
+
+// src/providers/acp/AcpSessionConfig.ts
+function flattenAcpSessionConfigSelectOptions(options) {
+  if (options.length === 0) {
+    return [];
+  }
+  if (isSelectGroup(options[0])) {
+    return options.flatMap((group) => group.options);
+  }
+  return options;
+}
+function extractAcpSessionModelState(params) {
+  var _a3, _b2, _c, _d2;
+  const { items, current } = resolveSelectItems(params.configOptions, "model");
+  if (items) {
+    return { availableModels: items, currentModelId: current };
+  }
+  return {
+    availableModels: (_b2 = (_a3 = params.models) == null ? void 0 : _a3.availableModels) != null ? _b2 : [],
+    currentModelId: (_d2 = (_c = params.models) == null ? void 0 : _c.currentModelId) != null ? _d2 : current
+  };
+}
+function extractAcpSessionModeState(params) {
+  var _a3, _b2, _c, _d2;
+  const { items, current } = resolveSelectItems(params.configOptions, "mode");
+  if (items) {
+    return { availableModes: items, currentModeId: current };
+  }
+  return {
+    availableModes: (_b2 = (_a3 = params.modes) == null ? void 0 : _a3.availableModes) != null ? _b2 : [],
+    currentModeId: (_d2 = (_c = params.modes) == null ? void 0 : _c.currentModeId) != null ? _d2 : current
+  };
+}
+function resolveSelectItems(configOptions, category) {
+  const selectOption = findSessionConfigSelectOption(configOptions, category);
+  if (!selectOption) {
+    return { current: null, items: null };
+  }
+  const items = flattenAcpSessionConfigSelectOptions(selectOption.options).map((option) => ({
+    ...option.description ? { description: option.description } : {},
+    id: option.value,
+    name: option.name
+  }));
+  return {
+    current: selectOption.currentValue,
+    items: items.length > 0 ? items : null
+  };
+}
+function findSessionConfigSelectOption(configOptions, category) {
+  if (!configOptions) {
+    return null;
+  }
+  const byCategory = configOptions.find((option) => option.type === "select" && normalizeComparableKey(option.category) === category);
+  if ((byCategory == null ? void 0 : byCategory.type) === "select") {
+    return byCategory;
+  }
+  const byLegacyId = configOptions.find((option) => option.type === "select" && normalizeComparableKey(option.id) === category);
+  return (byLegacyId == null ? void 0 : byLegacyId.type) === "select" ? byLegacyId : null;
+}
+function isSelectGroup(option) {
+  return "options" in option;
+}
+function normalizeComparableKey(value) {
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
+// src/providers/acp/AcpSessionUpdateNormalizer.ts
+var ANONYMOUS_MESSAGE_KEY = "\0anonymous";
+var AcpSessionUpdateNormalizer = class {
+  constructor() {
+    this.seenMessages = /* @__PURE__ */ new Map();
+    this.toolCalls = /* @__PURE__ */ new Map();
+  }
+  reset() {
+    this.seenMessages.clear();
+    this.toolCalls.clear();
+  }
+  normalize(update) {
+    switch (update.sessionUpdate) {
+      case "user_message_chunk":
+        return this.normalizeMessageChunk("user", update);
+      case "agent_message_chunk":
+        return this.normalizeMessageChunk("assistant", update);
+      case "agent_thought_chunk":
+        return this.normalizeMessageChunk("thinking", update);
+      case "tool_call":
+        return this.normalizeToolCall(update);
+      case "tool_call_update":
+        return this.normalizeToolCallUpdate(update);
+      case "plan":
+        return { plan: update, type: "plan" };
+      case "available_commands_update":
+        return {
+          commands: update.availableCommands.map(mapAcpCommandToSlashCommand),
+          type: "commands"
+        };
+      case "current_mode_update":
+        return { currentModeId: update.currentModeId, type: "current_mode" };
+      case "config_option_update":
+        return { configOptions: update.configOptions, type: "config_options" };
+      case "session_info_update":
+        return {
+          sessionInfo: { ...update, updatedAtMs: parseIsoDate(update.updatedAt) },
+          type: "session_info"
+        };
+      case "usage_update":
+        return { type: "usage", usage: update };
+    }
+  }
+  normalizeMessageChunk(role, update) {
+    var _a3, _b2, _c;
+    const streamChunks = [];
+    if (role === "user" && this.claimMessageStart("user", update.messageId)) {
+      streamChunks.push({
+        content: extractPrimaryText(update.content),
+        itemId: (_a3 = update.messageId) != null ? _a3 : void 0,
+        type: "user_message_start"
+      });
+    } else if (role === "assistant" && this.claimMessageStart("assistant", update.messageId)) {
+      streamChunks.push({
+        itemId: (_b2 = update.messageId) != null ? _b2 : void 0,
+        type: "assistant_message_start"
+      });
+    }
+    const text = renderAcpContentBlock(update.content);
+    if (text && role === "thinking") {
+      streamChunks.push({ content: text, type: "thinking" });
+    } else if (text && role === "assistant") {
+      streamChunks.push({ content: text, type: "text" });
+    }
+    return {
+      content: update.content,
+      messageId: (_c = update.messageId) != null ? _c : null,
+      role,
+      streamChunks,
+      type: "message_chunk"
+    };
+  }
+  normalizeToolCall(toolCall) {
+    const toolState = {
+      input: normalizeToolInput2(toolCall.rawInput),
+      name: normalizeToolName(toolCall.title, toolCall.kind),
+      output: renderToolPayload(toolCall.content, toolCall.rawOutput),
+      status: toolCall.status
+    };
+    this.toolCalls.set(toolCall.toolCallId, toolState);
+    const streamChunks = [{
+      id: toolCall.toolCallId,
+      input: toolState.input,
+      name: toolState.name,
+      type: "tool_use"
+    }];
+    if (toolState.status === "completed" || toolState.status === "failed") {
+      streamChunks.push({
+        content: toolState.output || defaultToolResultText(toolState.status),
+        id: toolCall.toolCallId,
+        isError: toolState.status === "failed",
+        type: "tool_result"
+      });
+    }
+    return { streamChunks, toolCall, toolState, type: "tool_call" };
+  }
+  normalizeToolCallUpdate(toolCallUpdate) {
+    var _a3, _b2, _c;
+    const current = (_a3 = this.toolCalls.get(toolCallUpdate.toolCallId)) != null ? _a3 : {
+      input: {},
+      name: "tool",
+      output: "",
+      status: null
+    };
+    if (toolCallUpdate.title) {
+      current.name = normalizeToolName(toolCallUpdate.title, (_b2 = toolCallUpdate.kind) != null ? _b2 : null);
+    } else if (toolCallUpdate.kind && current.name === "tool") {
+      current.name = normalizeToolName(void 0, toolCallUpdate.kind);
+    }
+    if (toolCallUpdate.rawInput !== void 0) {
+      current.input = normalizeToolInput2(toolCallUpdate.rawInput);
+    }
+    const nextOutput = renderToolPayload((_c = toolCallUpdate.content) != null ? _c : void 0, toolCallUpdate.rawOutput) || current.output;
+    const streamChunks = [];
+    if (nextOutput.length > current.output.length && nextOutput.startsWith(current.output)) {
+      streamChunks.push({
+        content: nextOutput.slice(current.output.length),
+        id: toolCallUpdate.toolCallId,
+        type: "tool_output"
+      });
+    }
+    current.output = nextOutput;
+    if (toolCallUpdate.status !== void 0) {
+      current.status = toolCallUpdate.status;
+    }
+    if (current.status === "completed" || current.status === "failed") {
+      streamChunks.push({
+        content: current.output || defaultToolResultText(current.status),
+        id: toolCallUpdate.toolCallId,
+        isError: current.status === "failed",
+        type: "tool_result"
+      });
+    }
+    this.toolCalls.set(toolCallUpdate.toolCallId, current);
+    return {
+      streamChunks,
+      toolCallUpdate,
+      toolState: { ...current },
+      type: "tool_call_update"
+    };
+  }
+  // A message-start chunk must fire exactly once per (role, messageId). Anonymous streams
+  // share a single slot per role so repeated chunks without an id do not restart the message.
+  claimMessageStart(role, messageId) {
+    const key = messageId != null ? messageId : ANONYMOUS_MESSAGE_KEY;
+    let seen = this.seenMessages.get(role);
+    if (!seen) {
+      seen = /* @__PURE__ */ new Set();
+      this.seenMessages.set(role, seen);
+    }
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  }
+};
+function mapAcpCommandToSlashCommand(command) {
+  var _a3, _b2, _c;
+  const name = command.name.replace(/^\//, "");
+  return {
+    argumentHint: (_b2 = (_a3 = command.input) == null ? void 0 : _a3.hint) != null ? _b2 : void 0,
+    content: "",
+    description: (_c = command.description) != null ? _c : void 0,
+    id: `acp:${name}`,
+    name,
+    source: "sdk"
+  };
+}
+function normalizeToolName(title, kind) {
+  return (title == null ? void 0 : title.trim()) || (kind == null ? void 0 : kind.trim()) || "tool";
+}
+function normalizeToolInput2(rawInput) {
+  if (isPlainObject4(rawInput)) {
+    return rawInput;
+  }
+  if (rawInput === void 0) {
+    return {};
+  }
+  return { value: rawInput };
+}
+function renderToolPayload(content, rawOutput) {
+  if (Array.isArray(content) && content.length > 0) {
+    return content.map(renderToolCallContent).filter((text) => text.length > 0).join("\n\n");
+  }
+  return rawOutput === void 0 ? "" : formatUnknownValue(rawOutput);
+}
+function renderToolCallContent(content) {
+  switch (content.type) {
+    case "content":
+      return renderAcpContentBlock(content.content);
+    case "diff":
+      return `Diff: ${content.path}`;
+    case "terminal":
+      return `Terminal: ${content.terminalId}`;
+  }
+}
+function defaultToolResultText(status) {
+  return status === "failed" ? "Tool failed" : "Tool completed";
+}
+function extractPrimaryText(content) {
+  if (content.type === "text") {
+    return content.text;
+  }
+  if (content.type === "resource" && "text" in content.resource) {
+    return content.resource.text;
+  }
+  return "";
+}
+function renderAcpContentBlock(content) {
+  switch (content.type) {
+    case "text":
+      return content.text;
+    case "image":
+      return content.uri ? `[image: ${content.uri}]` : `[image: ${content.mimeType}]`;
+    case "audio":
+      return `[audio: ${content.mimeType}]`;
+    case "resource_link":
+      return content.title || content.name || content.uri;
+    case "resource":
+      return "text" in content.resource ? content.resource.text : `[resource: ${content.resource.uri}]`;
+  }
+}
+function formatUnknownValue(value) {
+  if (typeof value === "string") {
+    return value;
+  }
+  if (value === null) {
+    return "null";
+  }
+  if (value === void 0) {
+    return "";
+  }
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+  try {
+    return JSON.stringify(value, null, 2);
+  } catch (e2) {
+    return String(value);
+  }
+}
+function isPlainObject4(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+function parseIsoDate(value) {
+  if (value === void 0) {
+    return void 0;
+  }
+  if (value === null) {
+    return null;
+  }
+  const timestamp = Date.parse(value);
+  return Number.isNaN(timestamp) ? null : timestamp;
+}
+
+// src/providers/acp/AcpSubprocess.ts
+var import_node_child_process = require("node:child_process");
+var SIGKILL_TIMEOUT_MS2 = 3e3;
+var STDERR_BUFFER_LIMIT = 8e3;
+var AcpSubprocess = class {
+  constructor(launchSpec) {
+    this.launchSpec = launchSpec;
+    this.closeError = null;
+    this.closeListeners = /* @__PURE__ */ new Set();
+    this.notifiedClose = false;
+    this.proc = null;
+    this.stderrBuffer = "";
+  }
+  get stdin() {
+    return this.requireProc().stdin;
+  }
+  get stdout() {
+    return this.requireProc().stdout;
+  }
+  get stderr() {
+    return this.requireProc().stderr;
+  }
+  requireProc() {
+    if (!this.proc) {
+      throw new Error("ACP subprocess is not started");
+    }
+    return this.proc;
+  }
+  start() {
+    if (this.proc) {
+      return;
+    }
+    const proc = (0, import_node_child_process.spawn)(this.launchSpec.command, this.launchSpec.args, {
+      cwd: this.launchSpec.cwd,
+      env: this.launchSpec.env,
+      stdio: "pipe",
+      windowsHide: true
+    });
+    proc.stderr.on("data", (chunk) => {
+      const text = typeof chunk === "string" ? chunk : chunk.toString("utf-8");
+      this.stderrBuffer = `${this.stderrBuffer}${text}`.slice(-STDERR_BUFFER_LIMIT);
+    });
+    proc.on("error", (error48) => {
+      this.closeError = error48;
+      this.notifyClose(error48);
+    });
+    proc.on("exit", (code, signal) => {
+      var _a3;
+      const exitError = (_a3 = this.closeError) != null ? _a3 : code === 0 && signal === null ? void 0 : new Error(`ACP subprocess exited (${formatExit(code, signal)})`);
+      this.notifyClose(exitError);
+    });
+    this.proc = proc;
+  }
+  isAlive() {
+    return this.proc !== null && this.proc.exitCode === null && !this.proc.killed;
+  }
+  getStderrSnapshot() {
+    return this.stderrBuffer.trim();
+  }
+  onClose(listener) {
+    this.closeListeners.add(listener);
+    return () => {
+      this.closeListeners.delete(listener);
+    };
+  }
+  async shutdown() {
+    if (!this.proc || this.proc.exitCode !== null) {
+      return;
+    }
+    await new Promise((resolve9) => {
+      const proc = this.proc;
+      const onClose = () => {
+        cleanup();
+        resolve9();
+      };
+      const killTimer = setTimeout(() => {
+        proc.kill("SIGKILL");
+      }, SIGKILL_TIMEOUT_MS2);
+      const cleanup = () => {
+        clearTimeout(killTimer);
+        proc.off("exit", onClose);
+      };
+      proc.once("exit", onClose);
+      proc.kill("SIGTERM");
+    });
+  }
+  notifyClose(error48) {
+    if (this.notifiedClose) {
+      return;
+    }
+    this.notifiedClose = true;
+    for (const listener of this.closeListeners) {
+      try {
+        listener(error48);
+      } catch (e2) {
+      }
+    }
+  }
+};
+function formatExit(code, signal) {
+  if (signal) {
+    return `signal ${signal}`;
+  }
+  if (code === null) {
+    return "unknown";
+  }
+  return `code ${code}`;
+}
+
+// src/providers/acp/AcpToolStreamAdapter.ts
+var AcpToolStreamAdapter = class {
+  constructor(adapter) {
+    this.adapter = adapter;
+    this.toolStates = /* @__PURE__ */ new Map();
+  }
+  reset() {
+    this.toolStates.clear();
+  }
+  normalizeToolCall(toolCall, chunks) {
+    const state = this.updateToolState(void 0, {
+      kind: toolCall.kind,
+      rawInput: toolCall.rawInput,
+      title: toolCall.title
+    });
+    this.toolStates.set(toolCall.toolCallId, state);
+    return chunks.map((chunk) => this.normalizeChunk(chunk, state, toolCall.rawOutput));
+  }
+  normalizeToolCallUpdate(toolCallUpdate, chunks) {
+    const state = this.updateToolState(this.toolStates.get(toolCallUpdate.toolCallId), {
+      kind: toolCallUpdate.kind,
+      rawInput: toolCallUpdate.rawInput,
+      title: toolCallUpdate.title
+    });
+    this.toolStates.set(toolCallUpdate.toolCallId, state);
+    const result = [];
+    if (toolCallUpdate.rawInput !== void 0) {
+      result.push({
+        id: toolCallUpdate.toolCallId,
+        input: state.input,
+        name: this.adapter.normalizeToolName(state.rawName),
+        type: "tool_use"
+      });
+    }
+    for (const chunk of chunks) {
+      result.push(this.normalizeChunk(chunk, state, toolCallUpdate.rawOutput));
+    }
+    return result;
+  }
+  updateToolState(current, update) {
+    var _a3;
+    const nextRawName = this.adapter.resolveRawToolName(current == null ? void 0 : current.rawName, update);
+    const nextInput = (_a3 = current == null ? void 0 : current.input) != null ? _a3 : {};
+    if (update.rawInput !== void 0) {
+      const rawInput = normalizeRawToolInput(update.rawInput);
+      return this.buildToolState(nextRawName, { ...nextInput, ...rawInput });
+    }
+    if (nextRawName !== (current == null ? void 0 : current.rawName)) {
+      return this.buildToolState(nextRawName, nextInput);
+    }
+    return current != null ? current : this.buildToolState(nextRawName, {});
+  }
+  buildToolState(rawName, input) {
+    return {
+      input: this.adapter.normalizeToolInput(rawName, input),
+      rawName
+    };
+  }
+  normalizeChunk(chunk, state, rawOutput) {
+    switch (chunk.type) {
+      case "tool_use":
+        return {
+          ...chunk,
+          input: state.input,
+          name: this.adapter.normalizeToolName(state.rawName)
+        };
+      case "tool_result": {
+        const toolUseResult = this.adapter.normalizeToolUseResult(state.rawName, state.input, rawOutput);
+        return toolUseResult ? { ...chunk, toolUseResult } : chunk;
+      }
+      default:
+        return chunk;
+    }
+  }
+};
+function normalizeRawToolInput(rawInput) {
+  return rawInput && typeof rawInput === "object" && !Array.isArray(rawInput) ? rawInput : {};
+}
+
+// src/providers/acp/buildAcpUsageInfo.ts
+function buildAcpUsageInfo(params) {
+  var _a3, _b2, _c, _d2, _e, _f, _g, _h;
+  const promptUsage = (_a3 = params.promptUsage) != null ? _a3 : null;
+  const contextWindow = (_b2 = params.contextWindow) != null ? _b2 : null;
+  if (!promptUsage && !contextWindow) {
+    return null;
+  }
+  const contextTokens = (_d2 = (_c = contextWindow == null ? void 0 : contextWindow.used) != null ? _c : promptUsage == null ? void 0 : promptUsage.totalTokens) != null ? _d2 : 0;
+  const contextWindowSize = (_e = contextWindow == null ? void 0 : contextWindow.size) != null ? _e : 0;
+  return {
+    cacheCreationInputTokens: (_f = promptUsage == null ? void 0 : promptUsage.cachedWriteTokens) != null ? _f : 0,
+    cacheReadInputTokens: (_g = promptUsage == null ? void 0 : promptUsage.cachedReadTokens) != null ? _g : 0,
+    contextTokens,
+    contextWindow: contextWindowSize,
+    // Only the contextWindow update speaks authoritatively about window size; falling back
+    // to promptUsage alone is a best-effort approximation.
+    contextWindowIsAuthoritative: Boolean(contextWindow),
+    inputTokens: (_h = promptUsage == null ? void 0 : promptUsage.inputTokens) != null ? _h : 0,
+    model: params.model,
+    percentage: computePercentage(contextTokens, contextWindowSize)
+  };
+}
+function computePercentage(used, total) {
+  if (total <= 0) {
+    return 0;
+  }
+  const ratio = Math.round(used / total * 100);
+  return Math.min(100, Math.max(0, ratio));
+}
+
+// src/providers/opencode/capabilities.ts
+var OPENCODE_PROVIDER_CAPABILITIES = Object.freeze({
+  providerId: "opencode",
+  supportsPersistentRuntime: true,
+  supportsNativeHistory: true,
+  supportsPlanMode: true,
+  supportsRewind: false,
+  supportsFork: false,
+  supportsProviderCommands: true,
+  supportsImageAttachments: true,
+  supportsInstructionMode: true,
+  supportsMcpTools: true,
+  supportsTurnSteer: false,
+  reasoningControl: "effort"
+});
+
+// src/providers/opencode/normalization/opencodeToolNormalization.ts
+var TOOL_NAME_MAP2 = {
+  bash: TOOL_BASH,
+  edit: TOOL_EDIT,
+  glob: TOOL_GLOB,
+  grep: TOOL_GREP,
+  question: TOOL_ASK_USER_QUESTION,
+  read: TOOL_READ,
+  skill: TOOL_SKILL,
+  task: TOOL_TASK,
+  todowrite: TOOL_TODO_WRITE,
+  webfetch: TOOL_WEB_FETCH,
+  websearch: TOOL_WEB_SEARCH,
+  write: TOOL_WRITE
+};
+function isPlainObject5(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function isKnownToolName(value) {
+  if (typeof value !== "string") {
+    return false;
+  }
+  return value.trim().toLowerCase() in TOOL_NAME_MAP2;
+}
+function toKnownToolName(value) {
+  if (!value) {
+    return null;
+  }
+  const normalized = value.trim().toLowerCase();
+  return isKnownToolName(normalized) ? normalized : null;
+}
+function firstString(...values) {
+  for (const value of values) {
+    if (typeof value === "string") {
+      return value;
+    }
+  }
+  return void 0;
+}
+function firstTrimmedString(...values) {
+  for (const value of values) {
+    if (typeof value !== "string") {
+      continue;
+    }
+    const trimmed = value.trim();
+    if (trimmed.length > 0) {
+      return trimmed;
+    }
+  }
+  return void 0;
+}
+function firstNonEmptyString2(...values) {
+  var _a3;
+  return (_a3 = firstTrimmedString(...values)) != null ? _a3 : "";
+}
+function normalizeStringArray3(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const uniqueValues = /* @__PURE__ */ new Set();
+  for (const entry of value) {
+    if (typeof entry !== "string") {
+      continue;
+    }
+    const trimmed = entry.trim();
+    if (!trimmed) {
+      continue;
+    }
+    uniqueValues.add(trimmed);
+  }
+  return [...uniqueValues];
+}
+function normalizeQuestionOptions(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.flatMap((option) => {
+    if (typeof option === "string") {
+      const label2 = option.trim();
+      return label2 ? [{ description: "", label: label2 }] : [];
+    }
+    if (!isPlainObject5(option)) {
+      return [];
+    }
+    const label = typeof option.label === "string" ? option.label.trim() : "";
+    if (!label) {
+      return [];
+    }
+    return [{
+      description: typeof option.description === "string" ? option.description : "",
+      label
+    }];
+  });
+}
+function normalizeQuestionItems(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.map((item, index) => {
+    var _a3, _b2;
+    const record2 = isPlainObject5(item) ? item : {};
+    const question = (_a3 = firstTrimmedString(record2.question)) != null ? _a3 : `Question ${index + 1}`;
+    const header = (_b2 = firstTrimmedString(record2.header)) != null ? _b2 : `Q${index + 1}`;
+    return {
+      ...typeof record2.id === "string" && record2.id.trim() ? { id: record2.id } : {},
+      header,
+      multiSelect: record2.multiSelect === true || record2.multi_select === true || record2.multiple === true,
+      options: normalizeQuestionOptions(record2.options),
+      question
+    };
+  });
+}
+function normalizeTodoStatus(value) {
+  switch (value) {
+    case "completed":
+    case "cancelled":
+      return "completed";
+    case "in_progress":
+      return "in_progress";
+    default:
+      return "pending";
+  }
+}
+function normalizeTodos(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.flatMap((item) => {
+    var _a3;
+    if (!isPlainObject5(item)) {
+      return [];
+    }
+    const content = firstTrimmedString(item.content, item.title, item.description);
+    if (!content) {
+      return [];
+    }
+    return [{
+      activeForm: (_a3 = firstTrimmedString(item.activeForm, item.active_form)) != null ? _a3 : content,
+      content,
+      ...typeof item.id === "string" ? { id: item.id } : {},
+      status: normalizeTodoStatus(item.status)
+    }];
+  });
+}
+function normalizeQuestionAnswers(rawAnswers, questions) {
+  if (!Array.isArray(rawAnswers) || questions.length === 0) {
+    return void 0;
+  }
+  const answers = {};
+  for (let index = 0; index < Math.min(rawAnswers.length, questions.length); index += 1) {
+    const question = questions[index];
+    const rawEntry = rawAnswers[index];
+    if (!question) {
+      continue;
+    }
+    const values = Array.isArray(rawEntry) ? rawEntry.filter((value) => typeof value === "string" && value.trim().length > 0) : typeof rawEntry === "string" && rawEntry.trim().length > 0 ? [rawEntry] : [];
+    if (values.length === 0) {
+      continue;
+    }
+    const normalizedValue = values.length === 1 ? values[0] : values;
+    answers[question.question] = normalizedValue;
+    if (question.id) {
+      answers[question.id] = normalizedValue;
+    }
+  }
+  return Object.keys(answers).length > 0 ? answers : void 0;
+}
+function extractToolMetadata(rawOutput) {
+  if (!isPlainObject5(rawOutput)) {
+    return null;
+  }
+  return isPlainObject5(rawOutput.metadata) ? rawOutput.metadata : null;
+}
+function resolveOpencodeRawToolName(currentRawName, update) {
+  const titleName = firstTrimmedString(update.title);
+  const knownTitleName = titleName && isKnownToolName(titleName) ? titleName.trim().toLowerCase() : void 0;
+  if (knownTitleName) {
+    return knownTitleName;
+  }
+  if (currentRawName) {
+    return currentRawName;
+  }
+  switch (update.kind) {
+    case "execute":
+      return "bash";
+    case "fetch":
+      return "webfetch";
+    case "read":
+      return "read";
+    default:
+      return titleName != null ? titleName : "tool";
+  }
+}
+function normalizeWebSearchInput2(input) {
+  var _a3;
+  const action = isPlainObject5(input.action) ? input.action : {};
+  const queries = normalizeStringArray3((_a3 = action.queries) != null ? _a3 : input.queries);
+  const query = firstNonEmptyString2(action.query, input.query, queries[0]);
+  const url2 = firstNonEmptyString2(action.url, input.url);
+  const pattern = firstNonEmptyString2(action.pattern, input.pattern);
+  const explicitType = firstNonEmptyString2(action.type, input.actionType, input.action_type);
+  const actionType = explicitType || (url2 && pattern ? "find_in_page" : url2 ? "open_page" : query || queries.length > 0 ? "search" : "");
+  const normalized = {};
+  if (actionType) {
+    normalized.actionType = actionType;
+  }
+  if (query) {
+    normalized.query = query;
+  }
+  if (queries.length > 0) {
+    normalized.queries = queries;
+  }
+  if (url2) {
+    normalized.url = url2;
+  }
+  if (pattern) {
+    normalized.pattern = pattern;
+  }
+  return normalized;
+}
+function normalizeOpencodeToolName(rawName) {
+  const knownName = toKnownToolName(rawName);
+  if (!knownName) {
+    return (rawName == null ? void 0 : rawName.trim()) || "tool";
+  }
+  return TOOL_NAME_MAP2[knownName];
+}
+function normalizeOpencodeToolInput(rawName, input) {
+  const knownName = toKnownToolName(rawName);
+  switch (knownName) {
+    case "question":
+      return { questions: normalizeQuestionItems(input.questions) };
+    case "read":
+      return {
+        ...firstString(input.file_path, input.filePath) ? { file_path: firstString(input.file_path, input.filePath) } : {},
+        ...typeof input.limit === "number" ? { limit: input.limit } : {},
+        ...typeof input.offset === "number" ? { offset: input.offset } : {}
+      };
+    case "write":
+      return {
+        ...typeof input.content === "string" ? { content: input.content } : {},
+        ...firstString(input.file_path, input.filePath) ? { file_path: firstString(input.file_path, input.filePath) } : {}
+      };
+    case "edit":
+      return {
+        ...firstString(input.file_path, input.filePath) ? { file_path: firstString(input.file_path, input.filePath) } : {},
+        ...firstString(input.old_string, input.oldString) ? { old_string: firstString(input.old_string, input.oldString) } : {},
+        ...firstString(input.new_string, input.newString) ? { new_string: firstString(input.new_string, input.newString) } : {},
+        ...typeof input.replace_all === "boolean" ? { replace_all: input.replace_all } : typeof input.replaceAll === "boolean" ? { replace_all: input.replaceAll } : {}
+      };
+    case "task":
+      return {
+        ...firstTrimmedString(input.command) ? { command: firstTrimmedString(input.command) } : {},
+        ...firstTrimmedString(input.description) ? { description: firstTrimmedString(input.description) } : {},
+        ...firstTrimmedString(input.prompt) ? { prompt: firstTrimmedString(input.prompt) } : {},
+        ...input.run_in_background === true || input.run_in_background === false ? { run_in_background: input.run_in_background } : {},
+        ...firstTrimmedString(input.subagent_type) ? { subagent_type: firstTrimmedString(input.subagent_type) } : {},
+        ...firstTrimmedString(input.task_id) ? { task_id: firstTrimmedString(input.task_id) } : {}
+      };
+    case "todowrite":
+      return { todos: normalizeTodos(input.todos) };
+    case "skill":
+      return firstTrimmedString(input.skill, input.name) ? { skill: firstTrimmedString(input.skill, input.name) } : {};
+    case "websearch":
+      return normalizeWebSearchInput2(input);
+    default:
+      return input;
+  }
+}
+function normalizeOpencodeToolUseResult(rawName, input, rawOutput) {
+  const knownName = toKnownToolName(rawName);
+  const metadata = extractToolMetadata(rawOutput);
+  const normalized = {};
+  if ((knownName === "write" || knownName === "edit") && firstString(input.file_path, input.filePath, metadata == null ? void 0 : metadata.filepath, metadata == null ? void 0 : metadata.filePath)) {
+    normalized.filePath = firstString(input.file_path, input.filePath, metadata == null ? void 0 : metadata.filepath, metadata == null ? void 0 : metadata.filePath);
+  }
+  if (knownName === "question") {
+    const questions = Array.isArray(input.questions) ? input.questions : [];
+    const answers = normalizeQuestionAnswers(metadata == null ? void 0 : metadata.answers, questions);
+    if (answers) {
+      normalized.answers = answers;
+    }
+  }
+  return Object.keys(normalized).length > 0 ? normalized : void 0;
+}
+function createOpencodeToolStreamAdapter() {
+  return new AcpToolStreamAdapter({
+    normalizeToolInput: normalizeOpencodeToolInput,
+    normalizeToolName: normalizeOpencodeToolName,
+    normalizeToolUseResult: normalizeOpencodeToolUseResult,
+    resolveRawToolName: resolveOpencodeRawToolName
+  });
+}
+
+// src/providers/opencode/types/index.ts
+function getOpencodeState(providerState) {
+  return providerState != null ? providerState : {};
+}
+
+// src/providers/opencode/runtime/buildOpencodePrompt.ts
+function buildOpencodePromptText(request, conversationHistory = []) {
+  let prompt = request.text;
+  if (request.currentNotePath) {
+    prompt = appendCurrentNote(prompt, request.currentNotePath);
+  }
+  if (request.editorSelection && request.editorSelection.mode !== "none") {
+    prompt = appendEditorContext(prompt, request.editorSelection);
+  }
+  if (request.browserSelection) {
+    prompt = appendBrowserContext(prompt, request.browserSelection);
+  }
+  if (request.canvasSelection) {
+    prompt = appendCanvasContext(prompt, request.canvasSelection);
+  }
+  if (conversationHistory.length > 0) {
+    const historyContext = buildContextFromHistory(conversationHistory);
+    prompt = buildPromptWithHistoryContext(
+      historyContext,
+      prompt,
+      prompt,
+      conversationHistory
+    );
+  }
+  return prompt;
+}
+function buildOpencodePromptBlocks(request, conversationHistory = []) {
+  var _a3;
+  const blocks = [
+    { type: "text", text: buildOpencodePromptText(request, conversationHistory) }
+  ];
+  for (const image of (_a3 = request.images) != null ? _a3 : []) {
+    if (!image.data) {
+      continue;
+    }
+    blocks.push({
+      data: image.data,
+      mimeType: image.mediaType,
+      type: "image"
+    });
+  }
+  return blocks;
+}
+
+// src/providers/opencode/runtime/OpencodeLaunchArtifacts.ts
+var fs23 = __toESM(require("node:fs/promises"));
+var path21 = __toESM(require("node:path"));
+init_path();
+
+// src/providers/opencode/runtime/OpencodePaths.ts
+var fs22 = __toESM(require("node:fs"));
+var os15 = __toESM(require("node:os"));
+var path20 = __toESM(require("node:path"));
+var OPENCODE_APP_NAME = "opencode";
+var DEFAULT_DATABASE_NAME = "opencode.db";
+var DATABASE_NAME_PATTERN = /^opencode(?:-[a-z0-9._-]+)?\.db$/i;
+function resolveOpencodeDataDir(env = process.env) {
+  var _a3;
+  const xdgDataHome = (_a3 = env.XDG_DATA_HOME) == null ? void 0 : _a3.trim();
+  if (xdgDataHome) {
+    return path20.join(xdgDataHome, OPENCODE_APP_NAME);
+  }
+  const home = env.HOME || os15.homedir();
+  if (process.platform === "win32") {
+    const appData = env.APPDATA || env.LOCALAPPDATA || path20.join(home, "AppData", "Roaming");
+    return path20.join(appData, OPENCODE_APP_NAME);
+  }
+  return path20.join(home, ".local", "share", OPENCODE_APP_NAME);
+}
+function resolveOpencodeDatabasePath(env = process.env) {
+  var _a3, _b2;
+  const override = (_a3 = env.OPENCODE_DB) == null ? void 0 : _a3.trim();
+  if (override) {
+    if (override === ":memory:" || path20.isAbsolute(override)) {
+      return override;
+    }
+    return path20.join(resolveOpencodeDataDir(env), override);
+  }
+  const candidates = getOpencodeDatabasePathCandidates(env);
+  for (const candidate of candidates) {
+    if (fs22.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return (_b2 = candidates[0]) != null ? _b2 : null;
+}
+function resolveExistingOpencodeDatabasePath(preferredPath, env = process.env) {
+  const preferred = preferredPath == null ? void 0 : preferredPath.trim();
+  if (preferred) {
+    if (preferred === ":memory:") {
+      return preferred;
+    }
+    if (fs22.existsSync(preferred)) {
+      return preferred;
+    }
+  }
+  const resolved = resolveOpencodeDatabasePath(env);
+  if (resolved && (resolved === ":memory:" || fs22.existsSync(resolved))) {
+    return resolved;
+  }
+  return preferred != null ? preferred : resolved;
+}
+function getOpencodeDatabasePathCandidates(env) {
+  const candidates = [];
+  const seen = /* @__PURE__ */ new Set();
+  const home = env.HOME || os15.homedir();
+  const dataDirs = [
+    resolveOpencodeDataDir(env),
+    path20.join(home, "Library", "Application Support", OPENCODE_APP_NAME)
+  ];
+  for (const dataDir of dataDirs) {
+    pushCandidate(candidates, seen, path20.join(dataDir, DEFAULT_DATABASE_NAME));
+    try {
+      const matches = fs22.readdirSync(dataDir).filter((entry) => DATABASE_NAME_PATTERN.test(entry)).sort((left, right) => {
+        if (left === DEFAULT_DATABASE_NAME) return -1;
+        if (right === DEFAULT_DATABASE_NAME) return 1;
+        return left.localeCompare(right);
+      });
+      for (const entry of matches) {
+        pushCandidate(candidates, seen, path20.join(dataDir, entry));
+      }
+    } catch (e2) {
+    }
+  }
+  return candidates;
+}
+function pushCandidate(candidates, seen, candidate) {
+  if (seen.has(candidate)) {
+    return;
+  }
+  seen.add(candidate);
+  candidates.push(candidate);
+}
+
+// src/providers/opencode/runtime/OpencodeLaunchArtifacts.ts
+var DEFAULT_OPENCODE_MANAGED_AGENT_CONFIGS = [
+  { id: OPENCODE_BUILD_MODE_ID },
+  {
+    definition: {
+      mode: "primary",
+      permission: {
+        plan_enter: "allow",
+        question: "allow"
+      }
+    },
+    id: OPENCODE_YOLO_MODE_ID
+  },
+  {
+    definition: {
+      mode: "primary",
+      permission: {
+        plan_enter: "allow",
+        question: "allow",
+        bash: "ask",
+        edit: "ask"
+      }
+    },
+    id: OPENCODE_SAFE_MODE_ID
+  },
+  { id: OPENCODE_PLAN_MODE_ID }
+];
+async function prepareOpencodeLaunchArtifacts(params) {
+  var _a3, _b2, _c, _d2, _e, _f, _g;
+  const artifactsDir = path21.join(
+    params.workspaceRoot,
+    CLAUDIAN_STORAGE_PATH,
+    (_a3 = params.artifactsSubdir) != null ? _a3 : "opencode"
+  );
+  const systemPromptPath = path21.join(artifactsDir, "system.md");
+  const configPath = path21.join(artifactsDir, "config.json");
+  const systemPrompt = normalizeSystemPrompt(
+    (_b2 = params.systemPromptText) != null ? _b2 : buildSystemPrompt(requireSettings(params))
+  );
+  const promptKey = (_c = params.systemPromptKey) != null ? _c : params.systemPromptText !== void 0 ? params.systemPromptText : computeSystemPromptKey(requireSettings(params));
+  const baseConfig = await loadOpencodeBaseConfig(
+    params.runtimeEnv.OPENCODE_CONFIG,
+    params.workspaceRoot
+  );
+  const configContent = `${JSON.stringify(
+    buildOpencodeManagedConfig(
+      baseConfig,
+      systemPromptPath,
+      (_e = params.userName) != null ? _e : (_d2 = params.settings) == null ? void 0 : _d2.userName,
+      params.managedAgents,
+      params.defaultAgentId
+    ),
+    null,
+    2
+  )}
+`;
+  const databasePath = resolveOpencodeDatabasePath(params.runtimeEnv);
+  await fs23.mkdir(artifactsDir, { recursive: true });
+  await writeIfChanged(systemPromptPath, systemPrompt);
+  await writeIfChanged(configPath, configContent);
+  return {
+    configPath,
+    configContent,
+    databasePath,
+    launchKey: [
+      promptKey,
+      configContent,
+      databasePath != null ? databasePath : "",
+      (_f = params.runtimeEnv.OPENCODE_DB) != null ? _f : "",
+      (_g = params.runtimeEnv.XDG_DATA_HOME) != null ? _g : ""
+    ].join("::"),
+    systemPromptPath
+  };
+}
+function buildOpencodeManagedConfig(baseConfig, systemPromptPath, userName, managedAgents = DEFAULT_OPENCODE_MANAGED_AGENT_CONFIGS, defaultAgentId) {
+  const config2 = {
+    ...baseConfig,
+    $schema: typeof baseConfig.$schema === "string" ? baseConfig.$schema : "https://opencode.ai/config.json"
+  };
+  const existingAgents = isPlainObject6(baseConfig.agent) ? { ...baseConfig.agent } : {};
+  const nextAgents = { ...existingAgents };
+  const agentConfigs = managedAgents.length > 0 ? managedAgents : DEFAULT_OPENCODE_MANAGED_AGENT_CONFIGS;
+  for (const agentConfig of agentConfigs) {
+    const existingAgentValue = existingAgents[agentConfig.id];
+    const existingAgent = isPlainObject6(existingAgentValue) ? { ...existingAgentValue } : {};
+    nextAgents[agentConfig.id] = {
+      ...existingAgent,
+      ...isPlainObject6(agentConfig.definition) ? agentConfig.definition : {},
+      prompt: `{file:${systemPromptPath}}`
+    };
+  }
+  config2.agent = nextAgents;
+  const trimmedDefaultAgentId = defaultAgentId == null ? void 0 : defaultAgentId.trim();
+  if (trimmedDefaultAgentId) {
+    config2.default_agent = trimmedDefaultAgentId;
+  }
+  const trimmedUserName = userName == null ? void 0 : userName.trim();
+  if (trimmedUserName) {
+    config2.username = trimmedUserName;
+  }
+  return config2;
+}
+async function writeIfChanged(filePath, content) {
+  try {
+    const existing = await fs23.readFile(filePath, "utf-8");
+    if (existing === content) {
+      return;
+    }
+  } catch (e2) {
+  }
+  await fs23.writeFile(filePath, content, "utf-8");
+}
+async function loadOpencodeBaseConfig(configuredPath, workspaceRoot) {
+  const trimmedPath = configuredPath == null ? void 0 : configuredPath.trim();
+  if (!trimmedPath) {
+    return {};
+  }
+  const expandedPath = expandHomePath(trimmedPath);
+  const resolvedPath = path21.isAbsolute(expandedPath) ? expandedPath : path21.resolve(workspaceRoot, expandedPath);
+  try {
+    const rawConfig = await fs23.readFile(resolvedPath, "utf8");
+    const parsedConfig = JSON.parse(rawConfig);
+    return isPlainObject6(parsedConfig) ? parsedConfig : {};
+  } catch (e2) {
+    return {};
+  }
+}
+function isPlainObject6(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function normalizeSystemPrompt(systemPrompt) {
+  return systemPrompt.endsWith("\n") ? systemPrompt : `${systemPrompt}
+`;
+}
+function requireSettings(params) {
+  if (params.settings) {
+    return params.settings;
+  }
+  throw new Error("prepareOpencodeLaunchArtifacts requires settings when no systemPromptText is provided");
+}
+
+// src/providers/opencode/runtime/OpencodeChatRuntime.ts
+var StreamChunkQueue = class {
+  constructor() {
+    this.closed = false;
+    this.items = [];
+    this.waiters = [];
+  }
+  push(chunk) {
+    const waiter = this.waiters.shift();
+    if (waiter) {
+      waiter(chunk);
+      return;
+    }
+    this.items.push(chunk);
+  }
+  close() {
+    var _a3;
+    if (this.closed) {
+      return;
+    }
+    this.closed = true;
+    while (this.waiters.length > 0) {
+      (_a3 = this.waiters.shift()) == null ? void 0 : _a3(null);
+    }
+  }
+  async next() {
+    var _a3;
+    if (this.items.length > 0) {
+      return (_a3 = this.items.shift()) != null ? _a3 : null;
+    }
+    if (this.closed) {
+      return null;
+    }
+    return new Promise((resolve9) => {
+      this.waiters.push(resolve9);
+    });
+  }
+};
+var OpencodeChatRuntime = class {
+  constructor(plugin) {
+    this.plugin = plugin;
+    this.providerId = "opencode";
+    this.activeTurn = null;
+    this.approvalCallback = null;
+    this.connection = null;
+    this.contextUsage = null;
+    this.currentDatabasePath = null;
+    this.currentLaunchKey = null;
+    this.currentSessionMcpKey = null;
+    this.currentSessionModelId = null;
+    this.currentSessionModeId = null;
+    this.currentTurnMetadata = {};
+    this.loadedSessionId = null;
+    this.permissionModeSyncCallback = null;
+    this.process = null;
+    this.promptUsage = null;
+    this.readyListeners = [];
+    this.ready = false;
+    this.sessionInvalidated = false;
+    this.supportedCommandWaiters = [];
+    this.supportedCommands = [];
+    this.sessionCwds = /* @__PURE__ */ new Map();
+    this.sessionId = null;
+    this.sessionUpdateNormalizer = new AcpSessionUpdateNormalizer();
+    this.toolStreamAdapter = createOpencodeToolStreamAdapter();
+    this.transport = null;
+  }
+  getCapabilities() {
+    return OPENCODE_PROVIDER_CAPABILITIES;
+  }
+  prepareTurn(request) {
+    var _a3, _b2, _c;
+    const prompt = buildOpencodePromptText(request);
+    const mentionedMcpServers = (_b2 = (_a3 = this.getMcpManager()) == null ? void 0 : _a3.extractMentions(prompt)) != null ? _b2 : /* @__PURE__ */ new Set();
+    const enabledMcpServers = (_c = request.enabledMcpServers) != null ? _c : /* @__PURE__ */ new Set();
+    return {
+      isCompact: false,
+      mcpMentions: /* @__PURE__ */ new Set([...mentionedMcpServers, ...enabledMcpServers]),
+      persistedContent: "",
+      prompt,
+      request
+    };
+  }
+  onReadyStateChange(listener) {
+    this.readyListeners.push(listener);
+    return () => {
+      const index = this.readyListeners.indexOf(listener);
+      if (index >= 0) {
+        this.readyListeners.splice(index, 1);
+      }
+    };
+  }
+  setResumeCheckpoint(_checkpointId) {
+  }
+  syncConversationState(conversation) {
+    var _a3;
+    const previousSessionId = this.sessionId;
+    const nextSessionId = (_a3 = conversation == null ? void 0 : conversation.sessionId) != null ? _a3 : null;
+    if (this.sessionId !== nextSessionId) {
+      this.currentSessionMcpKey = null;
+      this.currentSessionModelId = null;
+      this.currentSessionModeId = null;
+      this.sessionInvalidated = false;
+      this.setSupportedCommands([]);
+    }
+    this.sessionId = nextSessionId;
+    const state = getOpencodeState(conversation == null ? void 0 : conversation.providerState);
+    if (state.databasePath) {
+      this.currentDatabasePath = state.databasePath;
+      return;
+    }
+    if (!nextSessionId || nextSessionId !== previousSessionId) {
+      this.currentDatabasePath = null;
+    }
+  }
+  async reloadMcpServers() {
+    var _a3;
+    await ((_a3 = this.getMcpManager()) == null ? void 0 : _a3.loadServers());
+    this.currentSessionMcpKey = null;
+  }
+  async ensureReady(options) {
+    var _a3, _b2;
+    const settings11 = getOpencodeProviderSettings(this.plugin.settings);
+    if (!settings11.enabled) {
+      this.setReady(false);
+      return false;
+    }
+    const cwd = (_a3 = getVaultPath(this.plugin.app)) != null ? _a3 : process.cwd();
+    const targetSessionId = this.sessionId;
+    const resolvedCliPath = (_b2 = this.plugin.getResolvedProviderCliPath("opencode")) != null ? _b2 : "opencode";
+    const runtimeEnv = this.buildRuntimeEnv(
+      resolvedCliPath,
+      this.currentDatabasePath
+    );
+    const promptSettings = this.getSystemPromptSettings(cwd);
+    const artifacts = await prepareOpencodeLaunchArtifacts({
+      runtimeEnv,
+      settings: promptSettings,
+      workspaceRoot: cwd
+    });
+    this.currentDatabasePath = artifacts.databasePath;
+    const nextLaunchKey = JSON.stringify({
+      command: resolvedCliPath,
+      configPath: artifacts.configPath,
+      envText: getRuntimeEnvironmentText(this.plugin.settings, "opencode"),
+      promptKey: computeSystemPromptKey(promptSettings),
+      artifactKey: artifacts.launchKey
+    });
+    const shouldRestart = !this.process || !this.transport || !this.connection || !this.process.isAlive() || (options == null ? void 0 : options.force) === true || this.currentLaunchKey !== nextLaunchKey;
+    if (shouldRestart) {
+      await this.shutdownProcess();
+      await this.startProcess({
+        command: resolvedCliPath,
+        configPath: artifacts.configPath,
+        cwd,
+        runtimeEnv
+      });
+      this.currentLaunchKey = nextLaunchKey;
+      this.loadedSessionId = null;
+    }
+    if (targetSessionId) {
+      if (this.loadedSessionId !== targetSessionId) {
+        const loaded = await this.loadSession(targetSessionId, cwd);
+        if (!loaded) {
+          this.sessionInvalidated = true;
+          this.clearActiveSession();
+        }
+      }
+      return true;
+    }
+    if (!this.sessionId && !this.sessionInvalidated) {
+      if ((options == null ? void 0 : options.allowSessionCreation) === false) {
+        return true;
+      }
+      return Boolean(await this.createSession(cwd));
+    }
+    return true;
+  }
+  async *query(turn, conversationHistory, queryOptions) {
+    var _a3, _b2;
+    const previousMessages = conversationHistory != null ? conversationHistory : [];
+    const expectedSessionId = this.sessionId;
+    let shouldBootstrapHistory = previousMessages.length > 0 && (!expectedSessionId || this.sessionInvalidated);
+    const activeMcpServers = await this.resolveActiveMcpServers(turn, queryOptions);
+    if (!await this.ensureReady({ allowSessionCreation: false })) {
+      yield { type: "error", content: "Failed to start OpenCode. Check the CLI path and login state." };
+      yield { type: "done" };
+      return;
+    }
+    if (!this.connection) {
+      yield { type: "error", content: "OpenCode runtime is not ready." };
+      yield { type: "done" };
+      return;
+    }
+    const cwd = (_a3 = getVaultPath(this.plugin.app)) != null ? _a3 : process.cwd();
+    if (expectedSessionId && !this.sessionId) {
+      shouldBootstrapHistory = previousMessages.length > 0;
+    }
+    if (!this.sessionId) {
+      const sessionId2 = await this.createSession(cwd, activeMcpServers);
+      if (!sessionId2) {
+        yield { type: "error", content: "Failed to create an OpenCode session." };
+        yield { type: "done" };
+        return;
+      }
+    }
+    const sessionId = this.sessionId;
+    (_b2 = this.activeTurn) == null ? void 0 : _b2.queue.close();
+    this.activeTurn = {
+      queue: new StreamChunkQueue(),
+      sessionId
+    };
+    this.currentTurnMetadata = {};
+    this.contextUsage = null;
+    this.promptUsage = null;
+    this.sessionUpdateNormalizer.reset();
+    this.toolStreamAdapter.reset();
+    const activeTurn = this.activeTurn;
+    try {
+      await this.applySelectedMcpServers(sessionId, cwd, activeMcpServers);
+      await this.applySelectedMode(sessionId);
+      await this.applySelectedModel(sessionId, queryOptions);
+    } catch (error48) {
+      yield {
+        type: "error",
+        content: this.formatRuntimeError(error48)
+      };
+      yield { type: "done" };
+      activeTurn.queue.close();
+      this.activeTurn = null;
+      return;
+    }
+    const promptPromise = this.connection.prompt({
+      prompt: buildOpencodePromptBlocks(
+        turn.request,
+        shouldBootstrapHistory ? previousMessages : []
+      ),
+      sessionId
+    }).then((response) => {
+      var _a4;
+      if (response.userMessageId) {
+        this.currentTurnMetadata.userMessageId = response.userMessageId;
+      }
+      this.promptUsage = (_a4 = response.usage) != null ? _a4 : null;
+      const usage = buildAcpUsageInfo({
+        contextWindow: this.contextUsage,
+        model: this.getActiveDisplayModel(queryOptions),
+        promptUsage: this.promptUsage
+      });
+      if (usage) {
+        activeTurn.queue.push({ sessionId, type: "usage", usage });
+      }
+      activeTurn.queue.push({ type: "done" });
+      activeTurn.queue.close();
+    }).catch((error48) => {
+      activeTurn.queue.push({
+        type: "error",
+        content: this.formatRuntimeError(error48)
+      });
+      activeTurn.queue.push({ type: "done" });
+      activeTurn.queue.close();
+    }).finally(() => {
+      if (this.activeTurn === activeTurn) {
+        this.activeTurn = null;
+      }
+    });
+    try {
+      while (true) {
+        const chunk = await activeTurn.queue.next();
+        if (!chunk) {
+          break;
+        }
+        yield chunk;
+      }
+      await promptPromise;
+    } finally {
+      if (this.activeTurn === activeTurn) {
+        this.activeTurn = null;
+      }
+    }
+  }
+  cancel() {
+    if (this.connection && this.sessionId) {
+      this.connection.cancel({ sessionId: this.sessionId });
+    }
+  }
+  resetSession() {
+    this.clearActiveSession();
+    this.sessionInvalidated = false;
+  }
+  getSessionId() {
+    return this.sessionId;
+  }
+  consumeSessionInvalidation() {
+    const invalidated = this.sessionInvalidated;
+    this.sessionInvalidated = false;
+    return invalidated;
+  }
+  isReady() {
+    return this.ready;
+  }
+  async getSupportedCommands() {
+    if (this.supportedCommands.length > 0 && this.loadedSessionId === this.sessionId) {
+      return [...this.supportedCommands];
+    }
+    if (this.sessionId && this.loadedSessionId !== this.sessionId) {
+      const ready = await this.ensureReady({ allowSessionCreation: false });
+      if (!ready) {
+        return [];
+      }
+    }
+    if (!this.sessionId) {
+      return [];
+    }
+    if (this.supportedCommands.length > 0) {
+      return [...this.supportedCommands];
+    }
+    if (!this.sessionId || this.loadedSessionId !== this.sessionId) {
+      return [];
+    }
+    return this.waitForSupportedCommands();
+  }
+  cleanup() {
+    var _a3;
+    (_a3 = this.activeTurn) == null ? void 0 : _a3.queue.close();
+    void this.shutdownProcess();
+  }
+  async rewind(_userMessageId, _assistantMessageId) {
+    return { canRewind: false };
+  }
+  setApprovalCallback(callback) {
+    this.approvalCallback = callback;
+  }
+  setApprovalDismisser(_dismisser) {
+  }
+  setAskUserQuestionCallback(_callback) {
+  }
+  setExitPlanModeCallback(_callback) {
+  }
+  setPermissionModeSyncCallback(callback) {
+    this.permissionModeSyncCallback = callback;
+  }
+  setSubagentHookProvider(_getState) {
+  }
+  setAutoTurnCallback(_callback) {
+  }
+  consumeTurnMetadata() {
+    const metadata = this.currentTurnMetadata;
+    this.currentTurnMetadata = {};
+    return metadata;
+  }
+  buildSessionUpdates(params) {
+    var _a3;
+    const existingState = params.conversation ? getOpencodeState(params.conversation.providerState) : null;
+    const providerState = {
+      ...this.currentDatabasePath || (existingState == null ? void 0 : existingState.databasePath) ? { databasePath: (_a3 = this.currentDatabasePath) != null ? _a3 : existingState == null ? void 0 : existingState.databasePath } : {}
+    };
+    const updates = {
+      providerState: Object.keys(providerState).length > 0 ? providerState : void 0,
+      sessionId: this.sessionId
+    };
+    if (params.sessionInvalidated) {
+      if (!this.sessionId) {
+        updates.providerState = void 0;
+        updates.sessionId = null;
+      }
+    }
+    return { updates };
+  }
+  resolveSessionIdForFork(conversation) {
+    var _a3, _b2;
+    return (_b2 = (_a3 = this.sessionId) != null ? _a3 : conversation == null ? void 0 : conversation.sessionId) != null ? _b2 : null;
+  }
+  async loadSubagentToolCalls(_agentId) {
+    return [];
+  }
+  async loadSubagentFinalResult(_agentId) {
+    return null;
+  }
+  async startProcess(params) {
+    var _a3, _b2;
+    const processEnv = {
+      ...process.env,
+      ...params.runtimeEnv,
+      OPENCODE_CONFIG: params.configPath,
+      PATH: getEnhancedPath(
+        params.runtimeEnv.PATH,
+        path22.isAbsolute(params.command) ? params.command : void 0
+      )
+    };
+    this.process = new AcpSubprocess({
+      args: ["acp", `--cwd=${params.cwd}`],
+      command: params.command,
+      cwd: params.cwd,
+      env: processEnv
+    });
+    this.process.start();
+    this.transport = new AcpJsonRpcTransport({
+      input: this.process.stdout,
+      onClose: (listener) => this.process.onClose(listener),
+      output: this.process.stdin
+    });
+    this.connection = new AcpClientConnection({
+      clientInfo: {
+        name: "claudian",
+        version: (_b2 = (_a3 = this.plugin.manifest) == null ? void 0 : _a3.version) != null ? _b2 : "0.0.0"
+      },
+      delegate: {
+        fileSystem: {
+          readTextFile: (request) => this.readTextFile(request),
+          writeTextFile: (request) => this.writeTextFile(request)
+        },
+        onSessionNotification: (notification) => this.handleSessionNotification(notification),
+        requestPermission: (request) => this.handlePermissionRequest(request)
+      },
+      transport: this.transport
+    });
+    this.transport.start();
+    await this.connection.initialize();
+    this.setReady(true);
+  }
+  async shutdownProcess() {
+    var _a3, _b2, _c;
+    this.setReady(false);
+    (_a3 = this.activeTurn) == null ? void 0 : _a3.queue.close();
+    this.activeTurn = null;
+    this.currentSessionModelId = null;
+    this.currentSessionModeId = null;
+    this.setSupportedCommands([]);
+    (_b2 = this.connection) == null ? void 0 : _b2.dispose();
+    this.connection = null;
+    (_c = this.transport) == null ? void 0 : _c.dispose();
+    this.transport = null;
+    if (this.process) {
+      await this.process.shutdown().catch(() => {
+      });
+      this.process = null;
+    }
+  }
+  setReady(ready) {
+    if (this.ready === ready) {
+      return;
+    }
+    this.ready = ready;
+    for (const listener of this.readyListeners) {
+      listener(ready);
+    }
+  }
+  getSystemPromptSettings(vaultPath) {
+    return {
+      customPrompt: this.plugin.settings.systemPrompt,
+      mediaFolder: this.plugin.settings.mediaFolder,
+      userName: this.plugin.settings.userName,
+      vaultPath
+    };
+  }
+  buildRuntimeEnv(cliPath, databasePathOverride) {
+    return buildOpencodeRuntimeEnv(
+      this.plugin.settings,
+      cliPath,
+      databasePathOverride
+    );
+  }
+  getProviderSettings() {
+    return ProviderSettingsCoordinator.getProviderSettingsSnapshot(
+      this.plugin.settings,
+      this.providerId
+    );
+  }
+  resolveSelectedRawModelId(queryOptions) {
+    const providerSettings = this.getProviderSettings();
+    const selectedModel = typeof (queryOptions == null ? void 0 : queryOptions.model) === "string" ? queryOptions.model : typeof providerSettings.model === "string" ? providerSettings.model : "";
+    if (!isOpencodeModelSelectionId(selectedModel)) {
+      return null;
+    }
+    const selectedBaseRawModelId = decodeOpencodeModelId(selectedModel);
+    if (!selectedBaseRawModelId) {
+      return null;
+    }
+    const discoveredModels = getOpencodeProviderSettings(providerSettings).discoveredModels;
+    const effortLevel = typeof providerSettings.effortLevel === "string" ? providerSettings.effortLevel : OPENCODE_DEFAULT_THINKING_LEVEL;
+    const normalizedBaseRawModelId = resolveOpencodeBaseModelRawId(selectedBaseRawModelId, discoveredModels);
+    const resolvedRawModelId = combineOpencodeRawModelSelection(
+      normalizedBaseRawModelId,
+      effortLevel,
+      discoveredModels
+    );
+    if (!resolvedRawModelId) {
+      return null;
+    }
+    const availableModelIds = new Set(discoveredModels.map((model) => model.rawId));
+    if (availableModelIds.size > 0 && !availableModelIds.has(resolvedRawModelId)) {
+      return null;
+    }
+    return resolvedRawModelId;
+  }
+  getAuxiliaryModel() {
+    var _a3;
+    return (_a3 = this.getActiveDisplayModel()) != null ? _a3 : null;
+  }
+  getActiveDisplayModel(queryOptions) {
+    const providerSettings = this.getProviderSettings();
+    const selectedModel = typeof (queryOptions == null ? void 0 : queryOptions.model) === "string" ? queryOptions.model : typeof providerSettings.model === "string" ? providerSettings.model : "";
+    if (selectedModel && selectedModel !== OPENCODE_SYNTHETIC_MODEL_ID && isOpencodeModelSelectionId(selectedModel)) {
+      const selectedRawModelId = this.resolveSelectedRawModelId(queryOptions);
+      return selectedRawModelId ? encodeOpencodeModelId(selectedRawModelId) : selectedModel;
+    }
+    return this.currentSessionModelId ? encodeOpencodeModelId(this.currentSessionModelId) : selectedModel && isOpencodeModelSelectionId(selectedModel) ? selectedModel : void 0;
+  }
+  resolveSelectedModeId() {
+    var _a3;
+    const providerSettings = this.getProviderSettings();
+    const opencodeSettings = getOpencodeProviderSettings(providerSettings);
+    const availableModes = getManagedOpencodeModes(opencodeSettings.availableModes);
+    const mappedModeId = resolveOpencodeModeForPermissionMode(
+      providerSettings.permissionMode,
+      opencodeSettings.availableModes
+    );
+    if (mappedModeId) {
+      return mappedModeId;
+    }
+    if (opencodeSettings.selectedMode) {
+      if (availableModes.some((mode) => mode.id === opencodeSettings.selectedMode)) {
+        return opencodeSettings.selectedMode;
+      }
+    }
+    return ((_a3 = availableModes[0]) == null ? void 0 : _a3.id) || null;
+  }
+  async applySelectedMode(sessionId) {
+    if (!this.connection) {
+      return;
+    }
+    const selectedModeId = this.resolveSelectedModeId();
+    if (!selectedModeId || selectedModeId === this.currentSessionModeId) {
+      return;
+    }
+    const response = await this.connection.setConfigOption({
+      configId: "mode",
+      sessionId,
+      type: "select",
+      value: selectedModeId
+    });
+    this.currentSessionModeId = selectedModeId;
+    await this.syncSessionModeState({
+      configOptions: response.configOptions
+    });
+  }
+  async applySelectedModel(sessionId, queryOptions) {
+    if (!this.connection) {
+      return;
+    }
+    const selectedRawModelId = this.resolveSelectedRawModelId(queryOptions);
+    if (!selectedRawModelId || selectedRawModelId === this.currentSessionModelId) {
+      return;
+    }
+    const response = await this.connection.setConfigOption({
+      configId: "model",
+      sessionId,
+      type: "select",
+      value: selectedRawModelId
+    });
+    this.currentSessionModelId = selectedRawModelId;
+    await this.syncSessionModelState({
+      configOptions: response.configOptions
+    });
+  }
+  async syncSessionModelState(params) {
+    const acpState = extractAcpSessionModelState(params);
+    const currentRawModelId = acpState.currentModelId;
+    const discoveredModels = normalizeOpencodeDiscoveredModels(
+      acpState.availableModels.map((model) => ({
+        ...model.description ? { description: model.description } : {},
+        label: model.name,
+        rawId: model.id
+      }))
+    );
+    if (currentRawModelId) {
+      this.currentSessionModelId = currentRawModelId;
+    }
+    const settingsBag = this.plugin.settings;
+    const currentSettings = getOpencodeProviderSettings(settingsBag);
+    const currentBaseRawModelId = currentRawModelId ? resolveOpencodeBaseModelRawId(currentRawModelId, discoveredModels) : null;
+    const currentThinkingLevel = currentRawModelId ? extractOpencodeModelVariantValue(currentRawModelId, discoveredModels) : null;
+    const nextVisibleModels = currentSettings.visibleModels.length === 0 && currentBaseRawModelId ? [currentBaseRawModelId] : currentSettings.visibleModels;
+    const nextPreferredThinkingByModel = currentBaseRawModelId && currentThinkingLevel ? {
+      ...currentSettings.preferredThinkingByModel,
+      [currentBaseRawModelId]: currentThinkingLevel
+    } : currentSettings.preferredThinkingByModel;
+    const shouldSeedVisibleModels = !sameStringList(currentSettings.visibleModels, nextVisibleModels);
+    const shouldSeedPreferredThinking = !sameStringMap(
+      currentSettings.preferredThinkingByModel,
+      nextPreferredThinkingByModel
+    );
+    const discoveryChanged = discoveredModels.length > 0 && !sameDiscoveredModels(currentSettings.discoveredModels, discoveredModels) && updateOpencodeDiscoveryState(settingsBag, { discoveredModels });
+    let changed = shouldSeedVisibleModels || shouldSeedPreferredThinking;
+    if (changed) {
+      updateOpencodeProviderSettings(settingsBag, {
+        ...shouldSeedPreferredThinking ? { preferredThinkingByModel: nextPreferredThinkingByModel } : {},
+        ...shouldSeedVisibleModels ? { visibleModels: nextVisibleModels } : {}
+      });
+    }
+    if (currentBaseRawModelId) {
+      const seeded = this.seedActiveModelSelection(
+        settingsBag,
+        encodeOpencodeModelId(currentBaseRawModelId),
+        currentThinkingLevel
+      );
+      changed = changed || seeded;
+    }
+    if (!changed && !discoveryChanged) {
+      return;
+    }
+    if (changed) {
+      await this.plugin.saveSettings();
+    }
+    this.refreshModelSelectors();
+  }
+  seedActiveModelSelection(settingsBag, modelSelection, thinkingLevel) {
+    let changed = false;
+    const savedProviderModel = ensureProviderProjectionMap(settingsBag, "savedProviderModel");
+    const savedModel = typeof savedProviderModel.opencode === "string" ? savedProviderModel.opencode : "";
+    if (!savedModel || savedModel === OPENCODE_SYNTHETIC_MODEL_ID) {
+      savedProviderModel.opencode = modelSelection;
+      changed = true;
+    }
+    if (thinkingLevel) {
+      const savedProviderEffort = ensureProviderProjectionMap(settingsBag, "savedProviderEffort");
+      if (typeof savedProviderEffort.opencode !== "string" || !savedProviderEffort.opencode) {
+        savedProviderEffort.opencode = thinkingLevel;
+        changed = true;
+      }
+    }
+    if (ProviderRegistry.resolveSettingsProviderId(settingsBag) !== this.providerId) {
+      return changed;
+    }
+    const activeModel = typeof settingsBag.model === "string" ? settingsBag.model : "";
+    if (!activeModel || activeModel === OPENCODE_SYNTHETIC_MODEL_ID) {
+      settingsBag.model = modelSelection;
+      changed = true;
+    }
+    if (thinkingLevel) {
+      const activeEffort = typeof settingsBag.effortLevel === "string" ? settingsBag.effortLevel : "";
+      if (!activeEffort) {
+        settingsBag.effortLevel = thinkingLevel;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+  async syncSessionModeState(params) {
+    var _a3;
+    const acpState = extractAcpSessionModeState(params);
+    const availableModes = normalizeOpencodeAvailableModes(acpState.availableModes);
+    const currentModeId = (_a3 = params.currentModeId) != null ? _a3 : acpState.currentModeId;
+    if (currentModeId) {
+      this.currentSessionModeId = currentModeId;
+      this.emitPermissionModeSync(currentModeId);
+    }
+    const settingsBag = this.plugin.settings;
+    const currentSettings = getOpencodeProviderSettings(settingsBag);
+    const shouldSeedSelectedMode = typeof currentModeId === "string" && !currentSettings.selectedMode && isManagedOpencodeModeId(currentModeId);
+    const discoveryChanged = availableModes.length > 0 && !sameModes(currentSettings.availableModes, availableModes) && updateOpencodeDiscoveryState(settingsBag, { availableModes });
+    if (!discoveryChanged && !shouldSeedSelectedMode) {
+      return;
+    }
+    if (shouldSeedSelectedMode && currentModeId) {
+      updateOpencodeProviderSettings(settingsBag, { selectedMode: currentModeId });
+      await this.plugin.saveSettings();
+    }
+    this.refreshModelSelectors();
+  }
+  refreshModelSelectors() {
+    for (const view of this.plugin.getAllViews()) {
+      view.refreshModelSelector();
+    }
+  }
+  emitPermissionModeSync(modeId) {
+    const permissionMode = resolvePermissionModeForManagedOpencodeMode(modeId);
+    if (!permissionMode || !this.permissionModeSyncCallback) {
+      return;
+    }
+    try {
+      this.permissionModeSyncCallback(permissionMode);
+    } catch (e2) {
+    }
+  }
+  async createSession(cwd, mcpServers = []) {
+    var _a3, _b2, _c, _d2;
+    if (!this.connection) {
+      return null;
+    }
+    try {
+      this.setSupportedCommands([]);
+      const response = await this.connection.newSession({
+        cwd,
+        mcpServers
+      });
+      this.currentSessionMcpKey = this.serializeMcpServers(mcpServers);
+      this.loadedSessionId = response.sessionId;
+      this.sessionId = response.sessionId;
+      this.sessionCwds.set(response.sessionId, cwd);
+      await this.syncSessionModelState({
+        configOptions: (_a3 = response.configOptions) != null ? _a3 : null,
+        models: (_b2 = response.models) != null ? _b2 : null
+      });
+      await this.syncSessionModeState({
+        configOptions: (_c = response.configOptions) != null ? _c : null,
+        modes: (_d2 = response.modes) != null ? _d2 : null
+      });
+      return response.sessionId;
+    } catch (e2) {
+      return null;
+    }
+  }
+  async loadSession(sessionId, cwd, mcpServers = []) {
+    var _a3, _b2, _c, _d2;
+    if (!this.connection) {
+      return false;
+    }
+    try {
+      this.setSupportedCommands([]);
+      const response = await this.connection.loadSession({
+        cwd,
+        mcpServers,
+        sessionId
+      });
+      this.sessionInvalidated = false;
+      this.currentSessionMcpKey = this.serializeMcpServers(mcpServers);
+      this.loadedSessionId = response.sessionId;
+      this.sessionId = response.sessionId;
+      this.sessionCwds.set(response.sessionId, cwd);
+      await this.syncSessionModelState({
+        configOptions: (_a3 = response.configOptions) != null ? _a3 : null,
+        models: (_b2 = response.models) != null ? _b2 : null
+      });
+      await this.syncSessionModeState({
+        configOptions: (_c = response.configOptions) != null ? _c : null,
+        modes: (_d2 = response.modes) != null ? _d2 : null
+      });
+      return true;
+    } catch (e2) {
+      return false;
+    }
+  }
+  async handleSessionNotification(notification) {
+    if (notification.sessionId !== this.sessionId) {
+      return;
+    }
+    const normalized = this.sessionUpdateNormalizer.normalize(notification.update);
+    if (normalized.type === "config_options") {
+      await this.syncSessionModelState({
+        configOptions: normalized.configOptions
+      });
+      await this.syncSessionModeState({
+        configOptions: normalized.configOptions
+      });
+      return;
+    }
+    if (normalized.type === "current_mode") {
+      await this.syncSessionModeState({
+        currentModeId: normalized.currentModeId
+      });
+      return;
+    }
+    if (normalized.type === "commands") {
+      this.setSupportedCommands(normalized.commands);
+      return;
+    }
+    if (!this.activeTurn || this.activeTurn.sessionId !== notification.sessionId) {
+      return;
+    }
+    switch (normalized.type) {
+      case "message_chunk": {
+        if (normalized.role === "assistant" && normalized.messageId) {
+          this.currentTurnMetadata.assistantMessageId = normalized.messageId;
+        }
+        if (normalized.role === "user" && normalized.messageId) {
+          this.currentTurnMetadata.userMessageId = normalized.messageId;
+        }
+        for (const chunk of normalized.streamChunks) {
+          this.activeTurn.queue.push(chunk);
+        }
+        return;
+      }
+      case "tool_call":
+      case "tool_call_update": {
+        const streamChunks = normalized.type === "tool_call" ? this.toolStreamAdapter.normalizeToolCall(normalized.toolCall, normalized.streamChunks) : this.toolStreamAdapter.normalizeToolCallUpdate(normalized.toolCallUpdate, normalized.streamChunks);
+        for (const chunk of streamChunks) {
+          this.activeTurn.queue.push(chunk);
+        }
+        return;
+      }
+      case "usage": {
+        this.contextUsage = normalized.usage;
+        const usage = buildAcpUsageInfo({
+          contextWindow: normalized.usage,
+          model: this.getActiveDisplayModel(),
+          promptUsage: this.promptUsage
+        });
+        if (usage) {
+          this.activeTurn.queue.push({
+            sessionId: notification.sessionId,
+            type: "usage",
+            usage
+          });
+        }
+        return;
+      }
+      default:
+        return;
+    }
+  }
+  async handlePermissionRequest(request) {
+    if (!this.approvalCallback) {
+      return { outcome: { outcome: "cancelled" } };
+    }
+    const input = normalizeApprovalInput(request.toolCall.rawInput);
+    const presentation = buildOpencodePermissionPresentation(request.toolCall.title, input, request.toolCall.locations);
+    const decision = await this.approvalCallback(
+      presentation.toolName,
+      input,
+      presentation.description,
+      {
+        ...presentation.blockedPath ? { blockedPath: presentation.blockedPath } : {},
+        ...presentation.decisionReason ? { decisionReason: presentation.decisionReason } : {},
+        decisionOptions: buildAcpApprovalDecisionOptions(request.options)
+      }
+    );
+    return mapApprovalDecision(decision, request.options);
+  }
+  setSupportedCommands(commands) {
+    this.supportedCommands = commands.map((command) => ({ ...command }));
+    const waiters = this.supportedCommandWaiters.splice(0);
+    for (const waiter of waiters) {
+      waiter(this.supportedCommands);
+    }
+  }
+  waitForSupportedCommands(timeoutMs = 250) {
+    if (this.supportedCommands.length > 0) {
+      return Promise.resolve([...this.supportedCommands]);
+    }
+    return new Promise((resolve9) => {
+      const waiter = (commands) => {
+        clearTimeout(timeoutId);
+        resolve9([...commands]);
+      };
+      const timeoutId = setTimeout(() => {
+        const index = this.supportedCommandWaiters.indexOf(waiter);
+        if (index >= 0) {
+          this.supportedCommandWaiters.splice(index, 1);
+        }
+        resolve9([...this.supportedCommands]);
+      }, timeoutMs);
+      this.supportedCommandWaiters.push(waiter);
+    });
+  }
+  async readTextFile(request) {
+    var _a3;
+    const resolvedPath = this.resolveSessionPath(request.sessionId, request.path);
+    const content = await fs24.readFile(resolvedPath, "utf-8");
+    if (request.line === void 0 && request.limit === void 0) {
+      return { content };
+    }
+    const lines = content.split(/\r?\n/);
+    const startIndex = Math.max(0, ((_a3 = request.line) != null ? _a3 : 1) - 1);
+    const endIndex = request.limit ? startIndex + Math.max(0, request.limit) : lines.length;
+    return {
+      content: lines.slice(startIndex, endIndex).join("\n")
+    };
+  }
+  async writeTextFile(request) {
+    const resolvedPath = this.resolveSessionPath(request.sessionId, request.path);
+    await fs24.mkdir(path22.dirname(resolvedPath), { recursive: true });
+    await fs24.writeFile(resolvedPath, request.content, "utf-8");
+    return {};
+  }
+  resolveSessionPath(sessionId, rawPath) {
+    var _a3, _b2;
+    if (path22.isAbsolute(rawPath)) {
+      return rawPath;
+    }
+    const cwd = (_b2 = (_a3 = this.sessionCwds.get(sessionId)) != null ? _a3 : getVaultPath(this.plugin.app)) != null ? _b2 : process.cwd();
+    return path22.resolve(cwd, rawPath);
+  }
+  formatRuntimeError(error48) {
+    var _a3;
+    const baseMessage = error48 instanceof Error ? error48.message : "OpenCode request failed";
+    const stderr = (_a3 = this.process) == null ? void 0 : _a3.getStderrSnapshot();
+    return stderr ? `${baseMessage}
+
+${stderr}` : baseMessage;
+  }
+  clearActiveSession() {
+    this.currentDatabasePath = null;
+    this.sessionId = null;
+    this.loadedSessionId = null;
+    this.currentSessionMcpKey = null;
+    this.currentSessionModelId = null;
+    this.currentSessionModeId = null;
+    this.setSupportedCommands([]);
+  }
+  getMcpManager() {
+    var _a3, _b2;
+    return (_b2 = (_a3 = maybeGetOpencodeWorkspaceServices()) == null ? void 0 : _a3.mcpManager) != null ? _b2 : null;
+  }
+  async resolveActiveMcpServers(turn, queryOptions) {
+    var _a3, _b2, _c;
+    const mcpManager = this.getMcpManager();
+    if (!mcpManager) {
+      return [];
+    }
+    await mcpManager.loadServers();
+    const combinedMentions = /* @__PURE__ */ new Set([
+      ...turn.mcpMentions,
+      ...(_a3 = queryOptions == null ? void 0 : queryOptions.mcpMentions) != null ? _a3 : /* @__PURE__ */ new Set(),
+      ...(_b2 = turn.request.enabledMcpServers) != null ? _b2 : /* @__PURE__ */ new Set(),
+      ...(_c = queryOptions == null ? void 0 : queryOptions.enabledMcpServers) != null ? _c : /* @__PURE__ */ new Set()
+    ]);
+    const activeServers = mcpManager.getActiveServers(combinedMentions);
+    return Object.entries(activeServers).map(([name, config2]) => acpMcpServerFromConfig(name, config2)).sort((left, right) => left.name.localeCompare(right.name));
+  }
+  async applySelectedMcpServers(sessionId, cwd, mcpServers) {
+    const nextKey = this.serializeMcpServers(mcpServers);
+    if (this.currentSessionMcpKey === nextKey) {
+      return;
+    }
+    const loaded = await this.loadSession(sessionId, cwd, mcpServers);
+    if (!loaded) {
+      throw new Error("Failed to refresh OpenCode MCP servers.");
+    }
+  }
+  serializeMcpServers(mcpServers) {
+    return JSON.stringify(mcpServers);
+  }
+};
+function acpMcpServerFromConfig(name, config2) {
+  var _a3, _b2;
+  if ("command" in config2 && typeof config2.command === "string") {
+    return {
+      args: (_a3 = config2.args) != null ? _a3 : [],
+      command: config2.command,
+      ...config2.env ? {
+        env: Object.entries(config2.env).map(([envName, value]) => ({
+          name: envName,
+          value
+        }))
+      } : {},
+      name,
+      type: "stdio"
+    };
+  }
+  const headers = config2.headers ? Object.entries(config2.headers).map(([headerName, value]) => ({
+    name: headerName,
+    value
+  })) : void 0;
+  return {
+    ...headers ? { headers } : {},
+    name,
+    type: config2.type === "sse" ? "sse" : "http",
+    url: (_b2 = config2.url) != null ? _b2 : ""
+  };
+}
+function normalizeApprovalInput(rawInput) {
+  if (rawInput && typeof rawInput === "object" && !Array.isArray(rawInput)) {
+    return rawInput;
+  }
+  if (rawInput === void 0) {
+    return {};
+  }
+  return { value: rawInput };
+}
+function buildOpencodePermissionPresentation(rawTitle, input, locations) {
+  const permissionId = normalizePermissionId(rawTitle);
+  const blockedPath = extractPermissionPath(input, locations);
+  switch (permissionId) {
+    case "bash":
+      return {
+        decisionReason: "Command execution permission required",
+        description: "OpenCode wants to run a shell command.",
+        toolName: "bash"
+      };
+    case "codesearch":
+      return {
+        description: "OpenCode wants to search indexed code outside the active buffer.",
+        toolName: "codesearch"
+      };
+    case "doom_loop": {
+      const repeatedTool = typeof input.tool === "string" ? input.tool.trim() : "";
+      return {
+        decisionReason: "OpenCode detected repeated identical tool calls",
+        description: repeatedTool ? `Allow another repeated \`${repeatedTool}\` call.` : "Allow another repeated tool call.",
+        toolName: "Doom Loop Guard"
+      };
+    }
+    case "edit":
+      return {
+        ...blockedPath ? { blockedPath } : {},
+        decisionReason: "File write permission required",
+        description: blockedPath ? "OpenCode wants to modify this file." : "OpenCode wants to apply file changes.",
+        toolName: "edit"
+      };
+    case "external_directory":
+      return {
+        ...blockedPath ? { blockedPath } : {},
+        decisionReason: "Path is outside the session working directory",
+        description: blockedPath ? "OpenCode wants to access a path outside the working directory." : "OpenCode wants to access files outside the working directory.",
+        toolName: "External Directory"
+      };
+    case "glob":
+      return {
+        description: "OpenCode wants to scan file paths with a glob pattern.",
+        toolName: "glob"
+      };
+    case "grep":
+      return {
+        description: "OpenCode wants to search file contents with a pattern.",
+        toolName: "grep"
+      };
+    case "lsp":
+      return {
+        description: "OpenCode wants to query language server data.",
+        toolName: "lsp"
+      };
+    case "plan_enter":
+      return {
+        description: "OpenCode wants to switch this session into planning mode.",
+        toolName: "Enter Plan Mode"
+      };
+    case "plan_exit":
+      return {
+        description: "OpenCode wants to leave planning mode and resume implementation.",
+        toolName: "Exit Plan Mode"
+      };
+    case "question":
+      return {
+        description: "OpenCode wants to ask you a direct question before continuing.",
+        toolName: "Ask Question"
+      };
+    case "read":
+      return {
+        ...blockedPath ? { blockedPath } : {},
+        description: blockedPath ? "OpenCode wants to read this path." : "OpenCode wants to read project files.",
+        toolName: "read"
+      };
+    case "skill":
+      return {
+        description: "OpenCode wants to load a skill into the current session.",
+        toolName: "skill"
+      };
+    case "todowrite":
+      return {
+        description: "OpenCode wants to update the shared task list.",
+        toolName: "todowrite"
+      };
+    case "webfetch":
+      return {
+        description: "OpenCode wants to fetch content from a URL.",
+        toolName: "webfetch"
+      };
+    case "websearch":
+      return {
+        description: "OpenCode wants to search the web.",
+        toolName: "websearch"
+      };
+    case "workflow_tool_approval": {
+      const summary = summarizeWorkflowTools(input);
+      return {
+        decisionReason: "Session-level workflow approval requested",
+        description: summary ? `Pre-approve workflow tools for this session: ${summary}.` : "Pre-approve workflow tools for this session.",
+        toolName: "Workflow Approval"
+      };
+    }
+    default:
+      return {
+        ...blockedPath ? { blockedPath } : {},
+        description: blockedPath ? `OpenCode wants permission to use ${formatPermissionLabel(permissionId)} on this path.` : `OpenCode wants permission to use ${formatPermissionLabel(permissionId)}.`,
+        toolName: formatPermissionLabel(permissionId)
+      };
+  }
+}
+function normalizePermissionId(value) {
+  return (value == null ? void 0 : value.trim().toLowerCase()) || "tool";
+}
+function extractPermissionPath(input, locations) {
+  var _a3;
+  const candidateKeys = ["filepath", "filePath", "path", "parentDir"];
+  for (const key of candidateKeys) {
+    const value = input[key];
+    if (typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
+  }
+  const locationPath = (_a3 = locations == null ? void 0 : locations.find((location) => location.path.trim())) == null ? void 0 : _a3.path;
+  return (locationPath == null ? void 0 : locationPath.trim()) || void 0;
+}
+function summarizeWorkflowTools(input) {
+  const tools = Array.isArray(input.tools) ? input.tools : [];
+  const names = tools.flatMap((tool) => {
+    if (!tool || typeof tool !== "object" || Array.isArray(tool)) {
+      return [];
+    }
+    const entry = tool;
+    const name = typeof entry.name === "string" ? entry.name.trim() : "";
+    if (!name) {
+      return [];
+    }
+    let title = "";
+    if (typeof entry.args === "string") {
+      try {
+        const parsedArgs = JSON.parse(entry.args);
+        title = typeof parsedArgs.title === "string" ? parsedArgs.title.trim() : typeof parsedArgs.name === "string" ? parsedArgs.name.trim() : "";
+      } catch (e2) {
+        title = "";
+      }
+    }
+    return [title ? `${name}: ${title}` : name];
+  });
+  if (names.length === 0) {
+    return "";
+  }
+  if (names.length <= 3) {
+    return names.join(", ");
+  }
+  return `${names.slice(0, 3).join(", ")} +${names.length - 3} more`;
+}
+function formatPermissionLabel(permissionId) {
+  return permissionId.split(/[_\s]+/).filter(Boolean).map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1)).join(" ");
+}
+function mapApprovalDecision(decision, options) {
+  if (decision === "allow") {
+    return selectPermissionOption(options, ["allow_once", "allow_always"]);
+  }
+  if (decision === "allow-always") {
+    return selectPermissionOption(options, ["allow_always", "allow_once"]);
+  }
+  if (decision === "deny") {
+    return selectPermissionOption(options, ["reject_once", "reject_always"]);
+  }
+  if (typeof decision === "object" && decision.type === "select-option") {
+    return {
+      outcome: {
+        optionId: decision.value,
+        outcome: "selected"
+      }
+    };
+  }
+  return { outcome: { outcome: "cancelled" } };
+}
+function buildAcpApprovalDecisionOptions(options) {
+  return options.map((option) => ({
+    ...option.kind === "allow_once" ? { decision: "allow" } : option.kind === "allow_always" ? { decision: "allow-always" } : {},
+    label: option.name,
+    value: option.optionId
+  }));
+}
+function selectPermissionOption(options, preferredKinds) {
+  for (const kind of preferredKinds) {
+    const option = options.find((entry) => entry.kind === kind);
+    if (option) {
+      return {
+        outcome: {
+          optionId: option.optionId,
+          outcome: "selected"
+        }
+      };
+    }
+  }
+  return { outcome: { outcome: "cancelled" } };
+}
+
+// src/providers/opencode/app/OpencodeRuntimeCommandLoader.ts
+var OPENCODE_METADATA_WARMUP_DB = ":memory:";
+var OpencodeRuntimeCommandLoader = class {
+  isAvailable(settings11) {
+    return getOpencodeProviderSettings(settings11).enabled;
+  }
+  async loadCommands(context) {
+    var _a3, _b2, _c;
+    const shouldWarmBlankSession = context.allowSessionCreation === true && !((_a3 = context.conversation) == null ? void 0 : _a3.sessionId);
+    const shouldWarmPreSessionConversation = !!context.conversation && !context.conversation.sessionId && context.conversation.messages.length > 0;
+    if (!context.runtime && !((_b2 = context.conversation) == null ? void 0 : _b2.sessionId) && !shouldWarmBlankSession && !shouldWarmPreSessionConversation) {
+      return [];
+    }
+    const canReuseRuntime = ((_c = context.runtime) == null ? void 0 : _c.providerId) === "opencode" && !shouldWarmPreSessionConversation;
+    const runtime = canReuseRuntime ? context.runtime : new OpencodeChatRuntime(context.plugin);
+    try {
+      if (context.conversation) {
+        runtime.syncConversationState(context.conversation, context.externalContextPaths);
+      } else if (shouldWarmBlankSession) {
+        runtime.syncConversationState({
+          providerState: { databasePath: OPENCODE_METADATA_WARMUP_DB },
+          sessionId: null
+        });
+      }
+      const ready = await runtime.ensureReady({
+        allowSessionCreation: shouldWarmBlankSession || shouldWarmPreSessionConversation
+      });
+      if (!ready) {
+        return [];
+      }
+      return await runtime.getSupportedCommands();
+    } finally {
+      if (runtime !== context.runtime) {
+        runtime.cleanup();
+      }
+    }
+  }
+};
+
+// src/providers/opencode/app/OpencodeWorkspaceServices.ts
+var opencodeTabWarmupPolicy = {
+  resolveMode() {
+    return "commands";
+  }
+};
+async function createOpencodeWorkspaceServices(plugin, vaultAdapter) {
+  const agentStorage = new OpencodeAgentStorage(vaultAdapter);
+  const agentMentionProvider = new OpencodeAgentMentionProvider(agentStorage);
+  await agentMentionProvider.loadAgents();
+  const mcpManager = new McpServerManager({
+    load: async () => loadManagedOpencodeMcpServers(
+      plugin.settings,
+      getVaultPath(plugin.app)
+    )
+  });
+  await mcpManager.loadServers();
+  return {
+    agentStorage,
+    agentMentionProvider,
+    commandCatalog: new OpencodeCommandCatalog(),
+    cliResolver: new OpencodeCliResolver(),
+    mcpManager,
+    mcpServerManager: mcpManager,
+    runtimeCommandLoader: new OpencodeRuntimeCommandLoader(),
+    settingsTabRenderer: opencodeSettingsTabRenderer,
+    tabWarmupPolicy: opencodeTabWarmupPolicy,
+    refreshAgentMentions: async () => {
+      await agentMentionProvider.loadAgents();
+    }
+  };
+}
+var opencodeWorkspaceRegistration = {
+  initialize: async ({ plugin, vaultAdapter }) => createOpencodeWorkspaceServices(plugin, vaultAdapter)
+};
+function maybeGetOpencodeWorkspaceServices() {
+  return ProviderWorkspaceRegistry.getServices("opencode");
+}
+
+// src/providers/opencode/runtime/OpencodeAuxQueryRunner.ts
+var fs25 = __toESM(require("node:fs/promises"));
+var path23 = __toESM(require("node:path"));
+init_path();
+
+// src/providers/opencode/ui/OpencodeChatUIConfig.ts
+var OPENCODE_MODELS = [
+  { value: OPENCODE_SYNTHETIC_MODEL_ID, label: "OpenCode", description: "ACP runtime" }
+];
 var DEFAULT_CONTEXT_WINDOW3 = 2e5;
-var DEFAULT_MODELS = [
-  { value: "openai/gpt-5.4", label: "OpenAI / GPT-5.4", description: "Balanced default" },
-  { value: "openai/gpt-5.4-mini", label: "OpenAI / GPT-5.4 Mini", description: "Fast" },
-  { value: "anthropic/claude-sonnet-4-5", label: "Anthropic / Claude Sonnet 4.5", description: "Reasoning" },
-  { value: "anthropic/claude-opus-4-1", label: "Anthropic / Claude Opus 4.1", description: "Deep reasoning" },
-  { value: "google/gemini-2.5-pro", label: "Google / Gemini 2.5 Pro", description: "Long context" }
-];
-var DEFAULT_MODEL_SET = new Set(DEFAULT_MODELS.map((model) => model.value));
-var VARIANTS = [
-  { value: "minimal", label: "Minimal" },
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-  { value: "max", label: "Max" }
-];
 var OPENCODE_PERMISSION_MODE_TOGGLE = {
   inactiveValue: "normal",
   inactiveLabel: "Safe",
   activeValue: "yolo",
-  activeLabel: "YOLO"
+  activeLabel: "YOLO",
+  planValue: "plan",
+  planLabel: "Plan"
 };
-var PROVIDER_GROUP_ORDER = [
-  "opencode",
-  "openai",
-  "anthropic",
-  "google",
-  "github-copilot",
-  "hdapi",
-  "SteveSub2API",
-  "sub2api",
-  "zhipuglm"
-];
-function getCustomModels(settings11) {
-  return getOpenCodeProviderSettings(settings11).customModels.split(/\r?\n/).map((entry) => entry.trim()).filter(Boolean);
-}
-function getDetectedModels(settings11) {
-  return getOpenCodeProviderSettings(settings11).detectedModels;
-}
-function getVisibleOpenCodeProviders(settings11) {
-  return getOpenCodeProviderSettings(settings11).visibleProviders;
-}
-function looksLikeOpenCodeModel(model) {
-  return model.includes("/");
-}
-function getProviderId(model) {
-  const slashIndex = model.indexOf("/");
-  return slashIndex >= 0 ? model.slice(0, slashIndex) : model;
-}
-function getProviderGroupLabel(providerId) {
-  const knownLabels = {
-    opencode: "OpenCode",
-    openai: "OpenAI",
-    anthropic: "Anthropic",
-    google: "Google",
-    "github-copilot": "GitHub Copilot",
-    hdapi: "HDAPI",
-    SteveSub2API: "SteveSub2API",
-    sub2api: "Sub2API",
-    zhipuglm: "ZhipuGLM"
-  };
-  if (knownLabels[providerId]) {
-    return knownLabels[providerId];
-  }
-  return providerId.split(/[-_]/).filter(Boolean).map((segment) => {
-    var _a3;
-    return ((_a3 = segment[0]) == null ? void 0 : _a3.toUpperCase()) + segment.slice(1);
-  }).join(" ");
-}
-function getProviderOrder(providerId) {
-  const index = PROVIDER_GROUP_ORDER.indexOf(providerId);
-  return index >= 0 ? index : PROVIDER_GROUP_ORDER.length;
-}
-function getSourceOrder(source) {
-  switch (source) {
-    case "env":
-      return 0;
-    case "custom":
-      return 1;
-    case "detected":
-      return 2;
-    case "fallback":
-      return 3;
-  }
-}
-function getOpenCodeProviderChoices(settings11) {
-  const envVars = getRuntimeEnvironmentVariables(settings11, "opencode");
-  const models = [
-    ...envVars.OPENCODE_MODEL ? [envVars.OPENCODE_MODEL] : [],
-    ...getCustomModels(settings11),
-    ...getDetectedModels(settings11),
-    ...typeof settings11.model === "string" && looksLikeOpenCodeModel(settings11.model) ? [settings11.model] : []
-  ];
-  const seen = /* @__PURE__ */ new Set();
-  return models.map((model) => getProviderId(model)).filter((providerId) => {
-    if (!providerId || seen.has(providerId)) {
-      return false;
-    }
-    seen.add(providerId);
-    return true;
-  }).sort((left, right) => {
-    const order = getProviderOrder(left) - getProviderOrder(right);
-    if (order !== 0) {
-      return order;
-    }
-    return getProviderGroupLabel(left).localeCompare(getProviderGroupLabel(right));
-  });
-}
-function getOpenCodeProviderCounts(settings11) {
-  const envVars = getRuntimeEnvironmentVariables(settings11, "opencode");
-  const models = [
-    ...envVars.OPENCODE_MODEL ? [envVars.OPENCODE_MODEL] : [],
-    ...getCustomModels(settings11),
-    ...getDetectedModels(settings11),
-    ...typeof settings11.model === "string" && looksLikeOpenCodeModel(settings11.model) ? [settings11.model] : []
-  ];
-  const uniqueModels = [...new Set(models.filter(Boolean))];
-  const counts = /* @__PURE__ */ new Map();
-  for (const model of uniqueModels) {
-    const providerId = getProviderId(model);
-    if (!providerId) {
-      continue;
-    }
-    counts.set(providerId, (counts.get(providerId) || 0) + 1);
-  }
-  return {
-    total: uniqueModels.length,
-    counts
-  };
-}
-var openCodeChatUIConfig = {
+var opencodeChatUIConfig = {
   getModelOptions(settings11) {
-    const envVars = getRuntimeEnvironmentVariables(settings11, "opencode");
-    const seen = /* @__PURE__ */ new Set();
-    const entries = [];
-    const push = (value, source, description) => {
-      if (!value || seen.has(value)) return;
-      seen.add(value);
-      entries.push({ value, source, description });
+    var _a3, _b2;
+    const opencodeSettings = getOpencodeProviderSettings(settings11);
+    const applyAlias = (rawId, option) => {
+      const alias = opencodeSettings.modelAliases[rawId];
+      return alias ? { ...option, label: alias } : option;
     };
-    if (envVars.OPENCODE_MODEL) {
-      push(envVars.OPENCODE_MODEL, "env", "Custom (env)");
-    }
-    for (const model of getCustomModels(settings11)) {
-      push(model, "custom", "Custom");
-    }
-    for (const model of getDetectedModels(settings11)) {
-      push(model, "detected", "Detected");
-    }
-    for (const model of DEFAULT_MODELS) {
-      if (!seen.has(model.value)) {
-        entries.push({
-          value: model.value,
-          description: model.description,
-          source: "fallback"
-        });
-        seen.add(model.value);
-      }
-    }
-    entries.sort((left, right) => {
-      const leftProvider = getProviderId(left.value);
-      const rightProvider = getProviderId(right.value);
-      const providerOrder = getProviderOrder(leftProvider) - getProviderOrder(rightProvider);
-      if (providerOrder !== 0) {
-        return providerOrder;
-      }
-      const providerCompare = leftProvider.localeCompare(rightProvider);
-      if (providerCompare !== 0) {
-        return providerCompare;
-      }
-      const sourceOrder = getSourceOrder(left.source) - getSourceOrder(right.source);
-      if (sourceOrder !== 0) {
-        return sourceOrder;
-      }
-      return left.value.localeCompare(right.value);
-    });
-    const visibleProviders = getVisibleOpenCodeProviders(settings11);
-    const filteredEntries = visibleProviders.length > 0 ? entries.filter((entry) => {
-      const providerId = getProviderId(entry.value);
-      return visibleProviders.includes(providerId) || entry.value === settings11.model;
-    }) : entries;
-    return filteredEntries.map((entry) => ({
-      value: entry.value,
-      label: entry.value,
-      description: entry.description,
-      group: getProviderGroupLabel(getProviderId(entry.value))
+    const discoveredModels = new Map(buildOpencodeBaseModels(opencodeSettings.discoveredModels).map((model) => {
+      var _a4;
+      return [
+        encodeOpencodeModelId(model.rawId),
+        applyAlias(model.rawId, {
+          description: (_a4 = model.description) != null ? _a4 : "ACP runtime",
+          label: model.label,
+          value: encodeOpencodeModelId(model.rawId)
+        })
+      ];
     }));
-  },
-  ownsModel(model, settings11) {
-    if (this.getModelOptions(settings11).some((option) => option.value === model)) {
-      return true;
+    const savedProviderModel = settings11.savedProviderModel && typeof settings11.savedProviderModel === "object" && !Array.isArray(settings11.savedProviderModel) ? settings11.savedProviderModel : null;
+    const seenValues = /* @__PURE__ */ new Set();
+    const options = [];
+    for (const rawModelId of opencodeSettings.visibleModels) {
+      const encodedModelId = encodeOpencodeModelId(rawModelId);
+      pushOption(
+        options,
+        seenValues,
+        encodedModelId,
+        (_a3 = discoveredModels.get(encodedModelId)) != null ? _a3 : applyAlias(rawModelId, {
+          description: "Configured model",
+          label: rawModelId,
+          value: encodedModelId
+        })
+      );
     }
-    return looksLikeOpenCodeModel(model);
+    const selectedModelValues = [
+      typeof settings11.model === "string" ? settings11.model : "",
+      typeof (savedProviderModel == null ? void 0 : savedProviderModel.opencode) === "string" ? savedProviderModel.opencode : ""
+    ];
+    for (const model of selectedModelValues) {
+      const rawModelId = decodeOpencodeModelId(model);
+      if (!model || !isOpencodeModelSelectionId(model) || model === OPENCODE_SYNTHETIC_MODEL_ID || !rawModelId) {
+        continue;
+      }
+      const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+      const baseModelId = encodeOpencodeModelId(baseRawId);
+      pushOption(
+        options,
+        seenValues,
+        baseModelId,
+        (_b2 = discoveredModels.get(baseModelId)) != null ? _b2 : applyAlias(baseRawId, {
+          description: "Selected in an existing session",
+          label: baseRawId,
+          value: baseModelId
+        })
+      );
+    }
+    return options.length > 0 ? options : [...OPENCODE_MODELS];
   },
-  isAdaptiveReasoningModel() {
+  ownsModel(model) {
+    return isOpencodeModelSelectionId(model);
+  },
+  isAdaptiveReasoningModel(_model, _settings) {
     return true;
   },
-  getReasoningOptions() {
-    return [...VARIANTS];
+  getReasoningOptions(model, settings11) {
+    const rawModelId = decodeOpencodeModelId(model);
+    if (!rawModelId) {
+      return [];
+    }
+    const opencodeSettings = getOpencodeProviderSettings(settings11);
+    const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+    const variants = getOpencodeModelVariants(baseRawId, opencodeSettings.discoveredModels);
+    if (variants.length === 0) {
+      return [];
+    }
+    return [
+      { value: OPENCODE_DEFAULT_THINKING_LEVEL, label: "Default" },
+      ...variants.map((variant) => ({
+        description: variant.description,
+        label: variant.label,
+        value: variant.value
+      }))
+    ];
   },
-  getDefaultReasoningValue() {
-    return "medium";
+  getDefaultReasoningValue(model, settings11) {
+    const rawModelId = decodeOpencodeModelId(model);
+    if (!rawModelId) {
+      return OPENCODE_DEFAULT_THINKING_LEVEL;
+    }
+    const opencodeSettings = getOpencodeProviderSettings(settings11);
+    const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+    return getDefaultThinkingLevelForModel(baseRawId, settings11);
   },
-  getContextWindowSize() {
-    return DEFAULT_CONTEXT_WINDOW3;
+  getContextWindowSize(model, customLimits) {
+    var _a3;
+    return (_a3 = customLimits == null ? void 0 : customLimits[model]) != null ? _a3 : DEFAULT_CONTEXT_WINDOW3;
   },
   isDefaultModel(model) {
-    return DEFAULT_MODEL_SET.has(model);
+    return isOpencodeModelSelectionId(model);
   },
-  applyModelDefaults() {
-  },
-  normalizeModelVariant(model) {
-    return model;
-  },
-  getCustomModelIds(envVars) {
-    const ids = /* @__PURE__ */ new Set();
-    if (envVars.OPENCODE_MODEL && !DEFAULT_MODEL_SET.has(envVars.OPENCODE_MODEL)) {
-      ids.add(envVars.OPENCODE_MODEL);
+  applyModelDefaults(model, settings11) {
+    if (!settings11 || typeof settings11 !== "object" || Array.isArray(settings11)) {
+      return;
     }
-    return ids;
+    const settingsBag = settings11;
+    const rawModelId = decodeOpencodeModelId(model);
+    if (!rawModelId) {
+      settingsBag.effortLevel = OPENCODE_DEFAULT_THINKING_LEVEL;
+      return;
+    }
+    const opencodeSettings = getOpencodeProviderSettings(settingsBag);
+    const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+    settingsBag.model = encodeOpencodeModelId(baseRawId);
+    settingsBag.effortLevel = getDefaultThinkingLevelForModel(baseRawId, settingsBag);
+  },
+  applyReasoningSelection(model, value, settings11) {
+    if (!settings11 || typeof settings11 !== "object" || Array.isArray(settings11)) {
+      return;
+    }
+    const settingsBag = settings11;
+    const rawModelId = decodeOpencodeModelId(model);
+    if (!rawModelId) {
+      return;
+    }
+    const opencodeSettings = getOpencodeProviderSettings(settingsBag);
+    const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+    const supportedValues = new Set(
+      getOpencodeModelVariants(baseRawId, opencodeSettings.discoveredModels).map((variant) => variant.value)
+    );
+    const nextPreferredThinkingByModel = {
+      ...opencodeSettings.preferredThinkingByModel
+    };
+    if (!value || value === OPENCODE_DEFAULT_THINKING_LEVEL || !supportedValues.has(value)) {
+      delete nextPreferredThinkingByModel[baseRawId];
+    } else {
+      nextPreferredThinkingByModel[baseRawId] = value;
+    }
+    updateOpencodeProviderSettings(settingsBag, {
+      preferredThinkingByModel: nextPreferredThinkingByModel
+    });
+  },
+  normalizeModelVariant(model, settings11) {
+    const rawModelId = decodeOpencodeModelId(model);
+    if (!rawModelId) {
+      return model;
+    }
+    const opencodeSettings = getOpencodeProviderSettings(settings11);
+    const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+    return encodeOpencodeModelId(baseRawId);
+  },
+  getCustomModelIds() {
+    return /* @__PURE__ */ new Set();
+  },
+  getModeSelector() {
+    return null;
   },
   getPermissionModeToggle() {
     return OPENCODE_PERMISSION_MODE_TOGGLE;
   },
-  getProviderIcon() {
-    return OPENCODE_ICON;
-  }
-};
-
-// src/providers/opencode/runtime/OpenCodeCliBridge.ts
-var OpenCodeCliBridge = class {
-  constructor(plugin, providerId = "opencode") {
-    this.plugin = plugin;
-    this.providerId = providerId;
-    this.process = null;
-    this.canceled = false;
-  }
-  async run(request, callbacks = {}) {
-    var _a3, _b2, _c, _d2;
-    const resolvedCliPath = this.plugin.getResolvedProviderCliPath(this.providerId);
-    if (!resolvedCliPath) {
-      throw new Error("OpenCode CLI not found. Set the CLI executable in the OpenCode provider settings.");
+  resolvePermissionMode(settings11) {
+    const selectedMode = getOpencodeProviderSettings(settings11).selectedMode;
+    return resolvePermissionModeForManagedOpencodeMode(selectedMode);
+  },
+  applyPermissionMode(value, settings11) {
+    if (!settings11 || typeof settings11 !== "object" || Array.isArray(settings11)) {
+      return;
     }
-    const customEnv = parseEnvironmentVariables(this.plugin.getActiveEnvironmentVariables(this.providerId));
-    const enhancedPath = getEnhancedPath(customEnv.PATH, resolvedCliPath);
-    const missingNodeError = getMissingNodeError(resolvedCliPath, enhancedPath);
-    if (missingNodeError) {
-      throw new Error(missingNodeError.replace("Claude Code CLI", "OpenCode CLI"));
-    }
-    const commandArgs = this.buildCommandArgs(request);
-    const env = buildOpenCodeProcessEnv(customEnv, enhancedPath);
-    const spawnOptions = {
-      cwd: (_b2 = (_a3 = request.cwd) != null ? _a3 : getVaultPath(this.plugin.app)) != null ? _b2 : process.cwd(),
-      env,
-      stdio: ["ignore", "pipe", "pipe"]
-    };
-    let command = resolvedCliPath;
-    let args = commandArgs;
-    if (cliPathRequiresNode(resolvedCliPath)) {
-      const nodePath2 = findNodeExecutable(enhancedPath);
-      if (!nodePath2) {
-        throw new Error("OpenCode CLI requires Node.js, but Node was not found on PATH.");
-      }
-      command = nodePath2;
-      args = [resolvedCliPath, ...commandArgs];
-    }
-    this.canceled = false;
-    const child = (0, import_child_process8.spawn)(command, args, spawnOptions);
-    this.process = child;
-    let stdoutBuffer = "";
-    let stderrBuffer = "";
-    let sessionId = (_c = request.sessionId) != null ? _c : null;
-    let accumulatedText = "";
-    let latestError = null;
-    const providerSettings = ProviderSettingsCoordinator.getProviderSettingsSnapshot(
-      this.plugin.settings,
-      this.providerId
-    );
-    const resolvedModel = (_d2 = request.model) != null ? _d2 : providerSettings.model;
-    const handleEvent = (event) => {
-      var _a4, _b3, _c2, _d3, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o, _p2, _q, _r, _s, _t, _u;
-      if (typeof event.sessionID === "string" && event.sessionID.trim()) {
-        sessionId = event.sessionID;
-        (_a4 = callbacks.onSessionId) == null ? void 0 : _a4.call(callbacks, event.sessionID);
-      }
-      if (event.type === "text") {
-        const text = (_c2 = (_b3 = event.part) == null ? void 0 : _b3.text) != null ? _c2 : "";
-        if (text) {
-          accumulatedText += text;
-          (_d3 = callbacks.onText) == null ? void 0 : _d3.call(callbacks, text);
-        }
-        return;
-      }
-      if (event.type === "reasoning") {
-        const text = (_f = (_e = event.part) == null ? void 0 : _e.text) != null ? _f : "";
-        if (text) {
-          (_g = callbacks.onThinking) == null ? void 0 : _g.call(callbacks, text);
-        }
-        return;
-      }
-      if (event.type === "tool_use" && ((_h = event.part) == null ? void 0 : _h.tool) && event.part.state) {
-        (_n = callbacks.onTool) == null ? void 0 : _n.call(callbacks, {
-          id: (_j2 = (_i = event.part.callID) != null ? _i : event.part.id) != null ? _j2 : `tool-${Date.now()}`,
-          name: event.part.tool,
-          input: (_k = event.part.state.input) != null ? _k : {},
-          output: event.part.state.status === "completed" ? (_l = event.part.state.output) != null ? _l : "" : (_m = event.part.state.error) != null ? _m : "Tool failed",
-          isError: event.part.state.status === "error"
-        });
-        return;
-      }
-      if (event.type === "step_finish" && ((_o = event.part) == null ? void 0 : _o.tokens)) {
-        const tokens = event.part.tokens;
-        const cacheRead = (_q = (_p2 = tokens.cache) == null ? void 0 : _p2.read) != null ? _q : 0;
-        const cacheWrite = (_s = (_r = tokens.cache) == null ? void 0 : _r.write) != null ? _s : 0;
-        const contextTokens = tokens.input + cacheRead + cacheWrite;
-        const contextWindow = openCodeChatUIConfig.getContextWindowSize(
-          resolvedModel != null ? resolvedModel : "",
-          (_t = this.plugin.settings.customContextLimits) != null ? _t : {}
-        );
-        (_u = callbacks.onUsage) == null ? void 0 : _u.call(callbacks, {
-          model: resolvedModel,
-          inputTokens: tokens.input,
-          cacheReadInputTokens: cacheRead,
-          cacheCreationInputTokens: cacheWrite,
-          contextWindow,
-          contextTokens,
-          contextWindowIsAuthoritative: false,
-          percentage: contextWindow > 0 ? Math.min(100, contextTokens / contextWindow * 100) : 0
-        });
-        return;
-      }
-      if (event.type === "error") {
-        latestError = extractErrorMessage(event);
-      }
-    };
-    const recoverTextFromExport = async () => {
-      if (!sessionId) {
-        return "";
-      }
-      const exportArgs = cliPathRequiresNode(resolvedCliPath) ? [resolvedCliPath, "export", sessionId] : ["export", sessionId];
-      return await new Promise((resolve6) => {
-        const exportChild = (0, import_child_process8.spawn)(command, exportArgs, {
-          cwd: spawnOptions.cwd,
-          env,
-          stdio: ["ignore", "pipe", "pipe"]
-        });
-        let exportStdout = "";
-        exportChild.stdout.on("data", (chunk) => {
-          exportStdout += chunk.toString();
-        });
-        exportChild.once("error", () => resolve6(""));
-        exportChild.once("close", (exportCode) => {
-          if (exportCode !== 0) {
-            resolve6("");
-            return;
-          }
-          try {
-            const jsonStart = exportStdout.indexOf("{");
-            if (jsonStart === -1) {
-              resolve6("");
-              return;
-            }
-            const exported = JSON.parse(exportStdout.slice(jsonStart));
-            const messages = Array.isArray(exported == null ? void 0 : exported.messages) ? exported.messages : [];
-            for (let index = messages.length - 1; index >= 0; index -= 1) {
-              const message = messages[index];
-              if (((message == null ? void 0 : message.info) == null ? void 0 : message.info.role) !== "assistant") {
-                continue;
-              }
-              const parts = Array.isArray(message == null ? void 0 : message.parts) ? message.parts : [];
-              const recoveredText = parts.filter((part) => (part == null ? void 0 : part.type) === "text" && typeof (part == null ? void 0 : part.text) === "string").map((part) => part.text).join("");
-              if (recoveredText.trim()) {
-                resolve6(recoveredText);
-                return;
-              }
-            }
-          } catch (e2) {
-          }
-          resolve6("");
-        });
-      });
-    };
-    const flushLine = (line) => {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith("{")) {
-        return;
-      }
-      try {
-        handleEvent(JSON.parse(trimmed));
-      } catch (e2) {
-      }
-    };
-    return await new Promise((resolve5, reject) => {
-      child.stdout.on("data", (chunk) => {
-        var _a4;
-        stdoutBuffer += chunk.toString();
-        const lines = stdoutBuffer.split(/\r?\n/);
-        stdoutBuffer = (_a4 = lines.pop()) != null ? _a4 : "";
-        for (const line of lines) {
-          flushLine(line);
-        }
-      });
-      child.stderr.on("data", (chunk) => {
-        stderrBuffer += chunk.toString();
-      });
-      child.once("error", (error48) => {
-        this.process = null;
-        reject(error48);
-      });
-      child.once("close", async (code) => {
-        this.process = null;
-        if (stdoutBuffer.trim()) {
-          flushLine(stdoutBuffer);
-        }
-        if (this.canceled) {
-          resolve5({ sessionId, text: accumulatedText });
-          return;
-        }
-        if (code === 0 && !latestError) {
-          if (!accumulatedText.trim() && sessionId) {
-            const recoveredText = await recoverTextFromExport();
-            if (recoveredText) {
-              accumulatedText = recoveredText;
-              var _a4;
-              (_a4 = callbacks.onText) == null ? void 0 : _a4.call(callbacks, recoveredText);
-            }
-          }
-          resolve5({ sessionId, text: accumulatedText });
-          return;
-        }
-        const stderr = stderrBuffer.trim();
-        reject(new Error(latestError != null ? latestError : stderr || `OpenCode exited with code ${code != null ? code : "unknown"}.`));
-      });
+    const settingsBag = settings11;
+    settingsBag.permissionMode = value;
+    updateOpencodeProviderSettings(settingsBag, {
+      selectedMode: resolveOpencodeModeForPermissionMode(
+        value,
+        getOpencodeProviderSettings(settingsBag).availableModes
+      )
     });
+  },
+  getProviderIcon() {
+    return OPENCODE_PROVIDER_ICON;
   }
-  cancel() {
-    this.canceled = true;
-    if (this.process) {
-      this.process.kill("SIGTERM");
-      this.process = null;
+};
+function getDefaultThinkingLevelForModel(baseRawId, settings11) {
+  const opencodeSettings = getOpencodeProviderSettings(settings11);
+  const preferred = opencodeSettings.preferredThinkingByModel[baseRawId];
+  const supportedValues = new Set(
+    getOpencodeModelVariants(baseRawId, opencodeSettings.discoveredModels).map((variant) => variant.value)
+  );
+  if (preferred && supportedValues.has(preferred)) {
+    return preferred;
+  }
+  return OPENCODE_DEFAULT_THINKING_LEVEL;
+}
+function pushOption(target, seenValues, value, option) {
+  if (seenValues.has(value)) {
+    return;
+  }
+  seenValues.add(value);
+  target.push(option);
+}
+
+// src/providers/opencode/runtime/OpencodeAuxQueryRunner.ts
+var OPENCODE_AUX_AGENT_IDS = {
+  passive: "claudian-aux-passive",
+  readonly: "claudian-aux-readonly"
+};
+var OPENCODE_AUX_READ_PERMISSION = Object.freeze({
+  "*": "allow",
+  "*.env": "deny",
+  "*.env.*": "deny",
+  "*.env.example": "allow"
+});
+var OpencodeAuxQueryRunner = class {
+  constructor(plugin, options) {
+    this.plugin = plugin;
+    this.options = options;
+    this.availableModelIds = /* @__PURE__ */ new Set();
+    this.connection = null;
+    this.currentModelId = null;
+    this.currentLaunchKey = null;
+    this.process = null;
+    this.sessionCwds = /* @__PURE__ */ new Map();
+    this.sessionId = null;
+    this.sessionUpdateNormalizer = new AcpSessionUpdateNormalizer();
+    this.transport = null;
+  }
+  async query(config2, prompt) {
+    var _a3, _b2, _c, _d2, _e, _f;
+    const cwd = (_a3 = getVaultPath(this.plugin.app)) != null ? _a3 : process.cwd();
+    await this.ensureReady(cwd, config2.systemPrompt);
+    if (!this.connection) {
+      throw new Error("OpenCode runtime is not ready.");
+    }
+    if (!this.sessionId) {
+      const sessionId2 = await this.createSession(cwd);
+      if (!sessionId2) {
+        throw new Error("Failed to create an OpenCode session.");
+      }
+    }
+    const sessionId = this.sessionId;
+    const selectedModel = this.resolveSelectedRawModel(config2.model);
+    const nextModel = this.resolveApplicableModel(selectedModel);
+    if (nextModel) {
+      const response = await this.connection.setConfigOption({
+        configId: "model",
+        sessionId,
+        type: "select",
+        value: nextModel
+      });
+      this.syncSessionModelState({
+        configOptions: response.configOptions
+      });
+    }
+    this.sessionUpdateNormalizer.reset();
+    let accumulatedText = "";
+    const removeListener = this.connection.onSessionNotification((notification) => {
+      var _a4;
+      if (notification.sessionId !== sessionId) {
+        return;
+      }
+      const normalized = this.sessionUpdateNormalizer.normalize(notification.update);
+      if (normalized.type !== "message_chunk" || normalized.role !== "assistant") {
+        return;
+      }
+      for (const chunk of normalized.streamChunks) {
+        if (chunk.type !== "text") {
+          continue;
+        }
+        accumulatedText += chunk.content;
+        (_a4 = config2.onTextChunk) == null ? void 0 : _a4.call(config2, accumulatedText);
+      }
+    });
+    const abortHandler = () => {
+      if (this.connection && this.sessionId) {
+        this.connection.cancel({ sessionId: this.sessionId });
+      }
+    };
+    (_b2 = config2.abortController) == null ? void 0 : _b2.signal.addEventListener("abort", abortHandler, { once: true });
+    try {
+      if ((_c = config2.abortController) == null ? void 0 : _c.signal.aborted) {
+        throw new Error("Cancelled");
+      }
+      await this.connection.prompt({
+        prompt: [{ type: "text", text: prompt }],
+        sessionId
+      });
+      if ((_d2 = config2.abortController) == null ? void 0 : _d2.signal.aborted) {
+        throw new Error("Cancelled");
+      }
+      return accumulatedText;
+    } catch (error48) {
+      const message = error48 instanceof Error ? error48.message : "OpenCode request failed";
+      const stderr = (_e = this.process) == null ? void 0 : _e.getStderrSnapshot();
+      throw new Error(
+        stderr ? `${message}
+
+${stderr}` : message,
+        error48 instanceof Error ? { cause: error48 } : void 0
+      );
+    } finally {
+      (_f = config2.abortController) == null ? void 0 : _f.signal.removeEventListener("abort", abortHandler);
+      removeListener();
     }
   }
-  buildCommandArgs(request) {
+  reset() {
     var _a3, _b2;
-    const cwd = (_b2 = (_a3 = request.cwd) != null ? _a3 : getVaultPath(this.plugin.app)) != null ? _b2 : process.cwd();
-    const commandPrompt = parseOpenCodeSlashCommand(request.prompt);
-    const args = ["run", "--format", "json", "--thinking", "--dir", cwd];
-    if (request.sessionId) {
-      args.push("--session", request.sessionId);
-    }
-    if (request.model) {
-      args.push("--model", request.model);
-    }
-    if (request.variant) {
-      args.push("--variant", request.variant);
-    }
-    if (request.agent) {
-      args.push("--agent", request.agent);
-    }
-    if (request.allowDangerousPermissions) {
-      args.push("--dangerously-skip-permissions");
-    }
-    if (commandPrompt) {
-      args.push("--command", commandPrompt.command);
-      if (commandPrompt.args) {
-        args.push(commandPrompt.args);
-      }
-    } else {
-      args.push(request.prompt);
-    }
-    return args;
-  }
-};
-function buildOpenCodeProcessEnv(customEnv, enhancedPath) {
-  const home = customEnv.HOME || process.env.HOME || process.env.USERPROFILE || "";
-  const xdgConfigHome = customEnv.XDG_CONFIG_HOME || process.env.XDG_CONFIG_HOME || `${home}/.config`;
-  const xdgCacheHome = customEnv.XDG_CACHE_HOME || process.env.XDG_CACHE_HOME || `${home}/.cache`;
-  const xdgDataHome = customEnv.XDG_DATA_HOME || process.env.XDG_DATA_HOME || `${home}/.local/share`;
-  const xdgStateHome = customEnv.XDG_STATE_HOME || process.env.XDG_STATE_HOME || `${home}/.local/state`;
-  return {
-    ...process.env,
-    ...customEnv,
-    HOME: home || process.env.HOME,
-    SHELL: customEnv.SHELL || process.env.SHELL || "/bin/zsh",
-    XDG_CONFIG_HOME: xdgConfigHome,
-    XDG_CACHE_HOME: xdgCacheHome,
-    XDG_DATA_HOME: xdgDataHome,
-    XDG_STATE_HOME: xdgStateHome,
-    OPENCODE_CONFIG_DIR: customEnv.OPENCODE_CONFIG_DIR || process.env.OPENCODE_CONFIG_DIR || `${xdgConfigHome}/opencode`,
-    PATH: mergeOpenCodePathSegments(
-      enhancedPath,
-      `${home}/.local/bin`,
-      `${home}/.bun/bin`,
-      `${home}/.npm-global/bin`,
-      `${home}/.cargo/bin`,
-      `${xdgCacheHome}/opencode/node_modules/.bin`,
-      `${xdgCacheHome}/opencode/packages/node_modules/.bin`,
-      `${xdgCacheHome}/oh-my-opencode/bin`,
-      `${xdgDataHome}/opencode/bin`,
-      `${xdgDataHome}/opencode/bin/node_modules/.bin`
-    )
-  };
-}
-function mergeOpenCodePathSegments() {
-  const delimiter = process.platform === "win32" ? ";" : ":";
-  const seen = /* @__PURE__ */ new Set();
-  const merged = [];
-  for (const value of arguments) {
-    const text = typeof value === "string" ? value : "";
-    for (const segment of text.split(delimiter)) {
-      const normalized = segment.trim();
-      if (!normalized) {
-        continue;
-      }
-      const expanded = expandHomePath(normalized);
-      if (seen.has(expanded)) {
-        continue;
-      }
-      seen.add(expanded);
-      merged.push(expanded);
-    }
-  }
-  return merged.join(delimiter);
-}
-function parseOpenCodeSlashCommand(prompt) {
-  const trimmed = typeof prompt === "string" ? prompt.trim() : "";
-  const match = trimmed.match(/^\/([A-Za-z0-9][A-Za-z0-9._:/-]*)(?:\s+([\s\S]*))?$/);
-  if (!match) {
-    return null;
-  }
-  return {
-    command: match[1],
-    args: match[2] ? match[2].trim() : ""
-  };
-}
-function isOpenCodeRawCommandPrompt(prompt) {
-  const trimmed = typeof prompt === "string" ? prompt.trim() : "";
-  return /^\/[A-Za-z0-9][A-Za-z0-9._:/-]*/.test(trimmed) || /^(ultrawork|ulw)\b/i.test(trimmed);
-}
-function extractErrorMessage(event) {
-  var _a3, _b2, _c;
-  if (typeof ((_b2 = (_a3 = event.error) == null ? void 0 : _a3.data) == null ? void 0 : _b2.message) === "string" && event.error.data.message.trim()) {
-    return event.error.data.message.trim();
-  }
-  if (typeof ((_c = event.error) == null ? void 0 : _c.message) === "string" && event.error.message.trim()) {
-    return event.error.message.trim();
-  }
-  return "OpenCode returned an unknown error.";
-}
-
-// src/providers/opencode/auxiliary/OpenCodeInlineEditService.ts
-var OpenCodeInlineEditService = class {
-  constructor(plugin) {
-    this.plugin = plugin;
+    this.availableModelIds.clear();
     this.sessionId = null;
-    this.bridge = new OpenCodeCliBridge(plugin);
-  }
-  resetConversation() {
-    this.sessionId = null;
-  }
-  async editText(request) {
-    this.resetConversation();
-    const prompt = [
-      getInlineEditSystemPrompt(),
-      "",
-      buildInlineEditPrompt(request)
-    ].join("\n");
-    return this.send(prompt);
-  }
-  async continueConversation(message, contextFiles) {
-    if (!this.sessionId) {
-      return { success: false, error: "No active conversation to continue" };
+    this.sessionCwds.clear();
+    this.currentModelId = null;
+    this.currentLaunchKey = null;
+    (_a3 = this.connection) == null ? void 0 : _a3.dispose();
+    this.connection = null;
+    (_b2 = this.transport) == null ? void 0 : _b2.dispose();
+    this.transport = null;
+    if (this.process) {
+      void this.process.shutdown().catch(() => {
+      });
     }
-    const prompt = contextFiles && contextFiles.length > 0 ? appendContextFiles(message, contextFiles) : message;
-    return this.send(prompt);
+    this.process = null;
+    this.sessionUpdateNormalizer.reset();
   }
-  cancel() {
-    this.bridge.cancel();
+  async ensureReady(cwd, systemPrompt) {
+    const resolvedCliPath = this.plugin.getResolvedProviderCliPath("opencode");
+    if (!resolvedCliPath) {
+      throw new Error("OpenCode CLI not found");
+    }
+    const settings11 = this.plugin.settings;
+    const runtimeEnv = buildOpencodeRuntimeEnv(settings11, resolvedCliPath);
+    const auxAgentId = OPENCODE_AUX_AGENT_IDS[this.options.agentProfile];
+    const artifacts = await prepareOpencodeLaunchArtifacts({
+      artifactsSubdir: `opencode/aux/${this.options.artifactPurpose}`,
+      defaultAgentId: auxAgentId,
+      managedAgents: [buildOpencodeAuxAgentConfig(this.options.agentProfile)],
+      runtimeEnv,
+      systemPromptKey: systemPrompt,
+      systemPromptText: systemPrompt,
+      userName: typeof settings11.userName === "string" ? settings11.userName : void 0,
+      workspaceRoot: cwd
+    });
+    const nextLaunchKey = JSON.stringify({
+      artifactKey: artifacts.launchKey,
+      command: resolvedCliPath,
+      configPath: artifacts.configPath,
+      envText: getRuntimeEnvironmentText(settings11, "opencode")
+    });
+    const shouldRestart = !this.process || !this.transport || !this.connection || !this.process.isAlive() || this.currentLaunchKey !== nextLaunchKey;
+    if (!shouldRestart) {
+      return;
+    }
+    this.reset();
+    await this.startProcess({
+      command: resolvedCliPath,
+      configPath: artifacts.configPath,
+      configContent: artifacts.configContent,
+      cwd,
+      runtimeEnv
+    });
+    this.currentLaunchKey = nextLaunchKey;
   }
-  async send(prompt) {
+  async createSession(cwd) {
+    var _a3, _b2;
+    if (!this.connection) {
+      return null;
+    }
     try {
-      const response = await this.bridge.run({
-        prompt,
-        sessionId: this.sessionId,
-        cwd: null
-      }, {
-        onSessionId: (sessionId) => {
-          this.sessionId = sessionId;
-        }
+      const response = await this.connection.newSession({
+        cwd,
+        mcpServers: []
+      });
+      this.syncSessionModelState({
+        configOptions: (_a3 = response.configOptions) != null ? _a3 : null,
+        models: (_b2 = response.models) != null ? _b2 : null
+      });
+      await this.connection.setConfigOption({
+        configId: "mode",
+        sessionId: response.sessionId,
+        type: "select",
+        value: OPENCODE_AUX_AGENT_IDS[this.options.agentProfile]
       });
       this.sessionId = response.sessionId;
-      return parseInlineEditResponse(response.text);
-    } catch (error48) {
-      const message = error48 instanceof Error ? error48.message : "Unknown error";
-      return { success: false, error: message };
+      this.sessionCwds.set(response.sessionId, cwd);
+      return response.sessionId;
+    } catch (e2) {
+      return null;
     }
+  }
+  async startProcess(params) {
+    var _a3, _b2;
+    const processEnv = {
+      ...process.env,
+      ...params.runtimeEnv,
+      OPENCODE_CONFIG: params.configPath,
+      OPENCODE_CONFIG_CONTENT: params.configContent,
+      PATH: params.runtimeEnv.PATH
+    };
+    this.process = new AcpSubprocess({
+      args: ["acp", `--cwd=${params.cwd}`],
+      command: params.command,
+      cwd: params.cwd,
+      env: processEnv
+    });
+    this.process.start();
+    this.transport = new AcpJsonRpcTransport({
+      input: this.process.stdout,
+      onClose: (listener) => this.process.onClose(listener),
+      output: this.process.stdin
+    });
+    this.connection = new AcpClientConnection({
+      clientInfo: {
+        name: "claudian-aux",
+        version: (_b2 = (_a3 = this.plugin.manifest) == null ? void 0 : _a3.version) != null ? _b2 : "0.0.0"
+      },
+      delegate: {
+        fileSystem: this.options.allowReadTextFile ? {
+          readTextFile: (request) => this.readTextFile(request)
+        } : void 0,
+        requestPermission: (request) => this.handlePermissionRequest(request)
+      },
+      transport: this.transport
+    });
+    this.transport.start();
+    await this.connection.initialize();
+  }
+  async readTextFile(request) {
+    var _a3;
+    const resolvedPath = this.resolveSessionPath(request.sessionId, request.path);
+    const content = await fs25.readFile(resolvedPath, "utf-8");
+    if (request.line === void 0 && request.limit === void 0) {
+      return { content };
+    }
+    const lines = content.split(/\r?\n/);
+    const startIndex = Math.max(0, ((_a3 = request.line) != null ? _a3 : 1) - 1);
+    const endIndex = request.limit ? startIndex + Math.max(0, request.limit) : lines.length;
+    return {
+      content: lines.slice(startIndex, endIndex).join("\n")
+    };
+  }
+  async handlePermissionRequest(request) {
+    return selectPermissionOption2(request.options, ["reject_once", "reject_always"]);
+  }
+  resolveSelectedRawModel(explicitModel) {
+    var _a3, _b2;
+    const projectedSettings = ProviderSettingsCoordinator.getProviderSettingsSnapshot(
+      this.plugin.settings,
+      "opencode"
+    );
+    if (explicitModel) {
+      const trimmed = explicitModel.trim();
+      if (!trimmed) {
+        return void 0;
+      }
+      return opencodeChatUIConfig.ownsModel(trimmed, projectedSettings) ? (_a3 = decodeOpencodeModelId(trimmed)) != null ? _a3 : void 0 : trimmed;
+    }
+    const selectedModel = typeof projectedSettings.model === "string" ? projectedSettings.model : "";
+    return opencodeChatUIConfig.ownsModel(selectedModel, projectedSettings) ? (_b2 = decodeOpencodeModelId(selectedModel)) != null ? _b2 : void 0 : void 0;
+  }
+  resolveApplicableModel(selectedModel) {
+    if (!selectedModel) {
+      return null;
+    }
+    if (selectedModel === this.currentModelId) {
+      return null;
+    }
+    if (this.availableModelIds.size === 0) {
+      return selectedModel;
+    }
+    return this.availableModelIds.has(selectedModel) ? selectedModel : null;
+  }
+  syncSessionModelState(params) {
+    const state = extractAcpSessionModelState(params);
+    this.currentModelId = state.currentModelId;
+    this.availableModelIds = new Set(state.availableModels.map((model) => model.id));
+  }
+  resolveSessionPath(sessionId, rawPath) {
+    var _a3, _b2;
+    const cwd = (_b2 = (_a3 = this.sessionCwds.get(sessionId)) != null ? _a3 : getVaultPath(this.plugin.app)) != null ? _b2 : process.cwd();
+    const resolvedPath = path23.isAbsolute(rawPath) ? path23.resolve(rawPath) : path23.resolve(cwd, rawPath);
+    const relative4 = path23.relative(cwd, resolvedPath);
+    if (relative4 === "" || !relative4.startsWith("..") && !path23.isAbsolute(relative4)) {
+      return resolvedPath;
+    }
+    throw new Error("OpenCode aux read access is limited to the current workspace.");
   }
 };
-
-// src/providers/opencode/auxiliary/OpenCodeInstructionRefineService.ts
-var OpenCodeInstructionRefineService = class {
-  constructor(plugin) {
-    this.plugin = plugin;
-    this.sessionId = null;
-    this.existingInstructions = "";
-    this.bridge = new OpenCodeCliBridge(plugin);
-  }
-  resetConversation() {
-    this.sessionId = null;
-  }
-  async refineInstruction(rawInstruction, existingInstructions, onProgress) {
-    this.resetConversation();
-    this.existingInstructions = existingInstructions;
-    const prompt = [
-      buildRefineSystemPrompt(existingInstructions),
-      "",
-      `Please refine this instruction: "${rawInstruction}"`
-    ].join("\n");
-    return this.send(prompt, onProgress);
-  }
-  async continueConversation(message, onProgress) {
-    if (!this.sessionId) {
-      return { success: false, error: "No active conversation to continue" };
-    }
-    return this.send(message, onProgress);
-  }
-  cancel() {
-    this.bridge.cancel();
-  }
-  async send(prompt, onProgress) {
-    let text = "";
-    try {
-      const response = await this.bridge.run({
-        prompt,
-        sessionId: this.sessionId,
-        cwd: null
-      }, {
-        onSessionId: (sessionId) => {
-          this.sessionId = sessionId;
-        },
-        onText: (chunk) => {
-          text += chunk;
-          onProgress == null ? void 0 : onProgress(this.parseResponse(text));
+function buildOpencodeAuxAgentConfig(profile) {
+  const id = OPENCODE_AUX_AGENT_IDS[profile];
+  if (profile === "readonly") {
+    return {
+      definition: {
+        description: "Internal Claudian read-only agent for OpenCode auxiliary tasks.",
+        mode: "primary",
+        permission: {
+          "*": "deny",
+          codesearch: "allow",
+          external_directory: "deny",
+          glob: "allow",
+          grep: "allow",
+          lsp: "allow",
+          read: OPENCODE_AUX_READ_PERMISSION,
+          webfetch: "allow",
+          websearch: "allow"
         }
-      });
-      this.sessionId = response.sessionId;
-      text = response.text;
-      return this.parseResponse(text);
-    } catch (error48) {
-      const message = error48 instanceof Error ? error48.message : "Unknown error";
-      return { success: false, error: message };
+      },
+      id
+    };
+  }
+  return {
+    definition: {
+      description: "Internal Claudian no-tool agent for OpenCode auxiliary tasks.",
+      mode: "primary",
+      permission: {
+        "*": "deny",
+        external_directory: "deny"
+      }
+    },
+    id
+  };
+}
+function selectPermissionOption2(options, preferredKinds) {
+  for (const kind of preferredKinds) {
+    const option = options.find((entry) => entry.kind === kind);
+    if (option) {
+      return {
+        outcome: {
+          optionId: option.optionId,
+          outcome: "selected"
+        }
+      };
     }
   }
-  parseResponse(text) {
-    const match = text.match(/<instruction>([\s\S]*?)<\/instruction>/);
-    if (match) {
-      return { success: true, refinedInstruction: match[1].trim() };
-    }
-    const trimmed = text.trim();
-    if (trimmed) {
-      return { success: true, clarification: trimmed };
-    }
-    return { success: false, error: "Empty response" };
+  return { outcome: { outcome: "cancelled" } };
+}
+
+// src/providers/opencode/auxiliary/OpencodeInlineEditService.ts
+var OpencodeInlineEditService = class extends QueryBackedInlineEditService {
+  constructor(plugin) {
+    super(new OpencodeAuxQueryRunner(plugin, {
+      agentProfile: "readonly",
+      artifactPurpose: "inline",
+      allowReadTextFile: true
+    }));
   }
 };
 
-// src/providers/opencode/auxiliary/OpenCodeTaskResultInterpreter.ts
-var OpenCodeTaskResultInterpreter = class {
+// src/providers/opencode/auxiliary/OpencodeInstructionRefineService.ts
+var OpencodeInstructionRefineService = class extends QueryBackedInstructionRefineService {
+  constructor(plugin) {
+    super(new OpencodeAuxQueryRunner(plugin, {
+      agentProfile: "passive",
+      artifactPurpose: "instructions"
+    }));
+  }
+};
+
+// src/providers/opencode/auxiliary/OpencodeTaskResultInterpreter.ts
+var OpencodeTaskResultInterpreter = class {
   hasAsyncLaunchMarker(_toolUseResult) {
     return false;
   }
@@ -71272,414 +75812,541 @@ var OpenCodeTaskResultInterpreter = class {
   }
 };
 
-// src/providers/opencode/auxiliary/OpenCodeTitleGenerationService.ts
-var OpenCodeTitleGenerationService = class {
+// src/providers/opencode/auxiliary/OpencodeTitleGenerationService.ts
+var OpencodeTitleGenerationService = class extends QueryBackedTitleGenerationService {
   constructor(plugin) {
-    this.plugin = plugin;
-    this.canceled = false;
-    this.bridge = new OpenCodeCliBridge(plugin);
-  }
-  async generateTitle(conversationId, userMessage, callback) {
-    this.canceled = false;
-    const truncated = userMessage.length > 500 ? `${userMessage.substring(0, 500)}...` : userMessage;
-    const prompt = [
-      "Generate a short conversation title.",
-      "Return only the title text.",
-      "Keep it under 50 characters.",
-      "",
-      `User request:
-${truncated}`
-    ].join("\n");
-    try {
-      const response = await this.bridge.run({
-        prompt,
-        model: this.resolveTitleModel(),
-        cwd: null
-      });
-      if (this.canceled) {
-        return;
+    super({
+      createRunner: () => new OpencodeAuxQueryRunner(plugin, {
+        agentProfile: "passive",
+        artifactPurpose: "title-gen"
+      }),
+      resolveModel: () => {
+        var _a3;
+        const settings11 = plugin.settings;
+        const titleModel = typeof settings11.titleGenerationModel === "string" ? settings11.titleGenerationModel : "";
+        if (!opencodeChatUIConfig.ownsModel(titleModel, settings11)) {
+          return void 0;
+        }
+        return (_a3 = decodeOpencodeModelId(titleModel)) != null ? _a3 : void 0;
       }
-      const title = this.parseTitle(response.text);
-      if (title) {
-        await this.safeCallback(callback, conversationId, { success: true, title });
-      } else {
-        await this.safeCallback(callback, conversationId, {
-          success: false,
-          error: "Failed to parse title from OpenCode response."
-        });
-      }
-    } catch (error48) {
-      const message = error48 instanceof Error ? error48.message : "Unknown error";
-      await this.safeCallback(callback, conversationId, { success: false, error: message });
-    }
-  }
-  cancel() {
-    this.canceled = true;
-    this.bridge.cancel();
-  }
-  resolveTitleModel() {
-    const model = this.plugin.settings.titleGenerationModel || "";
-    return model.includes("/") ? model : void 0;
-  }
-  parseTitle(responseText) {
-    let title = responseText.trim();
-    if (!title) return null;
-    if (title.startsWith('"') && title.endsWith('"') || title.startsWith("'") && title.endsWith("'")) {
-      title = title.slice(1, -1);
-    }
-    title = title.replace(/[.!?:;,]+$/, "");
-    if (title.length > 50) {
-      title = `${title.slice(0, 47)}...`;
-    }
-    return title || null;
-  }
-  async safeCallback(callback, conversationId, result) {
-    try {
-      await callback(conversationId, result);
-    } catch (e2) {
-    }
+    });
   }
 };
 
-// src/providers/opencode/capabilities.ts
-var OPENCODE_PROVIDER_CAPABILITIES = Object.freeze({
-  providerId: "opencode",
-  supportsPersistentRuntime: false,
-  supportsNativeHistory: true,
-  supportsPlanMode: false,
-  supportsRewind: false,
-  supportsFork: false,
-  supportsProviderCommands: true,
-  supportsImageAttachments: false,
-  supportsInstructionMode: false,
-  supportsMcpTools: false,
-  supportsTurnSteer: false,
-  reasoningControl: "effort"
-});
-
-// src/providers/opencode/env/OpenCodeSettingsReconciler.ts
+// src/providers/opencode/env/OpencodeSettingsReconciler.ts
 init_env();
-function computeOpenCodeEnvHash(envText) {
+var OPENCODE_ENV_HASH_KEYS = [
+  "OPENCODE_CONFIG",
+  "OPENCODE_DB",
+  "OPENCODE_DISABLE_PROJECT_CONFIG",
+  "XDG_DATA_HOME"
+];
+function computeOpencodeEnvHash(envText) {
   const envVars = parseEnvironmentVariables(envText || "");
-  return Object.keys(envVars).filter((key) => key.startsWith("OPENCODE_")).sort().map((key) => `${key}=${envVars[key]}`).join("|");
+  return OPENCODE_ENV_HASH_KEYS.filter((key) => envVars[key]).map((key) => `${key}=${envVars[key]}`).sort().join("|");
 }
-var openCodeSettingsReconciler = {
-  reconcileModelWithEnvironment(settings11, _conversations) {
-    var _a3, _b2;
+var opencodeSettingsReconciler = {
+  handleEnvironmentChange(settings11) {
+    return clearOpencodeDiscoveryState(settings11);
+  },
+  reconcileModelWithEnvironment(settings11, conversations) {
     const envText = getRuntimeEnvironmentText(settings11, "opencode");
-    const currentHash = computeOpenCodeEnvHash(envText);
-    const savedHash = getOpenCodeProviderSettings(settings11).environmentHash;
+    const currentHash = computeOpencodeEnvHash(envText);
+    const savedHash = getOpencodeProviderSettings(settings11).environmentHash;
     if (currentHash === savedHash) {
       return { changed: false, invalidatedConversations: [] };
     }
-    const envVars = parseEnvironmentVariables(envText || "");
-    if (envVars.OPENCODE_MODEL) {
-      settings11.model = envVars.OPENCODE_MODEL;
-    } else if (typeof settings11.model === "string" && settings11.model.length > 0 && !openCodeChatUIConfig.ownsModel(settings11.model, settings11)) {
-      settings11.model = (_b2 = (_a3 = openCodeChatUIConfig.getModelOptions(settings11)[0]) == null ? void 0 : _a3.value) != null ? _b2 : "openai/gpt-5.4";
+    const invalidatedConversations = [];
+    for (const conversation of conversations) {
+      if (conversation.providerId !== "opencode") {
+        continue;
+      }
+      const state = getOpencodeState(conversation.providerState);
+      if (!conversation.sessionId && !state.databasePath) {
+        continue;
+      }
+      conversation.sessionId = null;
+      conversation.providerState = void 0;
+      invalidatedConversations.push(conversation);
     }
-    updateOpenCodeProviderSettings(settings11, { environmentHash: currentHash });
-    return { changed: true, invalidatedConversations: [] };
+    updateOpencodeProviderSettings(settings11, { environmentHash: currentHash });
+    return { changed: true, invalidatedConversations };
   },
-  normalizeModelVariantSettings() {
-    return false;
+  normalizeModelVariantSettings(settings11) {
+    const hadLegacyDiscoveryFields = hasLegacyOpencodeDiscoveryFields(settings11);
+    if (hadLegacyDiscoveryFields) {
+      updateOpencodeProviderSettings(settings11, {});
+    }
+    const opencodeSettings = getOpencodeProviderSettings(settings11);
+    let changed = hadLegacyDiscoveryFields;
+    const normalizeSelection = (value) => {
+      if (typeof value !== "string" || !isOpencodeModelSelectionId(value)) {
+        return { baseModelId: null, variant: null };
+      }
+      const rawModelId = decodeOpencodeModelId(value);
+      if (!rawModelId) {
+        return { baseModelId: value, variant: null };
+      }
+      const baseRawId = resolveOpencodeBaseModelRawId(rawModelId, opencodeSettings.discoveredModels);
+      return {
+        baseModelId: encodeOpencodeModelId(baseRawId),
+        variant: extractOpencodeModelVariantValue(rawModelId, opencodeSettings.discoveredModels)
+      };
+    };
+    const modelSelection = normalizeSelection(settings11.model);
+    if (typeof settings11.model === "string" && modelSelection.baseModelId && settings11.model !== modelSelection.baseModelId) {
+      settings11.model = modelSelection.baseModelId;
+      changed = true;
+    }
+    if (modelSelection.variant && (typeof settings11.effortLevel !== "string" || settings11.effortLevel.trim().length === 0)) {
+      settings11.effortLevel = modelSelection.variant;
+      changed = true;
+    }
+    const titleModelSelection = normalizeSelection(settings11.titleGenerationModel);
+    if (typeof settings11.titleGenerationModel === "string" && titleModelSelection.baseModelId && settings11.titleGenerationModel !== titleModelSelection.baseModelId) {
+      settings11.titleGenerationModel = titleModelSelection.baseModelId;
+      changed = true;
+    }
+    const savedProviderModelRaw = settings11.savedProviderModel;
+    if (savedProviderModelRaw && typeof savedProviderModelRaw === "object" && !Array.isArray(savedProviderModelRaw)) {
+      const savedProviderModel = savedProviderModelRaw;
+      const savedSelection = normalizeSelection(savedProviderModel.opencode);
+      if (typeof savedProviderModel.opencode === "string" && savedSelection.baseModelId && savedProviderModel.opencode !== savedSelection.baseModelId) {
+        savedProviderModel.opencode = savedSelection.baseModelId;
+        changed = true;
+      }
+      if (savedSelection.variant) {
+        const savedEffort = ensureProviderProjectionMap(settings11, "savedProviderEffort");
+        if (typeof savedEffort.opencode !== "string") {
+          savedEffort.opencode = savedSelection.variant;
+          changed = true;
+        }
+      }
+    }
+    const normalizedVisibleModels = normalizeOpencodeVisibleModels(
+      opencodeSettings.visibleModels,
+      opencodeSettings.discoveredModels
+    );
+    const normalizedPreferredThinking = normalizeOpencodePreferredThinkingByModel(
+      opencodeSettings.preferredThinkingByModel,
+      opencodeSettings.discoveredModels
+    );
+    const shouldUpdateProviderSettings = !sameStringList(normalizedVisibleModels, opencodeSettings.visibleModels) || !sameStringMap(normalizedPreferredThinking, opencodeSettings.preferredThinkingByModel);
+    if (shouldUpdateProviderSettings) {
+      updateOpencodeProviderSettings(settings11, {
+        preferredThinkingByModel: normalizedPreferredThinking,
+        visibleModels: normalizedVisibleModels
+      });
+      changed = true;
+    }
+    if (typeof settings11.effortLevel === "string" && !settings11.effortLevel.trim()) {
+      settings11.effortLevel = OPENCODE_DEFAULT_THINKING_LEVEL;
+      changed = true;
+    }
+    return changed;
   }
 };
 
-// src/providers/opencode/runtime/OpenCodeChatRuntime.ts
-init_path();
-
-// src/providers/opencode/prompt/encodeOpenCodeTurn.ts
-function encodeOpenCodeTurn(request) {
-  var _a3, _b2, _c;
-  const sections = [];
-  sections.push(request.text);
-  if (request.currentNotePath) {
-    sections.push(`
-[Current note: ${request.currentNotePath}]`);
+// src/providers/opencode/history/OpencodeHistoryStore.ts
+var import_node_child_process2 = require("node:child_process");
+var fs26 = __toESM(require("node:fs"));
+async function loadOpencodeSessionMessages(sessionId, providerState) {
+  const databasePath = resolveExistingOpencodeDatabasePath(providerState == null ? void 0 : providerState.databasePath);
+  if (!databasePath || databasePath === ":memory:" || !fs26.existsSync(databasePath)) {
+    return [];
   }
-  if ((_a3 = request.editorSelection) == null ? void 0 : _a3.selectedText) {
-    sections.push(
-      `
-[Editor selection from ${request.editorSelection.notePath || "current note"}:
-${request.editorSelection.selectedText}
-]`
-    );
+  const rows = await loadOpencodeSessionRows(databasePath, sessionId);
+  if (!rows) {
+    return [];
   }
-  if ((_b2 = request.browserSelection) == null ? void 0 : _b2.selectedText) {
-    sections.push(
-      `
-[Browser selection from ${(_c = request.browserSelection.url) != null ? _c : "unknown page"}:
-${request.browserSelection.selectedText}
-]`
-    );
-  }
-  if (request.canvasSelection) {
-    const nodeList = request.canvasSelection.nodeIds.join(", ");
-    if (nodeList) {
-      sections.push(
-        `
-[Canvas selection from ${request.canvasSelection.canvasPath}:
-${nodeList}
-]`
-      );
+  return mapOpencodeMessages(
+    hydrateStoredMessages(rows.messageRows, rows.partRows)
+  );
+}
+function mapOpencodeMessages(messages) {
+  return mergeAdjacentAssistantMessages(messages.map((message) => mapStoredMessage(message)).filter((message) => message !== null));
+}
+function hydrateStoredMessages(messageRows, partRows) {
+  var _a3;
+  const partsByMessage = /* @__PURE__ */ new Map();
+  for (const row of partRows) {
+    const messageId = getString(row.message_id);
+    const id = getString(row.id);
+    const data = parseJsonObject2(row.data);
+    if (!messageId || !id || !data) {
+      continue;
     }
+    const parts = (_a3 = partsByMessage.get(messageId)) != null ? _a3 : [];
+    parts.push({ ...data, id });
+    partsByMessage.set(messageId, parts);
   }
+  return messageRows.flatMap((row) => {
+    var _a4;
+    const id = getString(row.id);
+    const data = parseJsonObject2(row.data);
+    if (!id || !data) {
+      return [];
+    }
+    return [{
+      info: { ...data, id, time_created: row.time_created },
+      parts: (_a4 = partsByMessage.get(id)) != null ? _a4 : []
+    }];
+  });
+}
+function mapStoredMessage(message) {
+  var _a3, _b2;
+  const role = getString(message.info.role);
+  const id = getString(message.info.id);
+  if (!id || role !== "user" && role !== "assistant") {
+    return null;
+  }
+  const createdAt = (_b2 = (_a3 = getNestedNumber(message.info, ["time", "created"])) != null ? _a3 : getNumber(message.info.time_created)) != null ? _b2 : Date.now();
+  if (role === "user") {
+    const promptText = extractUserQuery(getJoinedTextParts(message.parts));
+    return {
+      assistantMessageId: void 0,
+      content: promptText,
+      id,
+      role: "user",
+      timestamp: createdAt,
+      userMessageId: id
+    };
+  }
+  const contentBlocks = buildAssistantContentBlocks(message.parts);
+  const toolCalls = buildAssistantToolCalls(message.parts);
+  const completedAt = getNestedNumber(message.info, ["time", "completed"]);
+  const durationSeconds = completedAt && completedAt >= createdAt ? Math.max(0, (completedAt - createdAt) / 1e3) : void 0;
   return {
-    request,
-    persistedContent: request.text,
-    prompt: sections.join(""),
-    isCompact: false,
-    mcpMentions: /* @__PURE__ */ new Set()
+    assistantMessageId: id,
+    content: contentBlocks.filter((block) => block.type === "text").map((block) => block.content).join(""),
+    contentBlocks: contentBlocks.length > 0 ? contentBlocks : void 0,
+    durationSeconds,
+    id,
+    role: "assistant",
+    timestamp: createdAt,
+    toolCalls: toolCalls.length > 0 ? toolCalls : void 0
   };
 }
-
-// src/providers/opencode/runtime/OpenCodeChatRuntime.ts
-var OpenCodeChatRuntime = class {
-  constructor(plugin) {
-    this.plugin = plugin;
-    this.providerId = "opencode";
-    this.ready = false;
-    this.readyListeners = /* @__PURE__ */ new Set();
-    this.currentSessionId = null;
-    this.sessionInvalidated = false;
-    this.turnMetadata = {};
-    this.canceled = false;
-    this.bridge = new OpenCodeCliBridge(plugin);
-  }
-  getCapabilities() {
-    return OPENCODE_PROVIDER_CAPABILITIES;
-  }
-  prepareTurn(request) {
-    return encodeOpenCodeTurn(request);
-  }
-  onReadyStateChange(listener) {
-    this.readyListeners.add(listener);
-    return () => {
-      this.readyListeners.delete(listener);
-    };
-  }
-  setResumeCheckpoint(_checkpointId) {
-  }
-  syncConversationState(conversation, _externalContextPaths) {
-    var _a3;
-    this.currentSessionId = (_a3 = conversation == null ? void 0 : conversation.sessionId) != null ? _a3 : null;
-  }
-  async reloadMcpServers() {
-  }
-  async ensureReady(_options) {
-    const cliPath = this.plugin.getResolvedProviderCliPath(this.providerId);
-    this.setReady(Boolean(cliPath));
-    return this.ready;
-  }
-  async *query(turn, _conversationHistory, queryOptions) {
-    var _a3;
-    this.turnMetadata = { wasSent: true };
-    this.sessionInvalidated = false;
-    const vaultPath = getVaultPath(this.plugin.app);
-    if (!vaultPath) {
-      yield { type: "error", content: "Could not determine the vault path for OpenCode." };
-      return;
+function mergeAdjacentAssistantMessages(messages) {
+  var _a3, _b2;
+  const merged = [];
+  for (const message of messages) {
+    const previous = merged[merged.length - 1];
+    if (message.role === "assistant" && (previous == null ? void 0 : previous.role) === "assistant" && !message.isInterrupt && !previous.isInterrupt) {
+      previous.content += message.content;
+      previous.assistantMessageId = (_a3 = message.assistantMessageId) != null ? _a3 : previous.assistantMessageId;
+      previous.durationFlavorWord = (_b2 = message.durationFlavorWord) != null ? _b2 : previous.durationFlavorWord;
+      previous.durationSeconds = mergeAssistantDurationSeconds(previous, message);
+      previous.toolCalls = mergeOptionalArrays(previous.toolCalls, message.toolCalls);
+      previous.contentBlocks = mergeOptionalArrays(previous.contentBlocks, message.contentBlocks);
+      continue;
     }
-    const isReady = await this.ensureReady();
-    if (!isReady) {
-      yield { type: "error", content: "OpenCode CLI not found. Set the CLI executable in the OpenCode provider settings." };
-      return;
-    }
-    const providerSettings = this.getProviderSettings();
-    const model = (_a3 = queryOptions == null ? void 0 : queryOptions.model) != null ? _a3 : providerSettings.model;
-    const variant = providerSettings.effortLevel;
-    const openCodeSettings = getOpenCodeProviderSettings(providerSettings);
-    const agent = openCodeSettings.agent || void 0;
-    const allowDangerousPermissions = providerSettings.permissionMode === "yolo";
-    const prompt = this.buildPrompt(turn.prompt, providerSettings);
-    const queue = [];
-    let resolveQueue = null;
-    let finished = false;
-    this.canceled = false;
-    const pushChunk = (chunk) => {
-      queue.push(chunk);
-      if (resolveQueue) {
-        resolveQueue();
-        resolveQueue = null;
-      }
-    };
-    void this.bridge.run({
-      prompt,
-      sessionId: this.currentSessionId,
-      model,
-      variant,
-      agent,
-      allowDangerousPermissions,
-      cwd: vaultPath
-    }, {
-      onSessionId: (sessionId) => {
-        this.currentSessionId = sessionId;
-      },
-      onText: (content) => {
-        pushChunk({ type: "text", content });
-      },
-      onThinking: (content) => {
-        pushChunk({ type: "thinking", content });
-      },
-      onTool: ({ id, name, input, output, isError }) => {
-        pushChunk({ type: "tool_use", id, name, input });
-        pushChunk({ type: "tool_result", id, content: output, isError });
-      },
-      onUsage: (usage) => {
-        pushChunk({ type: "usage", usage, sessionId: this.currentSessionId });
-      }
-    }).catch((error48) => {
-      if (this.canceled) {
-        return;
-      }
-      const message = error48 instanceof Error ? error48.message : String(error48);
-      pushChunk({ type: "error", content: message });
-    }).finally(() => {
-      finished = true;
-      pushChunk({ type: "done" });
-    });
-    while (!finished || queue.length > 0) {
-      if (queue.length === 0) {
-        await new Promise((resolve5) => {
-          resolveQueue = resolve5;
-        });
-      }
-      while (queue.length > 0) {
-        yield queue.shift();
-      }
-    }
+    merged.push(message);
   }
-  cancel() {
-    this.canceled = true;
-    this.bridge.cancel();
+  return merged;
+}
+function mergeOptionalArrays(left, right) {
+  if (!(left == null ? void 0 : left.length) && !(right == null ? void 0 : right.length)) {
+    return void 0;
   }
-  resetSession() {
-    this.currentSessionId = null;
-    this.sessionInvalidated = false;
-    this.turnMetadata = {};
+  return [
+    ...left != null ? left : [],
+    ...right != null ? right : []
+  ];
+}
+function mergeAssistantDurationSeconds(first, next) {
+  const firstEnd = getMessageCompletionTime(first);
+  const nextEnd = getMessageCompletionTime(next);
+  if (firstEnd === null && nextEnd === null) {
+    return void 0;
   }
-  getSessionId() {
-    return this.currentSessionId;
+  const end = Math.max(firstEnd != null ? firstEnd : first.timestamp, nextEnd != null ? nextEnd : next.timestamp);
+  return Math.max(0, (end - first.timestamp) / 1e3);
+}
+function getMessageCompletionTime(message) {
+  if (typeof message.durationSeconds !== "number") {
+    return null;
   }
-  consumeSessionInvalidation() {
-    const invalidated = this.sessionInvalidated;
-    this.sessionInvalidated = false;
-    return invalidated;
-  }
-  isReady() {
-    return this.ready;
-  }
-  async getSupportedCommands() {
-    return OPENCODE_RUNTIME_COMMANDS;
-  }
-  cleanup() {
-    this.cancel();
-    this.setReady(false);
-  }
-  async rewind(_userMessageId, _assistantMessageId) {
-    return {
-      canRewind: false,
-      error: "OpenCode rewind is not supported."
-    };
-  }
-  setApprovalCallback(_callback) {
-  }
-  setApprovalDismisser(_dismisser) {
-  }
-  setAskUserQuestionCallback(_callback) {
-  }
-  setExitPlanModeCallback(_callback) {
-  }
-  setPermissionModeSyncCallback(_callback) {
-  }
-  setSubagentHookProvider(_getState) {
-  }
-  setAutoTurnCallback(_callback) {
-  }
-  consumeTurnMetadata() {
-    const metadata = { ...this.turnMetadata };
-    this.turnMetadata = {};
-    return metadata;
-  }
-  buildSessionUpdates(params) {
-    var _a3, _b2, _c;
-    if (params.sessionInvalidated) {
-      return {
-        updates: {
-          sessionId: null,
-          providerState: void 0
+  return message.timestamp + message.durationSeconds * 1e3;
+}
+function buildAssistantContentBlocks(parts) {
+  var _a3;
+  const blocks = [];
+  for (const part of parts) {
+    switch (getString(part.type)) {
+      case "reasoning": {
+        const text = (_a3 = getString(part.text)) == null ? void 0 : _a3.trim();
+        if (!text) {
+          break;
         }
-      };
-    }
-    return {
-      updates: {
-        sessionId: (_c = (_b2 = this.currentSessionId) != null ? _b2 : (_a3 = params.conversation) == null ? void 0 : _a3.sessionId) != null ? _c : null
+        blocks.push({
+          content: text,
+          durationSeconds: getDurationSeconds(part),
+          type: "thinking"
+        });
+        break;
       }
+      case "text": {
+        const text = getString(part.text);
+        if (!text || getBoolean(part.ignored)) {
+          break;
+        }
+        blocks.push({
+          content: text,
+          type: "text"
+        });
+        break;
+      }
+      case "tool": {
+        const toolId = getString(part.callID);
+        if (!toolId) {
+          break;
+        }
+        blocks.push({
+          toolId,
+          type: "tool_use"
+        });
+        break;
+      }
+    }
+  }
+  return blocks;
+}
+function buildAssistantToolCalls(parts) {
+  return parts.flatMap((part) => {
+    var _a3, _b2, _c, _d2;
+    if (getString(part.type) !== "tool") {
+      return [];
+    }
+    const id = getString(part.callID);
+    const rawName = getString(part.tool);
+    const state = getObject(part.state);
+    const status = mapToolStatus(getString(state == null ? void 0 : state.status));
+    if (!id || !rawName || !status) {
+      return [];
+    }
+    const input = normalizeOpencodeToolInput(rawName, (_a3 = getObject(state == null ? void 0 : state.input)) != null ? _a3 : {});
+    const name = normalizeOpencodeToolName(rawName);
+    const result = (_c = (_b2 = getString(state == null ? void 0 : state.output)) != null ? _b2 : getString(state == null ? void 0 : state.error)) != null ? _c : void 0;
+    const toolUseResult = normalizeOpencodeToolUseResult(rawName, input, {
+      ...result ? { output: result } : {},
+      ...getObject(state == null ? void 0 : state.metadata) ? { metadata: getObject(state == null ? void 0 : state.metadata) } : {}
+    });
+    const toolCall = {
+      id,
+      input,
+      name,
+      result,
+      status
     };
+    if (name === TOOL_ASK_USER_QUESTION) {
+      toolCall.resolvedAnswers = (_d2 = toolUseResult == null ? void 0 : toolUseResult.answers) != null ? _d2 : extractResolvedAnswersFromResultText(result);
+    }
+    if (status === "completed" && isWriteEditTool(name)) {
+      const diffData = extractDiffData(toolUseResult, toolCall);
+      if (diffData) {
+        toolCall.diffData = diffData;
+      }
+    }
+    return [toolCall];
+  });
+}
+function getJoinedTextParts(parts) {
+  return parts.filter((part) => getString(part.type) === "text" && !getBoolean(part.ignored)).map((part) => {
+    var _a3;
+    return (_a3 = getString(part.text)) != null ? _a3 : "";
+  }).join("");
+}
+function getDurationSeconds(part) {
+  const start = getNestedNumber(part, ["time", "start"]);
+  const end = getNestedNumber(part, ["time", "end"]);
+  if (start === null || end === null || end < start) {
+    return void 0;
   }
-  resolveSessionIdForFork(conversation) {
-    var _a3, _b2;
-    return (_b2 = (_a3 = this.currentSessionId) != null ? _a3 : conversation == null ? void 0 : conversation.sessionId) != null ? _b2 : null;
+  return Math.max(0, (end - start) / 1e3);
+}
+function mapToolStatus(status) {
+  switch (status) {
+    case "pending":
+    case "running":
+      return "running";
+    case "completed":
+      return "completed";
+    case "error":
+      return "error";
+    default:
+      return null;
   }
-  loadSubagentToolCalls(_agentId) {
-    return Promise.resolve([]);
+}
+function parseJsonObject2(value) {
+  if (typeof value !== "string") {
+    return null;
   }
-  loadSubagentFinalResult(_agentId) {
-    return Promise.resolve(null);
+  try {
+    const parsed = JSON.parse(value);
+    return isPlainObject7(parsed) ? parsed : null;
+  } catch (e2) {
+    return null;
   }
-  setReady(ready) {
-    if (this.ready === ready) {
+}
+function isPlainObject7(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function getBoolean(value) {
+  return value === true;
+}
+function getObject(value) {
+  return isPlainObject7(value) ? value : null;
+}
+function getString(value) {
+  return typeof value === "string" ? value : null;
+}
+function getNumber(value) {
+  return typeof value === "number" ? value : null;
+}
+function getNestedNumber(value, keys) {
+  let current = value;
+  for (const key of keys) {
+    if (!isPlainObject7(current)) {
+      return null;
+    }
+    current = current[key];
+  }
+  return getNumber(current);
+}
+async function loadSqliteModule() {
+  try {
+    return await import("node:sqlite");
+  } catch (e2) {
+    return null;
+  }
+}
+async function loadOpencodeSessionRows(databasePath, sessionId) {
+  const viaNodeSqlite = await loadSessionRowsWithNodeSqlite(databasePath, sessionId);
+  if (viaNodeSqlite) {
+    return viaNodeSqlite;
+  }
+  return loadSessionRowsWithSqliteCli(databasePath, sessionId);
+}
+async function loadSessionRowsWithNodeSqlite(databasePath, sessionId) {
+  const sqlite = await loadSqliteModule();
+  if (!sqlite) {
+    return null;
+  }
+  let db2 = null;
+  try {
+    db2 = new sqlite.DatabaseSync(databasePath, { readonly: true });
+    const messageRows = db2.prepare(
+      "select id, time_created, data from message where session_id = ? order by time_created asc, id asc"
+    ).all(sessionId);
+    const partRows = db2.prepare(
+      "select id, message_id, data from part where session_id = ? order by message_id asc, id asc"
+    ).all(sessionId);
+    return { messageRows, partRows };
+  } catch (e2) {
+    return null;
+  } finally {
+    db2 == null ? void 0 : db2.close();
+  }
+}
+function loadSessionRowsWithSqliteCli(databasePath, sessionId) {
+  const escapedSessionId = escapeSqlLiteral(sessionId);
+  const messageRows = runSqlite3JsonQuery(
+    databasePath,
+    `select id, time_created, data from message where session_id = '${escapedSessionId}' order by time_created asc, id asc;`
+  );
+  const partRows = runSqlite3JsonQuery(
+    databasePath,
+    `select id, message_id, data from part where session_id = '${escapedSessionId}' order by message_id asc, id asc;`
+  );
+  if (!messageRows || !partRows) {
+    return null;
+  }
+  return { messageRows, partRows };
+}
+function runSqlite3JsonQuery(databasePath, sql) {
+  const result = (0, import_node_child_process2.spawnSync)(
+    "sqlite3",
+    ["-json", databasePath, sql],
+    {
+      encoding: "utf8"
+    }
+  );
+  if (result.error || result.status !== 0) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(result.stdout || "[]");
+    return Array.isArray(parsed) ? parsed.filter((row) => isPlainObject7(row)) : null;
+  } catch (e2) {
+    return null;
+  }
+}
+function escapeSqlLiteral(value) {
+  return value.replaceAll("'", "''");
+}
+
+// src/providers/opencode/history/OpencodeConversationHistoryService.ts
+var OpencodeConversationHistoryService = class {
+  constructor() {
+    this.hydratedKeys = /* @__PURE__ */ new Map();
+  }
+  async hydrateConversationHistory(conversation, _vaultPath) {
+    var _a3;
+    const sessionId = conversation.sessionId;
+    if (!sessionId) {
+      this.hydratedKeys.delete(conversation.id);
       return;
     }
-    this.ready = ready;
-    for (const listener of this.readyListeners) {
-      listener(ready);
+    const state = getOpencodeState(conversation.providerState);
+    const hydrationKey = `${sessionId}::${(_a3 = state.databasePath) != null ? _a3 : ""}`;
+    if (conversation.messages.length > 0 && this.hydratedKeys.get(conversation.id) === hydrationKey) {
+      return;
     }
+    const messages = await loadOpencodeSessionMessages(sessionId, state);
+    if (messages.length === 0) {
+      this.hydratedKeys.delete(conversation.id);
+      return;
+    }
+    conversation.messages = messages;
+    this.hydratedKeys.set(conversation.id, hydrationKey);
   }
-  getProviderSettings() {
-    return ProviderSettingsCoordinator.getProviderSettingsSnapshot(
-      this.plugin.settings,
-      this.providerId
-    );
+  async deleteConversationSession(_conversation, _vaultPath) {
   }
-  buildPrompt(prompt, providerSettings) {
+  resolveSessionIdForConversation(conversation) {
     var _a3;
-    if (isOpenCodeRawCommandPrompt(prompt)) {
-      return prompt;
-    }
-    const promptSettings = {
-      mediaFolder: providerSettings.mediaFolder,
-      customPrompt: providerSettings.systemPrompt,
-      vaultPath: (_a3 = getVaultPath(this.plugin.app)) != null ? _a3 : void 0,
-      userName: providerSettings.userName
+    return (_a3 = conversation == null ? void 0 : conversation.sessionId) != null ? _a3 : null;
+  }
+  isPendingForkConversation(_conversation) {
+    return false;
+  }
+  buildForkProviderState(_sourceSessionId, _resumeAt, _sourceProviderState) {
+    return {};
+  }
+  buildPersistedProviderState(conversation) {
+    const state = getOpencodeState(conversation.providerState);
+    const providerState = {
+      ...state.databasePath ? { databasePath: state.databasePath } : {}
     };
-    const systemPrompt = buildSystemPrompt(promptSettings);
-    return [
-      "Follow these instructions for this turn:",
-      systemPrompt,
-      "",
-      "User request:",
-      prompt
-    ].join("\n");
+    return Object.keys(providerState).length > 0 ? providerState : void 0;
   }
 };
 
 // src/providers/opencode/registration.ts
-var openCodeProviderRegistration = {
-  displayName: "OpenCode",
-  blankTabOrder: 15,
-  isEnabled: (settings11) => getOpenCodeProviderSettings(settings11).enabled,
+var opencodeProviderRegistration = {
+  blankTabOrder: 10,
   capabilities: OPENCODE_PROVIDER_CAPABILITIES,
+  chatUIConfig: opencodeChatUIConfig,
+  createInlineEditService: (plugin) => new OpencodeInlineEditService(plugin),
+  createInstructionRefineService: (plugin) => new OpencodeInstructionRefineService(plugin),
+  createRuntime: ({ plugin }) => new OpencodeChatRuntime(plugin),
+  createTitleGenerationService: (plugin) => new OpencodeTitleGenerationService(plugin),
+  displayName: "OpenCode",
   environmentKeyPatterns: [/^OPENCODE_/i],
-  chatUIConfig: openCodeChatUIConfig,
-  settingsReconciler: openCodeSettingsReconciler,
-  createRuntime: ({ plugin }) => new OpenCodeChatRuntime(plugin),
-  createTitleGenerationService: (plugin) => new OpenCodeTitleGenerationService(plugin),
-  createInstructionRefineService: (plugin) => new OpenCodeInstructionRefineService(plugin),
-  createInlineEditService: (plugin) => new OpenCodeInlineEditService(plugin),
-  historyService: openCodeConversationHistoryService,
-  taskResultInterpreter: new OpenCodeTaskResultInterpreter()
+  historyService: new OpencodeConversationHistoryService(),
+  isEnabled: (settings11) => getOpencodeProviderSettings(settings11).enabled,
+  settingsReconciler: opencodeSettingsReconciler,
+  taskResultInterpreter: new OpencodeTaskResultInterpreter()
 };
 
 // src/providers/index.ts
@@ -71690,19 +76357,19 @@ function registerBuiltInProviders() {
   }
   ProviderRegistry.register("claude", claudeProviderRegistration);
   ProviderRegistry.register("codex", codexProviderRegistration);
-  ProviderRegistry.register("opencode", openCodeProviderRegistration);
+  ProviderRegistry.register("opencode", opencodeProviderRegistration);
   ProviderWorkspaceRegistry.register("claude", claudeWorkspaceRegistration);
   ProviderWorkspaceRegistry.register("codex", codexWorkspaceRegistration);
-  ProviderWorkspaceRegistry.register("opencode", openCodeWorkspaceRegistration);
+  ProviderWorkspaceRegistry.register("opencode", opencodeWorkspaceRegistration);
   builtInProvidersRegistered = true;
 }
 registerBuiltInProviders();
 
 // src/main.ts
-var import_obsidian46 = require("obsidian");
+var import_obsidian47 = require("obsidian");
 
 // src/app/storage/SharedStorageService.ts
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 var SharedStorageService = class {
   constructor(plugin) {
     this.plugin = plugin;
@@ -71724,7 +76391,7 @@ var SharedStorageService = class {
       data.tabManagerState = state;
       await this.plugin.saveData(data);
     } catch (e2) {
-      new import_obsidian19.Notice("Failed to save tab layout");
+      new import_obsidian20.Notice("Failed to save tab layout");
     }
   }
   async getTabManagerState() {
@@ -71764,7 +76431,8 @@ var SharedStorageService = class {
       }
       validatedTabs.push({
         tabId: tabObj.tabId,
-        conversationId: typeof tabObj.conversationId === "string" ? tabObj.conversationId : null
+        conversationId: typeof tabObj.conversationId === "string" ? tabObj.conversationId : null,
+        ...typeof tabObj.draftModel === "string" ? { draftModel: tabObj.draftModel } : {}
       });
     }
     return {
@@ -71775,10 +76443,10 @@ var SharedStorageService = class {
 };
 
 // src/features/chat/ClaudianView.ts
-var import_obsidian43 = require("obsidian");
+var import_obsidian44 = require("obsidian");
 
 // src/features/chat/tabs/Tab.ts
-var import_obsidian40 = require("obsidian");
+var import_obsidian41 = require("obsidian");
 
 // src/core/providers/modelRouting.ts
 function getProviderForModel(model, settings11) {
@@ -72525,7 +77193,7 @@ var CanvasSelectionController = class {
 };
 
 // src/features/chat/controllers/ConversationController.ts
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 
 // src/features/chat/rendering/collapsible.ts
 function setupCollapsible(wrapperEl, headerEl, contentEl, state, options = {}) {
@@ -72822,27 +77490,27 @@ var ConversationController = class {
     const { plugin, state, renderer } = this.deps;
     const agentServiceForCheck = this.getAgentService();
     if (agentServiceForCheck && !agentServiceForCheck.getCapabilities().supportsRewind) {
-      new import_obsidian20.Notice(t("chat.rewind.failed", { error: "Rewind is not supported by this provider." }));
+      new import_obsidian21.Notice(t("chat.rewind.failed", { error: "Rewind is not supported by this provider." }));
       return;
     }
     if (state.isStreaming) {
-      new import_obsidian20.Notice(t("chat.rewind.unavailableStreaming"));
+      new import_obsidian21.Notice(t("chat.rewind.unavailableStreaming"));
       return;
     }
     const msgs = state.messages;
     const userIdx = msgs.findIndex((m2) => m2.id === userMessageId);
     if (userIdx === -1) {
-      new import_obsidian20.Notice(t("chat.rewind.failed", { error: "Message not found" }));
+      new import_obsidian21.Notice(t("chat.rewind.failed", { error: "Message not found" }));
       return;
     }
     const userMsg = msgs[userIdx];
     if (!userMsg.userMessageId) {
-      new import_obsidian20.Notice(t("chat.rewind.unavailableNoUuid"));
+      new import_obsidian21.Notice(t("chat.rewind.unavailableNoUuid"));
       return;
     }
     const rewindCtx = findRewindContext(msgs, userIdx);
     if (!rewindCtx.hasResponse || !rewindCtx.prevAssistantUuid) {
-      new import_obsidian20.Notice(t("chat.rewind.unavailableNoUuid"));
+      new import_obsidian21.Notice(t("chat.rewind.unavailableNoUuid"));
       return;
     }
     const prevAssistantUuid = rewindCtx.prevAssistantUuid;
@@ -72853,23 +77521,23 @@ var ConversationController = class {
     );
     if (!confirmed) return;
     if (state.isStreaming) {
-      new import_obsidian20.Notice(t("chat.rewind.unavailableStreaming"));
+      new import_obsidian21.Notice(t("chat.rewind.unavailableStreaming"));
       return;
     }
     const agentService = this.getAgentService();
     if (!agentService) {
-      new import_obsidian20.Notice(t("chat.rewind.failed", { error: "Agent service not available" }));
+      new import_obsidian21.Notice(t("chat.rewind.failed", { error: "Agent service not available" }));
       return;
     }
     let result;
     try {
       result = await agentService.rewind(userMsg.userMessageId, prevAssistantUuid);
     } catch (e2) {
-      new import_obsidian20.Notice(t("chat.rewind.failed", { error: e2 instanceof Error ? e2.message : "Unknown error" }));
+      new import_obsidian21.Notice(t("chat.rewind.failed", { error: e2 instanceof Error ? e2.message : "Unknown error" }));
       return;
     }
     if (!result.canRewind) {
-      new import_obsidian20.Notice(t("chat.rewind.cannot", { error: (_a3 = result.error) != null ? _a3 : "Unknown error" }));
+      new import_obsidian21.Notice(t("chat.rewind.cannot", { error: (_a3 = result.error) != null ? _a3 : "Unknown error" }));
       return;
     }
     state.truncateAt(userMessageId);
@@ -72887,10 +77555,10 @@ var ConversationController = class {
       saveError = e2 instanceof Error ? e2.message : "Failed to save";
     }
     if (saveError) {
-      new import_obsidian20.Notice(t("chat.rewind.noticeSaveFailed", { count: String(filesChanged), error: saveError }));
+      new import_obsidian21.Notice(t("chat.rewind.noticeSaveFailed", { count: String(filesChanged), error: saveError }));
       return;
     }
-    new import_obsidian20.Notice(t("chat.rewind.notice", { count: String(filesChanged) }));
+    new import_obsidian21.Notice(t("chat.rewind.notice", { count: String(filesChanged) }));
   }
   /**
    * Saves the current conversation.
@@ -73045,7 +77713,7 @@ var ConversationController = class {
         cls: `claudian-history-item${isCurrent ? " active" : ""}`
       });
       const iconEl = item.createDiv({ cls: "claudian-history-item-icon" });
-      (0, import_obsidian20.setIcon)(iconEl, isCurrent ? "message-square-dot" : "message-square");
+      (0, import_obsidian21.setIcon)(iconEl, isCurrent ? "message-square-dot" : "message-square");
       const content = item.createDiv({ cls: "claudian-history-item-content" });
       const titleEl = content.createDiv({ cls: "claudian-history-item-title", text: conv.title });
       titleEl.setAttribute("title", conv.title);
@@ -73095,30 +77763,30 @@ var ConversationController = class {
       const actions = item.createDiv({ cls: "claudian-history-item-actions" });
       if (conv.titleGenerationStatus === "pending") {
         const loadingEl = actions.createEl("span", { cls: "claudian-action-btn claudian-action-loading" });
-        (0, import_obsidian20.setIcon)(loadingEl, "loader-2");
+        (0, import_obsidian21.setIcon)(loadingEl, "loader-2");
         loadingEl.setAttribute("aria-label", "Generating title...");
       } else if (conv.titleGenerationStatus === "failed") {
         const regenerateBtn = actions.createEl("button", { cls: "claudian-action-btn" });
-        (0, import_obsidian20.setIcon)(regenerateBtn, "refresh-cw");
+        (0, import_obsidian21.setIcon)(regenerateBtn, "refresh-cw");
         regenerateBtn.setAttribute("aria-label", "Regenerate title");
         regenerateBtn.addEventListener("click", async (e2) => {
           e2.stopPropagation();
           try {
             await this.regenerateTitle(conv.id);
           } catch (e4) {
-            new import_obsidian20.Notice("Failed to regenerate response");
+            new import_obsidian21.Notice("Failed to regenerate response");
           }
         });
       }
       const renameBtn = actions.createEl("button", { cls: "claudian-action-btn" });
-      (0, import_obsidian20.setIcon)(renameBtn, "pencil");
+      (0, import_obsidian21.setIcon)(renameBtn, "pencil");
       renameBtn.setAttribute("aria-label", "Rename");
       renameBtn.addEventListener("click", (e2) => {
         e2.stopPropagation();
         this.showRenameInput(item, conv.id, conv.title);
       });
       const deleteBtn = actions.createEl("button", { cls: "claudian-action-btn claudian-delete-btn" });
-      (0, import_obsidian20.setIcon)(deleteBtn, "trash-2");
+      (0, import_obsidian21.setIcon)(deleteBtn, "trash-2");
       deleteBtn.setAttribute("aria-label", "Delete");
       deleteBtn.addEventListener("click", async (e2) => {
         e2.stopPropagation();
@@ -73136,12 +77804,12 @@ var ConversationController = class {
     try {
       await action();
     } catch (e2) {
-      new import_obsidian20.Notice(errorMessage);
+      new import_obsidian21.Notice(errorMessage);
     }
   }
   showHistoryContextMenu(item, conversationId, title, isCurrent, options, event) {
     var _a3, _b2;
-    const menu = new import_obsidian20.Menu();
+    const menu = new import_obsidian21.Menu();
     const openState = (_b2 = (_a3 = options.getConversationOpenState) == null ? void 0 : _a3.call(options, conversationId)) != null ? _b2 : isCurrent ? "current" : "closed";
     if (!isCurrent) {
       if (openState === "closed" && options.onOpenConversationInNewTab) {
@@ -73209,7 +77877,7 @@ var ConversationController = class {
         await this.deps.plugin.renameConversation(convId, newTitle);
         this.updateHistoryDropdown();
       } catch (e2) {
-        new import_obsidian20.Notice("Failed to rename conversation");
+        new import_obsidian21.Notice("Failed to rename conversation");
       }
     };
     input.addEventListener("blur", finishRename);
@@ -73362,10 +78030,10 @@ var ConversationController = class {
 };
 
 // src/features/chat/controllers/InputController.ts
-var import_obsidian25 = require("obsidian");
+var import_obsidian26 = require("obsidian");
 
 // src/shared/components/ResumeSessionDropdown.ts
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 var ResumeSessionDropdown = class {
   constructor(containerEl, inputEl, conversations, currentConversationId, callbacks) {
     this.selectedIndex = 0;
@@ -73468,7 +78136,7 @@ var ResumeSessionDropdown = class {
       if (isCurrent) item.addClass("current");
       if (i2 === this.selectedIndex) item.addClass("selected");
       const iconEl = item.createDiv({ cls: "claudian-resume-item-icon" });
-      (0, import_obsidian21.setIcon)(iconEl, isCurrent ? "message-square-dot" : "message-square");
+      (0, import_obsidian22.setIcon)(iconEl, isCurrent ? "message-square-dot" : "message-square");
       const content = item.createDiv({ cls: "claudian-resume-item-content" });
       const titleEl = content.createDiv({ cls: "claudian-resume-item-title", text: conv.title });
       titleEl.setAttribute("title", conv.title);
@@ -73500,8 +78168,8 @@ var ResumeSessionDropdown = class {
 };
 
 // src/shared/modals/InstructionConfirmModal.ts
-var import_obsidian22 = require("obsidian");
-var InstructionModal = class extends import_obsidian22.Modal {
+var import_obsidian23 = require("obsidian");
+var InstructionModal = class extends import_obsidian23.Modal {
   constructor(app, rawInstruction, callbacks) {
     super(app);
     this.state = "loading";
@@ -73545,7 +78213,7 @@ var InstructionModal = class extends import_obsidian22.Modal {
     const responseSection = this.clarificationEl.createDiv({ cls: "claudian-instruction-section" });
     const responseLabel = responseSection.createDiv({ cls: "claudian-instruction-label" });
     responseLabel.setText("Your response:");
-    this.responseTextarea = new import_obsidian22.TextAreaComponent(responseSection);
+    this.responseTextarea = new import_obsidian23.TextAreaComponent(responseSection);
     this.responseTextarea.inputEl.addClass("claudian-instruction-response-textarea");
     this.responseTextarea.inputEl.rows = 3;
     this.responseTextarea.inputEl.placeholder = "Provide more details...";
@@ -73563,7 +78231,7 @@ var InstructionModal = class extends import_obsidian22.Modal {
     this.refinedDisplayEl = refinedSection.createDiv({ cls: "claudian-instruction-refined" });
     this.editContainerEl = refinedSection.createDiv({ cls: "claudian-instruction-edit-container" });
     this.editContainerEl.style.display = "none";
-    this.editTextarea = new import_obsidian22.TextAreaComponent(this.editContainerEl);
+    this.editTextarea = new import_obsidian23.TextAreaComponent(this.editContainerEl);
     this.editTextarea.inputEl.addClass("claudian-instruction-edit-textarea");
     this.editTextarea.inputEl.rows = 4;
     this.buttonsEl = contentEl.createDiv({ cls: "claudian-instruction-buttons" });
@@ -73834,7 +78502,7 @@ var FLAVOR_TEXTS = [
 var HINTS_TEXT = "Enter to select \xB7 Tab/Arrow keys to navigate \xB7 Esc to cancel";
 var HINTS_TEXT_IMMEDIATE = "Enter to select \xB7 Arrow keys to navigate \xB7 Esc to cancel";
 var InlineAskUserQuestion = class {
-  constructor(containerEl, input, resolve5, signal, config2) {
+  constructor(containerEl, input, resolve9, signal, config2) {
     this.resolved = false;
     this.questions = [];
     this.answers = /* @__PURE__ */ new Map();
@@ -73848,7 +78516,7 @@ var InlineAskUserQuestion = class {
     var _a3, _b2, _c;
     this.containerEl = containerEl;
     this.input = input;
-    this.resolveCallback = resolve5;
+    this.resolveCallback = resolve9;
     this.signal = signal;
     this.config = {
       title: (_a3 = config2 == null ? void 0 : config2.title) != null ? _a3 : "Question",
@@ -74397,7 +79065,7 @@ var InlineAskUserQuestion = class {
 var nodePath = __toESM(require("path"));
 var HINTS_TEXT2 = "Arrow keys to navigate \xB7 Enter to select \xB7 Esc to cancel";
 var InlineExitPlanMode = class {
-  constructor(containerEl, input, resolve5, signal, renderContent, planPathPrefix) {
+  constructor(containerEl, input, resolve9, signal, renderContent, planPathPrefix) {
     this.resolved = false;
     this.planContent = null;
     this.planReadError = null;
@@ -74407,7 +79075,7 @@ var InlineExitPlanMode = class {
     this.abortHandler = null;
     this.containerEl = containerEl;
     this.input = input;
-    this.resolveCallback = resolve5;
+    this.resolveCallback = resolve9;
     this.signal = signal;
     this.renderContent = renderContent;
     this.planPathPrefix = planPathPrefix;
@@ -74508,8 +79176,8 @@ var InlineExitPlanMode = class {
       return null;
     }
     try {
-      const fs22 = require("fs");
-      const content = fs22.readFileSync(planFilePath, "utf-8");
+      const fs29 = require("fs");
+      const content = fs29.readFileSync(planFilePath, "utf-8");
       return content.trim() || null;
     } catch (err) {
       this.planReadError = err instanceof Error ? err.message : "unknown error";
@@ -74622,13 +79290,13 @@ ${this.planContent}`;
 // src/features/chat/rendering/InlinePlanApproval.ts
 var HINTS_TEXT3 = "Arrow keys to navigate \xB7 Enter to select \xB7 Esc to cancel";
 var InlinePlanApproval = class {
-  constructor(containerEl, resolve5) {
+  constructor(containerEl, resolve9) {
     this.resolved = false;
     this.focusedIndex = 0;
     this.items = [];
     this.isInputFocused = false;
     this.containerEl = containerEl;
-    this.resolveCallback = resolve5;
+    this.resolveCallback = resolve9;
     this.boundKeyDown = this.handleKeyDown.bind(this);
   }
   render() {
@@ -74775,7 +79443,7 @@ var InlinePlanApproval = class {
 };
 
 // src/features/chat/rendering/ToolCallRenderer.ts
-var import_obsidian24 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 
 // src/core/tools/toolIcons.ts
 var TOOL_ICONS = {
@@ -74820,10 +79488,6 @@ function getToolIcon(toolName) {
   }
   return TOOL_ICONS[toolName] || "wrench";
 }
-
-// src/shared/icons.ts
-var MCP_ICON_SVG = `<svg fill="currentColor" fill-rule="evenodd" height="1em" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>MCP</title><path d="M15.688 2.343a2.588 2.588 0 00-3.61 0l-9.626 9.44a.863.863 0 01-1.203 0 .823.823 0 010-1.18l9.626-9.44a4.313 4.313 0 016.016 0 4.116 4.116 0 011.204 3.54 4.3 4.3 0 013.609 1.18l.05.05a4.115 4.115 0 010 5.9l-8.706 8.537a.274.274 0 000 .393l1.788 1.754a.823.823 0 010 1.18.863.863 0 01-1.203 0l-1.788-1.753a1.92 1.92 0 010-2.754l8.706-8.538a2.47 2.47 0 000-3.54l-.05-.049a2.588 2.588 0 00-3.607-.003l-7.172 7.034-.002.002-.098.097a.863.863 0 01-1.204 0 .823.823 0 010-1.18l7.273-7.133a2.47 2.47 0 00-.003-3.537z"></path><path d="M14.485 4.703a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a4.115 4.115 0 000 5.9 4.314 4.314 0 006.016 0l7.12-6.982a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a2.588 2.588 0 01-3.61 0 2.47 2.47 0 010-3.54l7.12-6.982z"></path></svg>`;
-var CHECK_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
 // src/features/chat/rendering/DiffRenderer.ts
 function splitIntoHunks(diffLines, contextLines = 3) {
@@ -74901,7 +79565,7 @@ function renderDiffContent(containerEl, diffLines, contextLines = 3) {
 }
 
 // src/features/chat/rendering/todoUtils.ts
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 function getTodoStatusIcon(status) {
   return status === "completed" ? "check" : "dot";
 }
@@ -74914,7 +79578,7 @@ function renderTodoItems(container, todos) {
     const item = container.createDiv({ cls: `claudian-todo-item claudian-todo-${todo.status}` });
     const icon = item.createSpan({ cls: "claudian-todo-status-icon" });
     icon.setAttribute("aria-hidden", "true");
-    (0, import_obsidian23.setIcon)(icon, getTodoStatusIcon(todo.status));
+    (0, import_obsidian24.setIcon)(icon, getTodoStatusIcon(todo.status));
     const text = item.createSpan({ cls: "claudian-todo-text" });
     text.setText(getTodoDisplayText(todo));
   }
@@ -74926,7 +79590,7 @@ function setToolIcon(el, name) {
   if (icon === MCP_ICON_MARKER) {
     el.innerHTML = MCP_ICON_SVG;
   } else {
-    (0, import_obsidian24.setIcon)(el, icon);
+    (0, import_obsidian25.setIcon)(el, icon);
   }
 }
 function getToolName(name, input) {
@@ -75153,7 +79817,7 @@ function appendToolLink(parent, title, url2) {
   linkEl.setAttribute("target", "_blank");
   linkEl.setAttribute("rel", "noopener noreferrer");
   const iconEl = linkEl.createSpan({ cls: "claudian-tool-link-icon" });
-  (0, import_obsidian24.setIcon)(iconEl, "external-link");
+  (0, import_obsidian25.setIcon)(iconEl, "external-link");
   linkEl.createSpan({ cls: "claudian-tool-link-title", text: title });
 }
 function isPlaceholderWebSearchResult(result) {
@@ -75349,10 +80013,10 @@ function renderApplyPatchExpanded(container, input, result) {
     const linesEl = container.createDiv({ cls: "claudian-tool-lines" });
     for (const change of changes) {
       if (!change || typeof change !== "object") continue;
-      const path21 = typeof change.path === "string" ? change.path : "";
+      const path27 = typeof change.path === "string" ? change.path : "";
       const kind = typeof change.kind === "string" ? change.kind : "change";
-      if (!path21) continue;
-      linesEl.createDiv({ cls: "claudian-tool-line", text: `${kind}: ${path21}` });
+      if (!path27) continue;
+      linesEl.createDiv({ cls: "claudian-tool-line", text: `${kind}: ${path27}` });
     }
     return;
   }
@@ -75466,12 +80130,12 @@ function setTodoWriteStatus(statusEl, input) {
   const status = isComplete ? "completed" : "running";
   const ariaLabel = isComplete ? "Status: completed" : "Status: in progress";
   resetStatusElement(statusEl, `status-${status}`, ariaLabel);
-  if (isComplete) (0, import_obsidian24.setIcon)(statusEl, "check");
+  if (isComplete) (0, import_obsidian25.setIcon)(statusEl, "check");
 }
 function setToolStatus(statusEl, status) {
   resetStatusElement(statusEl, `status-${status}`, `Status: ${status}`);
   const icon = STATUS_ICONS[status];
-  if (icon) (0, import_obsidian24.setIcon)(statusEl, icon);
+  if (icon) (0, import_obsidian25.setIcon)(statusEl, icon);
 }
 function renderTodoWriteResult(container, input) {
   container.empty();
@@ -75745,6 +80409,14 @@ var InputController = class {
     var _a3, _b2, _c;
     return (_c = (_b2 = (_a3 = this.deps).getAgentService) == null ? void 0 : _b2.call(_a3)) != null ? _c : null;
   }
+  getAuxiliaryModel() {
+    var _a3, _b2, _c, _d2, _e, _f;
+    return (_f = (_e = (_b2 = (_a3 = this.deps).getAuxiliaryModel) == null ? void 0 : _b2.call(_a3)) != null ? _e : (_d2 = (_c = this.getAgentService()) == null ? void 0 : _c.getAuxiliaryModel) == null ? void 0 : _d2.call(_c)) != null ? _f : null;
+  }
+  syncInstructionRefineModelOverride(instructionRefineService) {
+    var _a3, _b2;
+    (_b2 = instructionRefineService.setModelOverride) == null ? void 0 : _b2.call(instructionRefineService, (_a3 = this.getAuxiliaryModel()) != null ? _a3 : void 0);
+  }
   getActiveProviderId() {
     var _a3, _b2, _c, _d2, _e, _f;
     const agentService = this.getAgentService();
@@ -75897,7 +80569,7 @@ var InputController = class {
     if (this.deps.ensureServiceInitialized) {
       const ready = await this.deps.ensureServiceInitialized();
       if (!ready) {
-        new import_obsidian25.Notice("Failed to initialize agent service. Please try again.");
+        new import_obsidian26.Notice("Failed to initialize agent service. Please try again.");
         streamController.hideThinkingIndicator();
         state.isStreaming = false;
         this.activeStreamingAssistantMessage = null;
@@ -75907,7 +80579,7 @@ var InputController = class {
     }
     const agentService = this.getAgentService();
     if (!agentService) {
-      new import_obsidian25.Notice("Agent service not available. Please reload the plugin.");
+      new import_obsidian26.Notice("Agent service not available. Please reload the plugin.");
       this.activeStreamingAssistantMessage = null;
       this.resetProviderMessageBoundaryState();
       return;
@@ -76273,7 +80945,7 @@ var InputController = class {
       });
     } catch (e2) {
       this.restoreQueuedMessageAfterSteerFailure(queuedMessage);
-      new import_obsidian25.Notice("Failed to steer the queued Codex message. It is still available.");
+      new import_obsidian26.Notice("Failed to steer the queued Codex message. It is still available.");
     }
   }
   restoreQueuedMessageAfterSteerFailure(message) {
@@ -76514,7 +81186,7 @@ var InputController = class {
             const currentPrompt = plugin.settings.systemPrompt;
             plugin.settings.systemPrompt = appendMarkdownSnippet(currentPrompt, finalInstruction);
             await plugin.saveSettings();
-            new import_obsidian25.Notice("Instruction added to custom system prompt");
+            new import_obsidian26.Notice("Instruction added to custom system prompt");
             instructionModeManager == null ? void 0 : instructionModeManager.clear();
           },
           onReject: () => {
@@ -76523,6 +81195,7 @@ var InputController = class {
             instructionModeManager == null ? void 0 : instructionModeManager.clear();
           },
           onClarificationSubmit: async (response) => {
+            this.syncInstructionRefineModelOverride(instructionRefineService);
             const result2 = await instructionRefineService.continueConversation(response);
             if (wasCancelled) {
               return;
@@ -76531,7 +81204,7 @@ var InputController = class {
               if (result2.error === "Cancelled") {
                 return;
               }
-              new import_obsidian25.Notice(result2.error || "Failed to process response");
+              new import_obsidian26.Notice(result2.error || "Failed to process response");
               modal == null ? void 0 : modal.showError(result2.error || "Failed to process response");
               return;
             }
@@ -76544,6 +81217,7 @@ var InputController = class {
         }
       );
       modal.open();
+      this.syncInstructionRefineModelOverride(instructionRefineService);
       instructionRefineService.resetConversation();
       const result = await instructionRefineService.refineInstruction(
         rawInstruction,
@@ -76557,7 +81231,7 @@ var InputController = class {
           instructionModeManager == null ? void 0 : instructionModeManager.clear();
           return;
         }
-        new import_obsidian25.Notice(result.error || "Failed to refine instruction");
+        new import_obsidian26.Notice(result.error || "Failed to refine instruction");
         modal.showError(result.error || "Failed to refine instruction");
         instructionModeManager == null ? void 0 : instructionModeManager.clear();
         return;
@@ -76567,13 +81241,13 @@ var InputController = class {
       } else if (result.refinedInstruction) {
         modal.showConfirmation(result.refinedInstruction);
       } else {
-        new import_obsidian25.Notice("No instruction received");
+        new import_obsidian26.Notice("No instruction received");
         modal.showError("No instruction received");
         instructionModeManager == null ? void 0 : instructionModeManager.clear();
       }
     } catch (error48) {
       const errorMsg = error48 instanceof Error ? error48.message : "Unknown error";
-      new import_obsidian25.Notice(`Error: ${errorMsg}`);
+      new import_obsidian26.Notice(`Error: ${errorMsg}`);
       modal == null ? void 0 : modal.showError(errorMsg);
       instructionModeManager == null ? void 0 : instructionModeManager.clear();
     }
@@ -76641,7 +81315,7 @@ var InputController = class {
     const selected = Object.values(result)[0];
     const selectedValue = Array.isArray(selected) ? selected[0] : selected;
     if (typeof selectedValue !== "string") {
-      new import_obsidian25.Notice(`Unexpected approval selection: "${String(selectedValue)}"`);
+      new import_obsidian26.Notice(`Unexpected approval selection: "${String(selectedValue)}"`);
       return "cancel";
     }
     const decision = optionDecisionMap.get(selectedValue);
@@ -76672,14 +81346,14 @@ var InputController = class {
   showInlineQuestion(parentEl, inputContainerEl, input, setPending, signal, config2) {
     this.deps.streamController.hideThinkingIndicator();
     this.hideInputContainer(inputContainerEl);
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       const inline = new InlineAskUserQuestion(
         parentEl,
         input,
         (result) => {
           setPending(null);
           this.restoreInputContainer(inputContainerEl);
-          resolve5(result);
+          resolve9(result);
         },
         signal,
         config2
@@ -76706,14 +81380,14 @@ var InputController = class {
     const enrichedInput = state.planFilePath ? { ...input, planFilePath: state.planFilePath } : input;
     const renderContent = (el, markdown) => this.deps.renderer.renderContent(el, markdown);
     const planPathPrefix = this.getActiveCapabilities().planPathPrefix;
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       const inline = new InlineExitPlanMode(
         parentEl,
         enrichedInput,
         (decision) => {
           this.pendingExitPlanModeInline = null;
           this.restoreInputContainer(inputContainerEl);
-          resolve5(decision);
+          resolve9(decision);
         },
         signal,
         renderContent,
@@ -76756,7 +81430,7 @@ var InputController = class {
     }
     this.hideInputContainer(inputContainerEl);
     this.pendingPlanApprovalInvalidated = false;
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve9, reject) => {
       const inline = new InlinePlanApproval(
         parentEl,
         (decision) => {
@@ -76764,7 +81438,7 @@ var InputController = class {
           this.pendingPlanApprovalInvalidated = false;
           this.pendingPlanApproval = null;
           this.restoreInputContainer(inputContainerEl);
-          resolve5({ decision, invalidated });
+          resolve9({ decision, invalidated });
         }
       );
       this.pendingPlanApproval = inline;
@@ -76812,7 +81486,7 @@ var InputController = class {
     const { conversationController } = this.deps;
     const capabilities = this.getActiveCapabilities();
     if (!isBuiltInCommandSupported(command, capabilities)) {
-      new import_obsidian25.Notice(`/${command.name} is not supported by this provider.`);
+      new import_obsidian26.Notice(`/${command.name} is not supported by this provider.`);
       return;
     }
     switch (command.action) {
@@ -76822,14 +81496,14 @@ var InputController = class {
       case "add-dir": {
         const externalContextSelector = this.deps.getExternalContextSelector();
         if (!externalContextSelector) {
-          new import_obsidian25.Notice("External context selector not available.");
+          new import_obsidian26.Notice("External context selector not available.");
           return;
         }
         const result = externalContextSelector.addExternalContext(args);
         if (result.success) {
-          new import_obsidian25.Notice(`Added external context: ${result.normalizedPath}`);
+          new import_obsidian26.Notice(`Added external context: ${result.normalizedPath}`);
         } else {
-          new import_obsidian25.Notice(result.error);
+          new import_obsidian26.Notice(result.error);
         }
         break;
       }
@@ -76838,18 +81512,18 @@ var InputController = class {
         break;
       case "fork": {
         if (!this.getActiveCapabilities().supportsFork) {
-          new import_obsidian25.Notice("Fork is not supported by this provider.");
+          new import_obsidian26.Notice("Fork is not supported by this provider.");
           return;
         }
         if (!this.deps.onForkAll) {
-          new import_obsidian25.Notice("Fork not available.");
+          new import_obsidian26.Notice("Fork not available.");
           return;
         }
         await this.deps.onForkAll();
         break;
       }
       default:
-        new import_obsidian25.Notice(`Unknown command: ${command.action}`);
+        new import_obsidian26.Notice(`Unknown command: ${command.action}`);
     }
   }
   // ============================================
@@ -76876,7 +81550,7 @@ var InputController = class {
     this.destroyResumeDropdown();
     const conversations = plugin.getConversationList();
     if (conversations.length === 0) {
-      new import_obsidian25.Notice("No conversations to resume");
+      new import_obsidian26.Notice("No conversations to resume");
       return;
     }
     const openConversation = (_a3 = this.deps.openConversation) != null ? _a3 : ((id) => conversationController.switchTo(id));
@@ -76890,7 +81564,7 @@ var InputController = class {
           this.destroyResumeDropdown();
           openConversation(id).catch((err) => {
             const msg = err instanceof Error ? err.message : String(err);
-            new import_obsidian25.Notice(`Failed to open conversation: ${msg}`);
+            new import_obsidian26.Notice(`Failed to open conversation: ${msg}`);
           });
         },
         onDismiss: () => {
@@ -77028,7 +81702,7 @@ var NavigationController = class {
 };
 
 // src/features/chat/controllers/SelectionController.ts
-var import_obsidian26 = require("obsidian");
+var import_obsidian27 = require("obsidian");
 
 // src/shared/components/SelectionHighlight.ts
 var import_state = require("@codemirror/state");
@@ -77133,7 +81807,7 @@ var SelectionController = class {
   // ============================================
   poll() {
     var _a3;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian26.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
     if (!view) {
       this.clearWhenMarkdownContextIsUnavailable();
       return;
@@ -77358,7 +82032,7 @@ var SelectionController = class {
 };
 
 // src/features/chat/controllers/StreamController.ts
-var import_obsidian29 = require("obsidian");
+var import_obsidian30 = require("obsidian");
 
 // src/core/tools/todo.ts
 function isValidTodoItem(item) {
@@ -77395,7 +82069,7 @@ function adapterOwnsTool(adapter, toolName) {
 }
 
 // src/features/chat/rendering/SubagentRenderer.ts
-var import_obsidian27 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 var SUBAGENT_TOOL_STATUS_ICONS = {
   completed: "check",
   error: "x",
@@ -77432,10 +82106,9 @@ function setPromptText(promptBodyEl, prompt) {
   textEl.setText(prompt || "No prompt provided");
 }
 function updateSyncHeaderAria(state) {
-  const toolCount = state.info.toolCalls.length;
   state.headerEl.setAttribute(
     "aria-label",
-    `Subagent task: ${truncateDescription(state.info.description)} - ${toolCount} tool uses - Status: ${state.info.status} - click to expand`
+    `Subagent task: ${truncateDescription(state.info.description)} - Status: ${state.info.status} - click to expand`
   );
   state.statusEl.setAttribute("aria-label", `Status: ${state.info.status}`);
 }
@@ -77455,7 +82128,7 @@ function setSubagentToolStatus(view, status) {
   view.statusEl.setAttribute("aria-label", `Status: ${status}`);
   const statusIcon = SUBAGENT_TOOL_STATUS_ICONS[status];
   if (statusIcon) {
-    (0, import_obsidian27.setIcon)(view.statusEl, statusIcon);
+    (0, import_obsidian28.setIcon)(view.statusEl, statusIcon);
   }
 }
 function updateSubagentToolView(view, toolCall) {
@@ -77560,11 +82233,9 @@ function createSubagentBlock(parentEl, taskToolId, taskInput) {
   headerEl.setAttribute("role", "button");
   const iconEl = headerEl.createDiv({ cls: "claudian-subagent-icon" });
   iconEl.setAttribute("aria-hidden", "true");
-  (0, import_obsidian27.setIcon)(iconEl, getToolIcon(TOOL_TASK));
+  (0, import_obsidian28.setIcon)(iconEl, getToolIcon(TOOL_TASK));
   const labelEl = headerEl.createDiv({ cls: "claudian-subagent-label" });
   labelEl.setText(truncateDescription(description));
-  const countEl = headerEl.createDiv({ cls: "claudian-subagent-count" });
-  countEl.setText("0 tool uses");
   const statusEl = headerEl.createDiv({ cls: "claudian-subagent-status status-running" });
   statusEl.setAttribute("aria-label", "Status: running");
   const contentEl = wrapperEl.createDiv({ cls: "claudian-subagent-content" });
@@ -77578,7 +82249,6 @@ function createSubagentBlock(parentEl, taskToolId, taskInput) {
     contentEl,
     headerEl,
     labelEl,
-    countEl,
     statusEl,
     promptSectionEl: promptSection.wrapperEl,
     promptBodyEl: promptSection.bodyEl,
@@ -77615,8 +82285,6 @@ function addSubagentToolCall(state, toolCall) {
     return;
   }
   state.info.toolCalls.push(toolCall);
-  const toolCount = state.info.toolCalls.length;
-  state.countEl.setText(`${toolCount} tool uses`);
   const toolView = createSubagentToolView(state.toolsContainerEl, toolCall);
   state.toolElements.set(toolCall.id, toolView);
   updateSyncHeaderAria(state);
@@ -77636,16 +82304,15 @@ function finalizeSubagentBlock(state, result, isError) {
   state.info.status = isError ? "error" : "completed";
   state.info.result = result;
   state.labelEl.setText(truncateDescription(state.info.description));
-  state.countEl.setText(`${state.info.toolCalls.length} tool uses`);
   state.statusEl.className = "claudian-subagent-status";
   state.statusEl.addClass(`status-${state.info.status}`);
   state.statusEl.empty();
   if (state.info.status === "completed") {
-    (0, import_obsidian27.setIcon)(state.statusEl, "check");
+    (0, import_obsidian28.setIcon)(state.statusEl, "check");
     state.wrapperEl.removeClass("error");
     state.wrapperEl.addClass("done");
   } else {
-    (0, import_obsidian27.setIcon)(state.statusEl, "x");
+    (0, import_obsidian28.setIcon)(state.statusEl, "x");
     state.wrapperEl.removeClass("done");
     state.wrapperEl.addClass("error");
   }
@@ -77767,7 +82434,7 @@ function createAsyncSubagentBlock(parentEl, taskToolId, taskInput) {
   headerEl.setAttribute("aria-label", `Background task: ${description} - Initializing - click to expand`);
   const iconEl = headerEl.createDiv({ cls: "claudian-subagent-icon" });
   iconEl.setAttribute("aria-hidden", "true");
-  (0, import_obsidian27.setIcon)(iconEl, getToolIcon(TOOL_TASK));
+  (0, import_obsidian28.setIcon)(iconEl, getToolIcon(TOOL_TASK));
   const labelEl = headerEl.createDiv({ cls: "claudian-subagent-label" });
   labelEl.setText(truncateDescription(description));
   const statusTextEl = headerEl.createDiv({ cls: "claudian-subagent-status-text" });
@@ -77806,9 +82473,9 @@ function finalizeAsyncSubagent(state, result, isError) {
   state.statusEl.addClass(`status-${isError ? "error" : "completed"}`);
   state.statusEl.empty();
   if (isError) {
-    (0, import_obsidian27.setIcon)(state.statusEl, "x");
+    (0, import_obsidian28.setIcon)(state.statusEl, "x");
   } else {
-    (0, import_obsidian27.setIcon)(state.statusEl, "check");
+    (0, import_obsidian28.setIcon)(state.statusEl, "check");
   }
   if (isError) {
     state.wrapperEl.addClass("error");
@@ -77826,7 +82493,7 @@ function markAsyncSubagentOrphaned(state) {
   state.statusTextEl.setText("Orphaned");
   state.statusEl.className = "claudian-subagent-status status-error";
   state.statusEl.empty();
-  (0, import_obsidian27.setIcon)(state.statusEl, "alert-circle");
+  (0, import_obsidian28.setIcon)(state.statusEl, "alert-circle");
   state.wrapperEl.addClass("error");
   state.wrapperEl.addClass("orphaned");
   renderAsyncContentLikeSync(state.contentEl, state.info, "orphaned");
@@ -77853,7 +82520,7 @@ function renderStoredAsyncSubagent(parentEl, subagent) {
   );
   const iconEl = headerEl.createDiv({ cls: "claudian-subagent-icon" });
   iconEl.setAttribute("aria-hidden", "true");
-  (0, import_obsidian27.setIcon)(iconEl, getToolIcon(TOOL_TASK));
+  (0, import_obsidian28.setIcon)(iconEl, getToolIcon(TOOL_TASK));
   const labelEl = headerEl.createDiv({ cls: "claudian-subagent-label" });
   labelEl.setText(truncateDescription(subagent.description));
   const statusTextEl = headerEl.createDiv({ cls: "claudian-subagent-status-text" });
@@ -77874,13 +82541,13 @@ function renderStoredAsyncSubagent(parentEl, subagent) {
   statusEl.setAttribute("aria-label", `Status: ${statusAriaLabel}`);
   switch (displayStatus) {
     case "completed":
-      (0, import_obsidian27.setIcon)(statusEl, "check");
+      (0, import_obsidian28.setIcon)(statusEl, "check");
       break;
     case "error":
-      (0, import_obsidian27.setIcon)(statusEl, "x");
+      (0, import_obsidian28.setIcon)(statusEl, "x");
       break;
     case "orphaned":
-      (0, import_obsidian27.setIcon)(statusEl, "alert-circle");
+      (0, import_obsidian28.setIcon)(statusEl, "alert-circle");
       break;
   }
   const contentEl = wrapperEl.createDiv({ cls: "claudian-subagent-content" });
@@ -77891,7 +82558,7 @@ function renderStoredAsyncSubagent(parentEl, subagent) {
 }
 
 // src/features/chat/rendering/WriteEditRenderer.ts
-var import_obsidian28 = require("obsidian");
+var import_obsidian29 = require("obsidian");
 function shortenPath2(filePath, maxLength = 40) {
   if (!filePath) return "file";
   const normalized = filePath.replace(/\\/g, "/");
@@ -77932,7 +82599,7 @@ function createWriteEditBlock(parentEl, toolCall) {
   headerEl.setAttribute("aria-label", `${toolName}: ${shortenPath2(filePath)} - click to expand`);
   const iconEl = headerEl.createDiv({ cls: "claudian-write-edit-icon" });
   iconEl.setAttribute("aria-hidden", "true");
-  (0, import_obsidian28.setIcon)(iconEl, getToolIcon(toolName));
+  (0, import_obsidian29.setIcon)(iconEl, getToolIcon(toolName));
   const nameEl = headerEl.createDiv({ cls: "claudian-write-edit-name" });
   nameEl.setText(toolName);
   const summaryEl = headerEl.createDiv({ cls: "claudian-write-edit-summary" });
@@ -77973,7 +82640,7 @@ function finalizeWriteEditBlock(state, isError) {
   state.statusEl.empty();
   if (isError) {
     state.statusEl.addClass("status-error");
-    (0, import_obsidian28.setIcon)(state.statusEl, "x");
+    (0, import_obsidian29.setIcon)(state.statusEl, "x");
     state.statusEl.setAttribute("aria-label", "Status: error");
     if (!state.diffLines) {
       state.contentEl.empty();
@@ -78009,7 +82676,7 @@ function renderStoredWriteEdit(parentEl, toolCall) {
   headerEl.setAttribute("role", "button");
   const iconEl = headerEl.createDiv({ cls: "claudian-write-edit-icon" });
   iconEl.setAttribute("aria-hidden", "true");
-  (0, import_obsidian28.setIcon)(iconEl, getToolIcon(toolName));
+  (0, import_obsidian29.setIcon)(iconEl, getToolIcon(toolName));
   const nameEl = headerEl.createDiv({ cls: "claudian-write-edit-name" });
   nameEl.setText(toolName);
   const summaryEl = headerEl.createDiv({ cls: "claudian-write-edit-summary" });
@@ -78021,7 +82688,7 @@ function renderStoredWriteEdit(parentEl, toolCall) {
   const statusEl = headerEl.createDiv({ cls: "claudian-write-edit-status" });
   if (isError) {
     statusEl.addClass("status-error");
-    (0, import_obsidian28.setIcon)(statusEl, "x");
+    (0, import_obsidian29.setIcon)(statusEl, "x");
   }
   const contentEl = wrapperEl.createDiv({ cls: "claudian-write-edit-content" });
   const row = contentEl.createDiv({ cls: "claudian-write-edit-diff-row" });
@@ -78892,7 +83559,7 @@ var _StreamController = class _StreamController {
     setTimeout(() => {
       const { vault } = this.deps.plugin.app;
       const file2 = vault.getAbstractFileByPath(relativePath);
-      if (file2 instanceof import_obsidian29.TFile) {
+      if (file2 instanceof import_obsidian30.TFile) {
         vault.trigger("modify", file2);
       } else {
         const parentDir = relativePath.includes("/") ? relativePath.substring(0, relativePath.lastIndexOf("/")) : "";
@@ -78954,7 +83621,7 @@ _StreamController.THINKING_INDICATOR_DELAY = 400;
 var StreamController = _StreamController;
 
 // src/features/chat/rendering/MessageRenderer.ts
-var import_obsidian30 = require("obsidian");
+var import_obsidian31 = require("obsidian");
 
 // src/utils/fileLink.ts
 var WIKILINK_PATTERN_SOURCE = "(?<!!)\\[\\[([^\\]|#^]+)(?:#[^\\]|]+)?(?:\\^[^\\]|]+)?(?:\\|[^\\]]+)?\\]\\]";
@@ -79137,9 +83804,9 @@ var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set([
   "ico"
 ]);
 var IMAGE_EMBED_PATTERN = /!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
-function isImagePath(path21) {
+function isImagePath(path27) {
   var _a3;
-  const ext = (_a3 = path21.split(".").pop()) == null ? void 0 : _a3.toLowerCase();
+  const ext = (_a3 = path27.split(".").pop()) == null ? void 0 : _a3.toLowerCase();
   return ext ? IMAGE_EXTENSIONS.has(ext) : false;
 }
 function resolveImageFile(app, imagePath, mediaFolder) {
@@ -79639,7 +84306,7 @@ var _MessageRenderer = class _MessageRenderer {
         this.app,
         this.plugin.settings.mediaFolder
       );
-      await import_obsidian30.MarkdownRenderer.renderMarkdown(
+      await import_obsidian31.MarkdownRenderer.renderMarkdown(
         processedMarkdown,
         el,
         "",
@@ -79776,7 +84443,7 @@ var _MessageRenderer = class _MessageRenderer {
       try {
         await ((_a3 = this.rewindCallback) == null ? void 0 : _a3.call(this, messageId));
       } catch (err) {
-        new import_obsidian30.Notice(t("chat.rewind.failed", { error: err instanceof Error ? err.message : "Unknown error" }));
+        new import_obsidian31.Notice(t("chat.rewind.failed", { error: err instanceof Error ? err.message : "Unknown error" }));
       }
     });
   }
@@ -79793,7 +84460,7 @@ var _MessageRenderer = class _MessageRenderer {
       try {
         await ((_a3 = this.forkCallback) == null ? void 0 : _a3.call(this, messageId));
       } catch (err) {
-        new import_obsidian30.Notice(t("chat.fork.failed", { error: err instanceof Error ? err.message : "Unknown error" }));
+        new import_obsidian31.Notice(t("chat.fork.failed", { error: err instanceof Error ? err.message : "Unknown error" }));
       }
     });
   }
@@ -79825,7 +84492,7 @@ _MessageRenderer.COPY_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14"
 var MessageRenderer = _MessageRenderer;
 
 // src/features/chat/services/BangBashService.ts
-var import_child_process9 = require("child_process");
+var import_child_process7 = require("child_process");
 var TIMEOUT_MS = 3e4;
 var MAX_BUFFER = 1024 * 1024;
 var BangBashService = class {
@@ -79834,8 +84501,8 @@ var BangBashService = class {
     this.enhancedPath = enhancedPath;
   }
   execute(command) {
-    return new Promise((resolve5) => {
-      (0, import_child_process9.exec)(command, {
+    return new Promise((resolve9) => {
+      (0, import_child_process7.exec)(command, {
         cwd: this.cwd,
         env: { ...process.env, PATH: this.enhancedPath },
         timeout: TIMEOUT_MS,
@@ -79844,7 +84511,7 @@ var BangBashService = class {
       }, (error48, stdout, stderr) => {
         if (error48 && "killed" in error48 && error48.killed) {
           const isMaxBuffer = "code" in error48 && error48.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER";
-          resolve5({
+          resolve9({
             command,
             stdout: stdout != null ? stdout : "",
             stderr: stderr != null ? stderr : "",
@@ -79853,7 +84520,7 @@ var BangBashService = class {
           });
           return;
         }
-        resolve5({
+        resolve9({
           command,
           stdout: stdout != null ? stdout : "",
           stderr: stderr != null ? stderr : "",
@@ -79867,7 +84534,7 @@ var BangBashService = class {
 // src/features/chat/services/SubagentManager.ts
 var import_fs6 = require("fs");
 var import_os4 = require("os");
-var import_path30 = require("path");
+var import_path31 = require("path");
 var _SubagentManager = class _SubagentManager {
   constructor(onStateChange, taskResultInterpreter = ProviderRegistry.getTaskResultInterpreter()) {
     this.syncSubagents = /* @__PURE__ */ new Map();
@@ -80633,7 +85300,7 @@ var _SubagentManager = class _SubagentManager {
     return Array.from(roots);
   }
   isTrustedOutputPath(fullOutputPath) {
-    if (!(0, import_path30.isAbsolute)(fullOutputPath)) {
+    if (!(0, import_path31.isAbsolute)(fullOutputPath)) {
       return false;
     }
     if (!fullOutputPath.toLowerCase().endsWith(_SubagentManager.TRUSTED_OUTPUT_EXT)) {
@@ -80646,7 +85313,7 @@ var _SubagentManager = class _SubagentManager {
       return false;
     }
     return _SubagentManager.TRUSTED_TMP_ROOTS.some(
-      (root) => resolvedPath === root || resolvedPath.startsWith(`${root}${import_path30.sep}`)
+      (root) => resolvedPath === root || resolvedPath.startsWith(`${root}${import_path31.sep}`)
     );
   }
 };
@@ -80979,7 +85646,7 @@ var ChatState = class {
 };
 
 // src/features/chat/ui/BangBashModeManager.ts
-var import_obsidian31 = require("obsidian");
+var import_obsidian32 = require("obsidian");
 var BangBashModeManager = class {
   constructor(inputEl, callbacks) {
     this.state = { active: false, rawCommand: "" };
@@ -81049,7 +85716,7 @@ var BangBashModeManager = class {
       this.clear();
       await this.callbacks.onSubmit(rawCommand);
     } catch (e2) {
-      new import_obsidian31.Notice(`Command failed: ${e2 instanceof Error ? e2.message : String(e2)}`);
+      new import_obsidian32.Notice(`Command failed: ${e2 instanceof Error ? e2.message : String(e2)}`);
     } finally {
       this.isSubmitting = false;
     }
@@ -81066,13 +85733,13 @@ var BangBashModeManager = class {
 };
 
 // src/features/chat/ui/FileContext.ts
-var import_obsidian35 = require("obsidian");
+var import_obsidian36 = require("obsidian");
 
 // src/shared/mention/MentionDropdownController.ts
-var import_obsidian32 = require("obsidian");
+var import_obsidian33 = require("obsidian");
 
 // src/utils/externalContext.ts
-var fs20 = __toESM(require("fs"));
+var fs27 = __toESM(require("fs"));
 init_path();
 function normalizePathForComparison3(p) {
   return normalizePathForComparison(p);
@@ -81132,7 +85799,7 @@ function buildExternalContextDisplayEntries(externalContexts) {
 }
 function validateDirectoryPath(p) {
   try {
-    const stats = fs20.statSync(p);
+    const stats = fs27.statSync(p);
     if (!stats.isDirectory()) {
       return { valid: false, error: "Path exists but is not a directory" };
     }
@@ -81160,8 +85827,8 @@ function isDuplicatePath(newPath, existingPaths) {
 }
 
 // src/utils/externalContextScanner.ts
-var fs21 = __toESM(require("fs"));
-var path18 = __toESM(require("path"));
+var fs28 = __toESM(require("fs"));
+var path24 = __toESM(require("path"));
 init_path();
 var CACHE_TTL_MS = 3e4;
 var MAX_FILES_PER_PATH = 1e3;
@@ -81207,25 +85874,25 @@ var ExternalContextScanner = class {
     if (depth > MAX_DEPTH) return [];
     const files = [];
     try {
-      if (!fs21.existsSync(dir)) return [];
-      const stat = fs21.statSync(dir);
+      if (!fs28.existsSync(dir)) return [];
+      const stat = fs28.statSync(dir);
       if (!stat.isDirectory()) return [];
-      const entries = fs21.readdirSync(dir, { withFileTypes: true });
+      const entries = fs28.readdirSync(dir, { withFileTypes: true });
       for (const entry of entries) {
         if (entry.name.startsWith(".")) continue;
         if (SKIP_DIRECTORIES.has(entry.name)) continue;
         if (entry.isSymbolicLink()) continue;
-        const fullPath = path18.join(dir, entry.name);
+        const fullPath = path24.join(dir, entry.name);
         if (entry.isDirectory()) {
           const subFiles = this.scanDirectory(fullPath, contextRoot, depth + 1);
           files.push(...subFiles);
         } else if (entry.isFile()) {
           try {
-            const fileStat = fs21.statSync(fullPath);
+            const fileStat = fs28.statSync(fullPath);
             files.push({
               path: fullPath,
               name: entry.name,
-              relativePath: path18.relative(contextRoot, fullPath),
+              relativePath: path24.relative(contextRoot, fullPath),
               contextRoot,
               mtime: fileStat.mtimeMs
             });
@@ -81683,17 +86350,17 @@ var MentionDropdownController = class {
             break;
           case "agent":
           case "agent-folder":
-            (0, import_obsidian32.setIcon)(iconEl, "bot");
+            (0, import_obsidian33.setIcon)(iconEl, "bot");
             break;
           case "context-file":
-            (0, import_obsidian32.setIcon)(iconEl, "folder-open");
+            (0, import_obsidian33.setIcon)(iconEl, "folder-open");
             break;
           case "folder":
           case "context-folder":
-            (0, import_obsidian32.setIcon)(iconEl, "folder");
+            (0, import_obsidian33.setIcon)(iconEl, "folder");
             break;
           default:
-            (0, import_obsidian32.setIcon)(iconEl, "file-text");
+            (0, import_obsidian33.setIcon)(iconEl, "file-text");
         }
         const textEl = itemEl.createSpan({ cls: "claudian-mention-text" });
         switch (item.type) {
@@ -81840,7 +86507,7 @@ var MentionDropdownController = class {
 };
 
 // src/shared/mention/VaultMentionCache.ts
-var import_obsidian33 = require("obsidian");
+var import_obsidian34 = require("obsidian");
 var VaultFileCache = class {
   constructor(app, options = {}) {
     this.app = app;
@@ -81919,7 +86586,7 @@ var VaultFolderCache = class {
     }
   }
   loadFolders() {
-    return this.app.vault.getAllLoadedFiles().filter((file2) => file2 instanceof import_obsidian33.TFolder && isVisibleFolder(file2));
+    return this.app.vault.getAllLoadedFiles().filter((file2) => file2 instanceof import_obsidian34.TFolder && isVisibleFolder(file2));
   }
 };
 
@@ -82104,11 +86771,11 @@ var FileContextState = class {
       this.attachedFiles.add(file2);
     }
   }
-  attachFile(path21) {
-    this.attachedFiles.add(path21);
+  attachFile(path27) {
+    this.attachedFiles.add(path27);
   }
-  detachFile(path21) {
-    this.attachedFiles.delete(path21);
+  detachFile(path27) {
+    this.attachedFiles.delete(path27);
   }
   clearAttachments() {
     this.attachedFiles.clear();
@@ -82132,7 +86799,7 @@ var FileContextState = class {
 };
 
 // src/features/chat/ui/file-context/view/FileChipsView.ts
-var import_obsidian34 = require("obsidian");
+var import_obsidian35 = require("obsidian");
 var FileChipsView = class {
   constructor(containerEl, callbacks) {
     this.containerEl = containerEl;
@@ -82160,7 +86827,7 @@ var FileChipsView = class {
   renderFileChip(filePath, onRemove) {
     const chipEl = this.fileIndicatorEl.createDiv({ cls: "claudian-file-chip" });
     const iconEl = chipEl.createSpan({ cls: "claudian-file-chip-icon" });
-    (0, import_obsidian34.setIcon)(iconEl, "file-text");
+    (0, import_obsidian35.setIcon)(iconEl, "file-text");
     const normalizedPath = filePath.replace(/\\/g, "/");
     const filename = normalizedPath.split("/").pop() || filePath;
     const nameEl = chipEl.createSpan({ cls: "claudian-file-chip-name" });
@@ -82207,14 +86874,14 @@ var FileContextManager = class {
       },
       onOpenFile: async (filePath) => {
         const file2 = this.app.vault.getAbstractFileByPath(filePath);
-        if (!(file2 instanceof import_obsidian35.TFile)) {
-          new import_obsidian35.Notice(`Could not open file: ${filePath}`);
+        if (!(file2 instanceof import_obsidian36.TFile)) {
+          new import_obsidian36.Notice(`Could not open file: ${filePath}`);
           return;
         }
         try {
           await this.app.workspace.getLeaf().openFile(file2);
         } catch (error48) {
-          new import_obsidian35.Notice(`Failed to open file: ${error48 instanceof Error ? error48.message : String(error48)}`);
+          new import_obsidian36.Notice(`Failed to open file: ${error48 instanceof Error ? error48.message : String(error48)}`);
         }
       }
     });
@@ -82244,10 +86911,10 @@ var FileContextManager = class {
       }
     );
     this.deleteEventRef = this.app.vault.on("delete", (file2) => {
-      if (file2 instanceof import_obsidian35.TFile) this.handleFileDeleted(file2.path);
+      if (file2 instanceof import_obsidian36.TFile) this.handleFileDeleted(file2.path);
     });
     this.renameEventRef = this.app.vault.on("rename", (file2, oldPath) => {
-      if (file2 instanceof import_obsidian35.TFile) this.handleFileRenamed(oldPath, file2.path);
+      if (file2 instanceof import_obsidian36.TFile) this.handleFileRenamed(oldPath, file2.path);
     });
   }
   /** Returns the current note path (shown as chip). */
@@ -82471,8 +87138,8 @@ var FileContextManager = class {
 };
 
 // src/features/chat/ui/ImageContext.ts
-var import_obsidian36 = require("obsidian");
-var path19 = __toESM(require("path"));
+var import_obsidian37 = require("obsidian");
+var path25 = __toESM(require("path"));
 var MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 var IMAGE_EXTENSIONS2 = {
   ".jpg": "image/jpeg",
@@ -82618,12 +87285,12 @@ var ImageContextManager = class {
     return file2.type.startsWith("image/") && this.getMediaType(file2.name) !== null;
   }
   getMediaType(filename) {
-    const ext = path19.extname(filename).toLowerCase();
+    const ext = path25.extname(filename).toLowerCase();
     return IMAGE_EXTENSIONS2[ext] || null;
   }
   async addImageFromFile(file2, source) {
     if (!this.enabled) {
-      new import_obsidian36.Notice("Image attachments are not supported by this provider.");
+      new import_obsidian37.Notice("Image attachments are not supported by this provider.");
       return false;
     }
     if (file2.size > MAX_IMAGE_SIZE) {
@@ -82732,7 +87399,7 @@ var ImageContextManager = class {
   }
   truncateName(name, maxLen) {
     if (name.length <= maxLen) return name;
-    const ext = path19.extname(name);
+    const ext = path25.extname(name);
     const base = name.slice(0, name.length - ext.length);
     const truncatedBase = base.slice(0, maxLen - ext.length - 3);
     return `${truncatedBase}...${ext}`;
@@ -82751,13 +87418,13 @@ var ImageContextManager = class {
         userMessage = `${message} (Permission denied)`;
       }
     }
-    new import_obsidian36.Notice(userMessage);
+    new import_obsidian37.Notice(userMessage);
   }
 };
 
 // src/features/chat/ui/InputToolbar.ts
-var import_obsidian37 = require("obsidian");
-var path20 = __toESM(require("path"));
+var import_obsidian38 = require("obsidian");
+var path26 = __toESM(require("path"));
 init_path();
 var ModelSelector = class {
   constructor(parentEl, callbacks) {
@@ -82769,7 +87436,8 @@ var ModelSelector = class {
       if (!this.isOpen) {
         return;
       }
-      if (this.container.contains(event.target)) {
+      const target = event.target;
+      if (target instanceof Node && this.container.contains(target)) {
         return;
       }
       this.closeDropdown();
@@ -82778,6 +87446,10 @@ var ModelSelector = class {
     this.container = parentEl.createDiv({ cls: "claudian-model-selector" });
     document.addEventListener("pointerdown", this.onDocumentPointerDown, true);
     this.render();
+  }
+  destroy() {
+    document.removeEventListener("pointerdown", this.onDocumentPointerDown, true);
+    this.closeDropdown();
   }
   getAvailableModels() {
     var _a3, _b2;
@@ -82812,11 +87484,11 @@ var ModelSelector = class {
     const labelEl = this.buttonEl.createSpan({ cls: "claudian-model-label" });
     labelEl.setText((displayModel == null ? void 0 : displayModel.label) || "Unknown");
     const chevronEl = this.buttonEl.createSpan({ cls: "claudian-model-chevron" });
-    chevronEl.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+    chevronEl.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
     this.buttonEl.setAttribute("aria-expanded", this.isOpen ? "true" : "false");
   }
   renderOptions() {
-    var _a3, _b2, _c;
+    var _a3, _b2, _c, _d2, _e, _f, _g;
     if (!this.dropdownEl) return;
     this.dropdownEl.empty();
     const currentModel = this.callbacks.getSettings().model;
@@ -82844,11 +87516,15 @@ var ModelSelector = class {
         if (groupName === this.activeGroup) {
           tabEl.addClass("selected");
         }
-        const firstModel = groups.get(groupName)[0];
-        const groupIcon = (_c = firstModel == null ? void 0 : firstModel.providerIcon) != null ? _c : (_b2 = (_a3 = this.callbacks.getUIConfig()).getProviderIcon) == null ? void 0 : _b2.call(_a3);
+        const firstModel = (_a3 = groups.get(groupName)) == null ? void 0 : _a3[0];
+        const groupIcon = (_d2 = firstModel == null ? void 0 : firstModel.providerIcon) != null ? _d2 : (_c = (_b2 = this.callbacks.getUIConfig()).getProviderIcon) == null ? void 0 : _c.call(_b2);
         const showTabIcon = providerId !== "opencode";
         if (showTabIcon && groupIcon) {
-          tabEl.appendChild(createProviderIconSvg(groupIcon));
+          tabEl.appendChild(createProviderIconSvg(groupIcon, {
+            className: "claudian-model-provider-icon",
+            height: 12,
+            width: 12
+          }));
         }
         tabEl.createSpan({ text: groupName });
         tabEl.addEventListener("click", (e2) => {
@@ -82867,9 +87543,13 @@ var ModelSelector = class {
       if (model.value === currentModel) {
         option.addClass("selected");
       }
-      const icon = (_c = model.providerIcon) != null ? _c : (_b2 = (_a3 = this.callbacks.getUIConfig()).getProviderIcon) == null ? void 0 : _b2.call(_a3);
+      const icon = (_g = model.providerIcon) != null ? _g : (_f = (_e = this.callbacks.getUIConfig()).getProviderIcon) == null ? void 0 : _f.call(_e);
       if (icon) {
-        option.appendChild(createProviderIconSvg(icon));
+        option.appendChild(createProviderIconSvg(icon, {
+          className: "claudian-model-provider-icon",
+          height: 12,
+          width: 12
+        }));
       }
       const textWrap = option.createDiv({ cls: "claudian-model-option-content" });
       textWrap.createSpan({ cls: "claudian-model-option-label", text: model.label });
@@ -82903,28 +87583,74 @@ var ModelSelector = class {
     this.syncDropdownState();
   }
 };
-function createProviderIconSvg(icon) {
-  if (icon.dataUrl) {
-    const img = document.createElement("img");
-    img.src = icon.dataUrl;
-    img.width = 12;
-    img.height = 12;
-    img.alt = "";
-    img.classList.add("claudian-model-provider-icon", "claudian-model-provider-image");
-    return img;
+var ModeSelector = class {
+  constructor(parentEl, callbacks) {
+    this.labelEl = null;
+    this.toggleEl = null;
+    this.callbacks = callbacks;
+    this.container = parentEl.createDiv({ cls: "claudian-mode-selector" });
+    this.render();
   }
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", icon.viewBox);
-  svg.setAttribute("width", "12");
-  svg.setAttribute("height", "12");
-  svg.classList.add("claudian-model-provider-icon");
-  const path21 = document.createElementNS(NS, "path");
-  path21.setAttribute("d", icon.path);
-  path21.setAttribute("fill", "currentColor");
-  svg.appendChild(path21);
-  return svg;
-}
+  getSelectorConfig() {
+    var _a3, _b2, _c;
+    return (_c = (_b2 = (_a3 = this.callbacks.getUIConfig()).getModeSelector) == null ? void 0 : _b2.call(_a3, this.callbacks.getSettings())) != null ? _c : null;
+  }
+  render() {
+    this.container.empty();
+    this.labelEl = this.container.createSpan({ cls: "claudian-mode-label" });
+    this.toggleEl = this.container.createDiv({ cls: "claudian-toggle-switch" });
+    this.toggleEl.addEventListener("click", () => this.toggle());
+    this.updateDisplay();
+  }
+  /** Resolves the active/inactive option pair for a two-option toggle. */
+  resolveOptionPair(selectorConfig) {
+    var _a3;
+    const [first, second] = selectorConfig.options;
+    const active = selectorConfig.activeValue ? (_a3 = selectorConfig.options.find((option) => option.value === selectorConfig.activeValue)) != null ? _a3 : second : second;
+    const inactive = active.value === first.value ? second : first;
+    return { active, inactive };
+  }
+  updateDisplay() {
+    var _a3;
+    if (!this.toggleEl || !this.labelEl) {
+      return;
+    }
+    const selectorConfig = this.getSelectorConfig();
+    if (!selectorConfig || selectorConfig.options.length !== 2) {
+      this.container.style.display = "none";
+      return;
+    }
+    this.container.style.display = "";
+    const { active, inactive } = this.resolveOptionPair(selectorConfig);
+    const currentOption = (_a3 = selectorConfig.options.find((option) => option.value === selectorConfig.value)) != null ? _a3 : selectorConfig.options[0];
+    const isActive = currentOption.value === active.value;
+    this.labelEl.setText(currentOption.label || selectorConfig.label);
+    this.labelEl.toggleClass("active", isActive);
+    if (isActive) {
+      this.toggleEl.addClass("active");
+    } else {
+      this.toggleEl.removeClass("active");
+    }
+    const titleParts = [`${inactive.label} <-> ${active.label}`];
+    if (currentOption.description) {
+      titleParts.push(currentOption.description);
+    }
+    this.container.setAttribute("title", titleParts.join("\n"));
+  }
+  renderOptions() {
+    this.updateDisplay();
+  }
+  async toggle() {
+    const selectorConfig = this.getSelectorConfig();
+    if (!selectorConfig || selectorConfig.options.length !== 2) {
+      return;
+    }
+    const { active, inactive } = this.resolveOptionPair(selectorConfig);
+    const nextValue = selectorConfig.value === active.value ? inactive.value : active.value;
+    await this.callbacks.onModeChange(nextValue);
+    this.updateDisplay();
+  }
+};
 var ThinkingBudgetSelector = class {
   constructor(parentEl, callbacks) {
     this.effortEl = null;
@@ -82948,15 +87674,17 @@ var ThinkingBudgetSelector = class {
     this.updateDisplay();
   }
   renderEffortGears() {
+    var _a3;
     if (!this.effortGearsEl) return;
     this.effortGearsEl.empty();
     const currentEffort = this.callbacks.getSettings().effortLevel;
     const uiConfig = this.callbacks.getUIConfig();
-    const model = this.callbacks.getSettings().model;
-    const options = uiConfig.getReasoningOptions(model);
+    const settings11 = this.callbacks.getSettings();
+    const model = settings11.model;
+    const options = uiConfig.getReasoningOptions(model, settings11);
     const currentInfo = options.find((e2) => e2.value === currentEffort);
     const currentEl = this.effortGearsEl.createDiv({ cls: "claudian-thinking-current" });
-    currentEl.setText((currentInfo == null ? void 0 : currentInfo.label) || "High");
+    currentEl.setText((currentInfo == null ? void 0 : currentInfo.label) || ((_a3 = options[0]) == null ? void 0 : _a3.label) || "High");
     const optionsEl = this.effortGearsEl.createDiv({ cls: "claudian-thinking-options" });
     for (const effort of [...options].reverse()) {
       const gearEl = optionsEl.createDiv({ cls: "claudian-thinking-gear" });
@@ -82972,21 +87700,22 @@ var ThinkingBudgetSelector = class {
     }
   }
   renderBudgetGears() {
-    var _a3;
+    var _a3, _b2;
     if (!this.budgetGearsEl) return;
     this.budgetGearsEl.empty();
     const currentBudget = this.callbacks.getSettings().thinkingBudget;
     const uiConfig = this.callbacks.getUIConfig();
-    const model = this.callbacks.getSettings().model;
-    const options = uiConfig.getReasoningOptions(model);
+    const settings11 = this.callbacks.getSettings();
+    const model = settings11.model;
+    const options = uiConfig.getReasoningOptions(model, settings11);
     const currentBudgetInfo = options.find((b10) => b10.value === currentBudget);
     const currentEl = this.budgetGearsEl.createDiv({ cls: "claudian-thinking-current" });
-    currentEl.setText((currentBudgetInfo == null ? void 0 : currentBudgetInfo.label) || "Off");
+    currentEl.setText((currentBudgetInfo == null ? void 0 : currentBudgetInfo.label) || ((_a3 = options[0]) == null ? void 0 : _a3.label) || "Off");
     const optionsEl = this.budgetGearsEl.createDiv({ cls: "claudian-thinking-options" });
     for (const budget of [...options].reverse()) {
       const gearEl = optionsEl.createDiv({ cls: "claudian-thinking-gear" });
       gearEl.setText(budget.label);
-      const tokens = (_a3 = budget.tokens) != null ? _a3 : 0;
+      const tokens = (_b2 = budget.tokens) != null ? _b2 : 0;
       gearEl.setAttribute("title", tokens > 0 ? `${tokens.toLocaleString()} tokens` : "Disabled");
       if (budget.value === currentBudget) {
         gearEl.addClass("selected");
@@ -82999,15 +87728,25 @@ var ThinkingBudgetSelector = class {
     }
   }
   updateDisplay() {
+    var _a3;
     const capabilities = this.callbacks.getCapabilities();
     if (capabilities.reasoningControl === "none") {
       if (this.effortEl) this.effortEl.style.display = "none";
       if (this.budgetEl) this.budgetEl.style.display = "none";
       return;
     }
-    const model = this.callbacks.getSettings().model;
+    const settings11 = this.callbacks.getSettings();
+    const model = settings11.model;
     const uiConfig = this.callbacks.getUIConfig();
-    const adaptive = uiConfig.isAdaptiveReasoningModel(model);
+    const options = uiConfig.getReasoningOptions(model, settings11);
+    const defaultValue = uiConfig.getDefaultReasoningValue(model, settings11);
+    const shouldHide = options.length === 0 || options.length === 1 && ((_a3 = options[0]) == null ? void 0 : _a3.value) === defaultValue;
+    if (shouldHide) {
+      if (this.effortEl) this.effortEl.style.display = "none";
+      if (this.budgetEl) this.budgetEl.style.display = "none";
+      return;
+    }
+    const adaptive = uiConfig.isAdaptiveReasoningModel(model, settings11);
     if (this.effortEl) {
       this.effortEl.style.display = adaptive ? "" : "none";
     }
@@ -83025,9 +87764,14 @@ var PermissionToggle = class {
   constructor(parentEl, callbacks) {
     this.toggleEl = null;
     this.labelEl = null;
+    this.visible = true;
     this.callbacks = callbacks;
     this.container = parentEl.createDiv({ cls: "claudian-permission-toggle" });
     this.render();
+  }
+  setVisible(visible) {
+    this.visible = visible;
+    this.updateDisplay();
   }
   render() {
     this.container.empty();
@@ -83046,7 +87790,7 @@ var PermissionToggle = class {
     if (!this.toggleEl || !this.labelEl) return;
     const toggleConfig = this.getToggleConfig();
     const capabilities = this.callbacks.getCapabilities();
-    if (!toggleConfig) {
+    if (!this.visible || !toggleConfig) {
       this.container.style.display = "none";
       return;
     }
@@ -83092,7 +87836,7 @@ var ServiceTierToggle = class {
     this.container.empty();
     this.buttonEl = this.container.createDiv({ cls: "claudian-service-tier-button" });
     this.iconEl = this.buttonEl.createSpan({ cls: "claudian-service-tier-icon" });
-    (0, import_obsidian37.setIcon)(this.iconEl, "zap");
+    (0, import_obsidian38.setIcon)(this.iconEl, "zap");
     this.updateDisplay();
     this.buttonEl.addEventListener("click", () => this.toggle());
   }
@@ -83169,28 +87913,28 @@ var ExternalContextSelector = class {
     this.renderDropdown();
     if (invalidPaths.length > 0) {
       const pathNames = invalidPaths.map((p) => this.shortenPath(p)).join(", ");
-      new import_obsidian37.Notice(`Removed ${invalidPaths.length} invalid external context path(s): ${pathNames}`, 5e3);
+      new import_obsidian38.Notice(`Removed ${invalidPaths.length} invalid external context path(s): ${pathNames}`, 5e3);
       (_a3 = this.onPersistenceChangeCallback) == null ? void 0 : _a3.call(this, [...this.persistentPaths]);
     }
   }
-  togglePersistence(path21) {
+  togglePersistence(path27) {
     var _a3;
-    if (this.persistentPaths.has(path21)) {
-      this.persistentPaths.delete(path21);
+    if (this.persistentPaths.has(path27)) {
+      this.persistentPaths.delete(path27);
     } else {
-      if (!isValidDirectoryPath(path21)) {
-        new import_obsidian37.Notice(`Cannot persist "${this.shortenPath(path21)}" - directory no longer exists`, 4e3);
+      if (!isValidDirectoryPath(path27)) {
+        new import_obsidian38.Notice(`Cannot persist "${this.shortenPath(path27)}" - directory no longer exists`, 4e3);
         return;
       }
-      this.persistentPaths.add(path21);
+      this.persistentPaths.add(path27);
     }
     (_a3 = this.onPersistenceChangeCallback) == null ? void 0 : _a3.call(this, [...this.persistentPaths]);
     this.renderDropdown();
   }
   mergePersistentPaths() {
     const pathSet = new Set(this.externalContextPaths);
-    for (const path21 of this.persistentPaths) {
-      pathSet.add(path21);
+    for (const path27 of this.persistentPaths) {
+      pathSet.add(path27);
     }
     this.externalContextPaths = [...pathSet];
   }
@@ -83237,7 +87981,7 @@ var ExternalContextSelector = class {
     }
     const expandedPath = expandHomePath(cleanPath);
     const normalizedPath = normalizePathForFilesystem(expandedPath);
-    if (!path20.isAbsolute(normalizedPath)) {
+    if (!path26.isAbsolute(normalizedPath)) {
       return { success: false, error: "Path must be absolute. Usage: /add-dir /absolute/path" };
     }
     const validation = validateDirectoryPath(normalizedPath);
@@ -83275,7 +88019,7 @@ var ExternalContextSelector = class {
     this.container.empty();
     const iconWrapper = this.container.createDiv({ cls: "claudian-external-context-icon-wrapper" });
     this.iconEl = iconWrapper.createDiv({ cls: "claudian-external-context-icon" });
-    (0, import_obsidian37.setIcon)(this.iconEl, "folder");
+    (0, import_obsidian38.setIcon)(this.iconEl, "folder");
     this.badgeEl = iconWrapper.createDiv({ cls: "claudian-external-context-badge" });
     this.updateDisplay();
     iconWrapper.addEventListener("click", (e2) => {
@@ -83296,12 +88040,12 @@ var ExternalContextSelector = class {
       if (!result.canceled && result.filePaths.length > 0) {
         const selectedPath = result.filePaths[0];
         if (isDuplicatePath(selectedPath, this.externalContextPaths)) {
-          new import_obsidian37.Notice("This folder is already added as an external context.", 3e3);
+          new import_obsidian38.Notice("This folder is already added as an external context.", 3e3);
           return;
         }
         const conflict = findConflictingPath(selectedPath, this.externalContextPaths);
         if (conflict) {
-          new import_obsidian37.Notice(this.formatConflictMessage(selectedPath, conflict), 5e3);
+          new import_obsidian38.Notice(this.formatConflictMessage(selectedPath, conflict), 5e3);
           return;
         }
         this.externalContextPaths = [...this.externalContextPaths, selectedPath];
@@ -83310,7 +88054,7 @@ var ExternalContextSelector = class {
         this.renderDropdown();
       }
     } catch (e2) {
-      new import_obsidian37.Notice("Unable to open folder picker.", 5e3);
+      new import_obsidian38.Notice("Unable to open folder picker.", 5e3);
     }
   }
   /** Formats a conflict error message for display. */
@@ -83340,14 +88084,14 @@ var ExternalContextSelector = class {
         if (isPersistent) {
           lockBtn.addClass("locked");
         }
-        (0, import_obsidian37.setIcon)(lockBtn, isPersistent ? "lock" : "unlock");
+        (0, import_obsidian38.setIcon)(lockBtn, isPersistent ? "lock" : "unlock");
         lockBtn.setAttribute("title", isPersistent ? "Persistent (click to make session-only)" : "Session-only (click to persist)");
         lockBtn.addEventListener("click", (e2) => {
           e2.stopPropagation();
           this.togglePersistence(pathStr);
         });
         const removeBtn = itemEl.createSpan({ cls: "claudian-external-context-remove" });
-        (0, import_obsidian37.setIcon)(removeBtn, "x");
+        (0, import_obsidian38.setIcon)(removeBtn, "x");
         removeBtn.setAttribute("title", "Remove path");
         removeBtn.addEventListener("click", (e2) => {
           e2.stopPropagation();
@@ -83359,8 +88103,8 @@ var ExternalContextSelector = class {
   /** Shorten path for display (replace home dir with ~) */
   shortenPath(fullPath) {
     try {
-      const os11 = require("os");
-      const homeDir = os11.homedir();
+      const os16 = require("os");
+      const homeDir = os16.homedir();
       const normalize3 = (value) => value.replace(/\\/g, "/");
       const normalizedFull = normalize3(fullPath);
       const normalizedHome = normalize3(homeDir);
@@ -83398,6 +88142,8 @@ var McpServerSelector = class {
     this.iconEl = null;
     this.badgeEl = null;
     this.dropdownEl = null;
+    this.summaryEl = null;
+    this.summaryTextEl = null;
     this.mcpManager = null;
     this.enabledServers = /* @__PURE__ */ new Set();
     this.onChangeCallback = null;
@@ -83475,6 +88221,9 @@ var McpServerSelector = class {
     this.iconEl = iconWrapper.createDiv({ cls: "claudian-mcp-selector-icon" });
     this.iconEl.innerHTML = MCP_ICON_SVG;
     this.badgeEl = iconWrapper.createDiv({ cls: "claudian-mcp-selector-badge" });
+    this.summaryEl = this.container.createDiv({ cls: "claudian-mcp-selector-summary" });
+    this.summaryEl.createSpan({ cls: "claudian-mcp-selector-summary-label", text: "MCP" });
+    this.summaryTextEl = this.summaryEl.createSpan({ cls: "claudian-mcp-selector-summary-text" });
     this.updateDisplay();
     this.dropdownEl = this.container.createDiv({ cls: "claudian-mcp-selector-dropdown" });
     this.renderDropdown();
@@ -83488,7 +88237,10 @@ var McpServerSelector = class {
     this.pruneEnabledServers();
     this.dropdownEl.empty();
     const headerEl = this.dropdownEl.createDiv({ cls: "claudian-mcp-selector-header" });
-    headerEl.setText("MCP Servers");
+    const enabledNames = this.getEnabledServerNames();
+    headerEl.setText(
+      enabledNames.length > 0 ? `MCP Servers \u2022 ${enabledNames.length} active` : "MCP Servers"
+    );
     const listEl = this.dropdownEl.createDiv({ cls: "claudian-mcp-selector-list" });
     const allServers = ((_a3 = this.mcpManager) == null ? void 0 : _a3.getServers()) || [];
     const servers = allServers.filter((s4) => s4.enabled);
@@ -83548,8 +88300,9 @@ var McpServerSelector = class {
   updateDisplay() {
     var _a3;
     this.pruneEnabledServers();
-    if (!this.iconEl || !this.badgeEl) return;
-    const count = this.enabledServers.size;
+    if (!this.iconEl || !this.badgeEl || !this.summaryEl || !this.summaryTextEl) return;
+    const enabledNames = this.getEnabledServerNames();
+    const count = enabledNames.length;
     const hasServers = (((_a3 = this.mcpManager) == null ? void 0 : _a3.getServers().length) || 0) > 0;
     if (!hasServers || !this.visible) {
       this.container.style.display = "none";
@@ -83558,7 +88311,13 @@ var McpServerSelector = class {
     this.container.style.display = "";
     if (count > 0) {
       this.iconEl.addClass("active");
-      this.iconEl.setAttribute("title", `${count} MCP server${count > 1 ? "s" : ""} enabled (click to manage)`);
+      this.iconEl.setAttribute(
+        "title",
+        `${count} MCP server${count > 1 ? "s" : ""} active: ${enabledNames.join(", ")}`
+      );
+      this.summaryEl.style.display = "inline-flex";
+      this.summaryEl.setAttribute("title", enabledNames.join(", "));
+      this.summaryTextEl.setText(this.formatEnabledSummary(enabledNames));
       if (count > 1) {
         this.badgeEl.setText(String(count));
         this.badgeEl.addClass("visible");
@@ -83567,9 +88326,26 @@ var McpServerSelector = class {
       }
     } else {
       this.iconEl.removeClass("active");
-      this.iconEl.setAttribute("title", "MCP servers (click to enable)");
+      this.iconEl.setAttribute("title", "MCP servers available (click to enable)");
       this.badgeEl.removeClass("visible");
+      this.summaryEl.style.display = "none";
+      this.summaryEl.setAttribute("title", "");
+      this.summaryTextEl.setText("");
     }
+  }
+  getEnabledServerNames() {
+    var _a3, _b2;
+    const orderedNames = (_b2 = (_a3 = this.mcpManager) == null ? void 0 : _a3.getServers().filter((server) => server.enabled && this.enabledServers.has(server.name)).map((server) => server.name)) != null ? _b2 : [];
+    if (orderedNames.length > 0) {
+      return orderedNames;
+    }
+    return Array.from(this.enabledServers).sort((left, right) => left.localeCompare(right));
+  }
+  formatEnabledSummary(enabledNames) {
+    if (enabledNames.length <= 2) {
+      return enabledNames.join(", ");
+    }
+    return `${enabledNames.slice(0, 2).join(", ")} +${enabledNames.length - 2}`;
   }
 };
 var ContextUsageMeter = class {
@@ -83655,8 +88431,10 @@ function createInputToolbar(parentEl, callbacks) {
   const externalContextSelector = new ExternalContextSelector(parentEl, callbacks);
   const mcpServerSelector = new McpServerSelector(parentEl);
   const permissionToggle = new PermissionToggle(parentEl, callbacks);
+  const modeSelector = new ModeSelector(parentEl, callbacks);
   return {
     modelSelector,
+    modeSelector,
     thinkingBudgetSelector,
     serviceTierToggle,
     contextUsageMeter,
@@ -83785,7 +88563,7 @@ var InstructionModeManager = class {
 };
 
 // src/features/chat/ui/NavigationSidebar.ts
-var import_obsidian38 = require("obsidian");
+var import_obsidian39 = require("obsidian");
 var NavigationSidebar = class {
   constructor(parentEl, messagesEl) {
     this.parentEl = parentEl;
@@ -83802,7 +88580,7 @@ var NavigationSidebar = class {
   }
   createButton(cls, icon, label) {
     const btn = this.container.createDiv({ cls: `claudian-nav-btn ${cls}` });
-    (0, import_obsidian38.setIcon)(btn, icon);
+    (0, import_obsidian39.setIcon)(btn, icon);
     btn.setAttribute("aria-label", label);
     return btn;
   }
@@ -83860,7 +88638,7 @@ var NavigationSidebar = class {
 };
 
 // src/features/chat/ui/StatusPanel.ts
-var import_obsidian39 = require("obsidian");
+var import_obsidian40 = require("obsidian");
 var MAX_BASH_OUTPUTS = 50;
 var StatusPanel = class {
   constructor() {
@@ -84024,7 +88802,7 @@ var StatusPanel = class {
     this.todoHeaderEl.empty();
     const icon = document.createElement("span");
     icon.className = "claudian-status-panel-icon";
-    (0, import_obsidian39.setIcon)(icon, getToolIcon(TOOL_TODO_WRITE));
+    (0, import_obsidian40.setIcon)(icon, getToolIcon(TOOL_TODO_WRITE));
     this.todoHeaderEl.appendChild(icon);
     const label = document.createElement("span");
     label.className = "claudian-status-panel-label";
@@ -84034,7 +88812,7 @@ var StatusPanel = class {
       if (completedCount === totalCount && totalCount > 0) {
         const status = document.createElement("span");
         status.className = "claudian-status-panel-status status-completed";
-        (0, import_obsidian39.setIcon)(status, "check");
+        (0, import_obsidian40.setIcon)(status, "check");
         this.todoHeaderEl.appendChild(status);
       }
       if (currentTask) {
@@ -84136,7 +88914,7 @@ var StatusPanel = class {
     const headerIconEl = document.createElement("span");
     headerIconEl.className = "claudian-tool-icon";
     headerIconEl.setAttribute("aria-hidden", "true");
-    (0, import_obsidian39.setIcon)(headerIconEl, "terminal");
+    (0, import_obsidian40.setIcon)(headerIconEl, "terminal");
     this.bashHeaderEl.appendChild(headerIconEl);
     const latest = Array.from(this.currentBashOutputs.values()).at(-1);
     const headerLabelEl = document.createElement("span");
@@ -84156,8 +88934,8 @@ var StatusPanel = class {
     if (!this.isBashExpanded && latest) {
       summaryStatusEl.classList.add(`status-${latest.status}`);
       summaryStatusEl.setAttribute("aria-label", t("chat.bangBash.statusLabel", { status: latest.status }));
-      if (latest.status === "completed") (0, import_obsidian39.setIcon)(summaryStatusEl, "check");
-      if (latest.status === "error") (0, import_obsidian39.setIcon)(summaryStatusEl, "x");
+      if (latest.status === "completed") (0, import_obsidian40.setIcon)(summaryStatusEl, "check");
+      if (latest.status === "error") (0, import_obsidian40.setIcon)(summaryStatusEl, "x");
     } else {
       summaryStatusEl.style.display = "none";
     }
@@ -84195,7 +88973,7 @@ var StatusPanel = class {
     const entryIconEl = document.createElement("span");
     entryIconEl.className = "claudian-tool-icon";
     entryIconEl.setAttribute("aria-hidden", "true");
-    (0, import_obsidian39.setIcon)(entryIconEl, "dollar-sign");
+    (0, import_obsidian40.setIcon)(entryIconEl, "dollar-sign");
     entryHeaderEl.appendChild(entryIconEl);
     const entryLabelEl = document.createElement("span");
     entryLabelEl.className = "claudian-tool-label";
@@ -84205,8 +88983,8 @@ var StatusPanel = class {
     entryStatusEl.className = "claudian-tool-status";
     entryStatusEl.classList.add(`status-${info.status}`);
     entryStatusEl.setAttribute("aria-label", t("chat.bangBash.statusLabel", { status: info.status }));
-    if (info.status === "completed") (0, import_obsidian39.setIcon)(entryStatusEl, "check");
-    if (info.status === "error") (0, import_obsidian39.setIcon)(entryStatusEl, "x");
+    if (info.status === "completed") (0, import_obsidian40.setIcon)(entryStatusEl, "check");
+    if (info.status === "error") (0, import_obsidian40.setIcon)(entryStatusEl, "x");
     entryHeaderEl.appendChild(entryStatusEl);
     entryEl.appendChild(entryHeaderEl);
     const contentEl = document.createElement("div");
@@ -84250,7 +89028,7 @@ ${output}` : `$ ${latest.command}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch (e2) {
-      new import_obsidian39.Notice(t("chat.bangBash.copyFailed"));
+      new import_obsidian40.Notice(t("chat.bangBash.copyFailed"));
     }
   }
   appendActionButton(parent, name, ariaLabel, icon, action) {
@@ -84259,7 +89037,7 @@ ${output}` : `$ ${latest.command}`;
     el.setAttribute("role", "button");
     el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", ariaLabel);
-    (0, import_obsidian39.setIcon)(el, icon);
+    (0, import_obsidian40.setIcon)(el, icon);
     el.addEventListener("click", (e2) => {
       e2.stopPropagation();
       action();
@@ -84404,6 +89182,10 @@ function getTabSettingsSnapshot(tab, plugin) {
     getTabProviderId(tab, plugin)
   );
 }
+function getTabPermissionMode(tab, plugin) {
+  const permissionMode = getTabSettingsSnapshot(tab, plugin).permissionMode;
+  return typeof permissionMode === "string" && permissionMode ? permissionMode : "normal";
+}
 function getTabHiddenCommands(tab, plugin, conversation) {
   return getHiddenProviderCommandSet(
     plugin.settings,
@@ -84450,32 +89232,38 @@ async function updateTabProviderSettings(tab, plugin, update) {
   return snapshot;
 }
 function refreshTabProviderUI(tab, plugin) {
-  var _a3, _b2, _c, _d2, _e;
+  var _a3, _b2, _c, _d2, _e, _f, _g;
   const capabilities = getTabCapabilities(tab, plugin);
+  const permissionMode = getTabPermissionMode(tab, plugin);
   (_a3 = tab.ui.modelSelector) == null ? void 0 : _a3.updateDisplay();
   (_b2 = tab.ui.modelSelector) == null ? void 0 : _b2.renderOptions();
-  (_c = tab.ui.thinkingBudgetSelector) == null ? void 0 : _c.updateDisplay();
-  (_d2 = tab.ui.permissionToggle) == null ? void 0 : _d2.updateDisplay();
-  (_e = tab.ui.serviceTierToggle) == null ? void 0 : _e.updateDisplay();
+  (_c = tab.ui.modeSelector) == null ? void 0 : _c.updateDisplay();
+  (_d2 = tab.ui.modeSelector) == null ? void 0 : _d2.renderOptions();
+  (_e = tab.ui.thinkingBudgetSelector) == null ? void 0 : _e.updateDisplay();
+  (_f = tab.ui.permissionToggle) == null ? void 0 : _f.updateDisplay();
+  (_g = tab.ui.serviceTierToggle) == null ? void 0 : _g.updateDisplay();
   tab.dom.inputWrapper.toggleClass(
     "claudian-input-plan-mode",
-    plugin.settings.permissionMode === "plan" && capabilities.supportsPlanMode
+    permissionMode === "plan" && capabilities.supportsPlanMode
   );
 }
 function applyProviderUIGating(tab, plugin) {
-  var _a3, _b2, _c, _d2, _e, _f;
+  var _a3, _b2, _c, _d2, _e, _f, _g, _h;
   const capabilities = getTabCapabilities(tab, plugin);
+  const uiConfig = getTabChatUIConfig(tab, plugin);
   const mcpManager = capabilities.supportsMcpTools ? getProviderMcpManager(capabilities.providerId) : null;
+  const hasPermissionToggle = Boolean((_a3 = uiConfig.getPermissionModeToggle) == null ? void 0 : _a3.call(uiConfig));
   if (!capabilities.supportsMcpTools) {
-    (_a3 = tab.ui.mcpServerSelector) == null ? void 0 : _a3.clearEnabled();
+    (_b2 = tab.ui.mcpServerSelector) == null ? void 0 : _b2.clearEnabled();
   }
-  (_b2 = tab.ui.mcpServerSelector) == null ? void 0 : _b2.setVisible(capabilities.supportsMcpTools);
-  (_c = tab.ui.fileContextManager) == null ? void 0 : _c.setMcpManager(mcpManager);
-  (_d2 = tab.ui.fileContextManager) == null ? void 0 : _d2.setAgentService(
+  (_c = tab.ui.mcpServerSelector) == null ? void 0 : _c.setVisible(capabilities.supportsMcpTools);
+  (_d2 = tab.ui.permissionToggle) == null ? void 0 : _d2.setVisible(hasPermissionToggle);
+  (_e = tab.ui.fileContextManager) == null ? void 0 : _e.setMcpManager(mcpManager);
+  (_f = tab.ui.fileContextManager) == null ? void 0 : _f.setAgentService(
     ProviderWorkspaceRegistry.getAgentMentionProvider(capabilities.providerId)
   );
-  (_e = tab.ui.imageContextManager) == null ? void 0 : _e.setEnabled(capabilities.supportsImageAttachments);
-  (_f = tab.ui.contextUsageMeter) == null ? void 0 : _f.update(tab.state.usage);
+  (_g = tab.ui.imageContextManager) == null ? void 0 : _g.setEnabled(capabilities.supportsImageAttachments);
+  (_h = tab.ui.contextUsageMeter) == null ? void 0 : _h.update(tab.state.usage);
 }
 function syncTabProviderServices(tab, plugin) {
   var _a3, _b2, _c, _d2, _e;
@@ -84550,7 +89338,8 @@ function createTab(options) {
   const dom = buildTabDOM(contentEl);
   state.queueIndicatorEl = dom.queueIndicatorEl;
   const isBound = !!(conversation == null ? void 0 : conversation.id);
-  const draftModel = isBound ? null : resolveBlankTabModel(plugin, options.defaultProviderId);
+  const restoredDraftModel = typeof options.draftModel === "string" ? options.draftModel.trim() : "";
+  const draftModel = isBound ? null : restoredDraftModel || resolveBlankTabModel(plugin, options.defaultProviderId);
   const initialProviderId = (_a3 = conversation == null ? void 0 : conversation.providerId) != null ? _a3 : draftModel ? getEnabledProviderForModel(draftModel, plugin.settings) : DEFAULT_CHAT_PROVIDER_ID;
   const tab = {
     id,
@@ -84579,6 +89368,7 @@ function createTab(options) {
       fileContextManager: null,
       imageContextManager: null,
       modelSelector: null,
+      modeSelector: null,
       thinkingBudgetSelector: null,
       externalContextSelector: null,
       mcpServerSelector: null,
@@ -84824,7 +89614,7 @@ function initializeInputToolbar(tab, plugin, getProviderCatalogConfig, onProvide
     getSettings: () => getTabSettingsSnapshot(tab, plugin),
     getEnvironmentVariables: () => plugin.getActiveEnvironmentVariables(),
     onModelChange: async (model) => {
-      var _a4, _b2, _c, _d2, _e, _f, _g, _h, _i;
+      var _a4, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k;
       if (tab.lifecycleState === "blank") {
         const previousProvider = tab.providerId;
         tab.draftModel = model;
@@ -84832,32 +89622,37 @@ function initializeInputToolbar(tab, plugin, getProviderCatalogConfig, onProvide
           model,
           plugin.settings
         );
+        const didProviderChange = newProvider !== previousProvider;
         if (tab.service) {
           cleanupTabRuntime(tab);
         }
         tab.providerId = newProvider;
-        if (newProvider !== previousProvider) {
+        if (didProviderChange) {
           syncTabProviderServices(tab, plugin);
         }
         syncSlashCommandDropdownForProvider(tab, plugin, getProviderCatalogConfig);
-        onProviderChanged == null ? void 0 : onProviderChanged(newProvider);
         const uiConfig2 = ProviderRegistry.getChatUIConfig(newProvider);
         await updateTabProviderSettings(tab, plugin, (settings11) => {
           settings11.model = model;
           uiConfig2.applyModelDefaults(model, settings11);
         });
+        if (didProviderChange) {
+          await (onProviderChanged == null ? void 0 : onProviderChanged(newProvider));
+        }
         (_a4 = tab.ui.thinkingBudgetSelector) == null ? void 0 : _a4.updateDisplay();
         (_b2 = tab.ui.serviceTierToggle) == null ? void 0 : _b2.updateDisplay();
         (_c = tab.ui.modelSelector) == null ? void 0 : _c.updateDisplay();
-        (_d2 = tab.ui.modelSelector) == null ? void 0 : _d2.renderOptions();
+        (_d2 = tab.ui.modeSelector) == null ? void 0 : _d2.updateDisplay();
+        (_e = tab.ui.modelSelector) == null ? void 0 : _e.renderOptions();
+        (_f = tab.ui.modeSelector) == null ? void 0 : _f.renderOptions();
         applyProviderUIGating(tab, plugin);
         return;
       }
       const boundProvider = tab.providerId;
       const modelProvider = getProviderForModel(model, plugin.settings);
       if (modelProvider !== boundProvider) {
-        new import_obsidian40.Notice("Cannot switch provider on a bound session. Start a new tab instead.");
-        (_e = tab.ui.modelSelector) == null ? void 0 : _e.updateDisplay();
+        new import_obsidian41.Notice("Cannot switch provider on a bound session. Start a new tab instead.");
+        (_g = tab.ui.modelSelector) == null ? void 0 : _g.updateDisplay();
         return;
       }
       const uiConfig = getTabChatUIConfig(tab, plugin);
@@ -84865,10 +89660,10 @@ function initializeInputToolbar(tab, plugin, getProviderCatalogConfig, onProvide
         settings11.model = model;
         uiConfig.applyModelDefaults(model, settings11);
       });
-      (_f = tab.ui.thinkingBudgetSelector) == null ? void 0 : _f.updateDisplay();
-      (_g = tab.ui.serviceTierToggle) == null ? void 0 : _g.updateDisplay();
-      (_h = tab.ui.modelSelector) == null ? void 0 : _h.updateDisplay();
-      (_i = tab.ui.modelSelector) == null ? void 0 : _i.renderOptions();
+      (_h = tab.ui.thinkingBudgetSelector) == null ? void 0 : _h.updateDisplay();
+      (_i = tab.ui.serviceTierToggle) == null ? void 0 : _i.updateDisplay();
+      (_j2 = tab.ui.modelSelector) == null ? void 0 : _j2.updateDisplay();
+      (_k = tab.ui.modelSelector) == null ? void 0 : _k.renderOptions();
       const currentUsage = tab.state.usage;
       if (currentUsage) {
         const newContextWindow = uiConfig.getContextWindowSize(
@@ -84878,14 +89673,27 @@ function initializeInputToolbar(tab, plugin, getProviderCatalogConfig, onProvide
         tab.state.usage = recalculateUsageForModel(currentUsage, model, newContextWindow);
       }
     },
+    onModeChange: async (mode) => {
+      var _a4, _b2;
+      await updateTabProviderSettings(tab, plugin, (settings11) => {
+        var _a5, _b3;
+        (_b3 = (_a5 = getTabChatUIConfig(tab, plugin)).applyModeSelection) == null ? void 0 : _b3.call(_a5, mode, settings11);
+      });
+      (_a4 = tab.ui.modeSelector) == null ? void 0 : _a4.updateDisplay();
+      (_b2 = tab.ui.modeSelector) == null ? void 0 : _b2.renderOptions();
+    },
     onThinkingBudgetChange: async (budget) => {
       await updateTabProviderSettings(tab, plugin, (settings11) => {
+        var _a4, _b2;
         settings11.thinkingBudget = budget;
+        (_b2 = (_a4 = getTabChatUIConfig(tab, plugin)).applyReasoningSelection) == null ? void 0 : _b2.call(_a4, settings11.model, budget, settings11);
       });
     },
     onEffortLevelChange: async (effort) => {
       await updateTabProviderSettings(tab, plugin, (settings11) => {
+        var _a4, _b2;
         settings11.effortLevel = effort;
+        (_b2 = (_a4 = getTabChatUIConfig(tab, plugin)).applyReasoningSelection) == null ? void 0 : _b2.call(_a4, settings11.model, effort, settings11);
       });
     },
     onServiceTierChange: async (serviceTier) => {
@@ -84896,8 +89704,16 @@ function initializeInputToolbar(tab, plugin, getProviderCatalogConfig, onProvide
       (_a4 = tab.ui.serviceTierToggle) == null ? void 0 : _a4.updateDisplay();
     },
     onPermissionModeChange: async (mode) => {
-      plugin.settings.permissionMode = mode;
-      await plugin.saveSettings();
+      var _a4;
+      await updateTabProviderSettings(tab, plugin, (settings11) => {
+        const uiConfig = getTabChatUIConfig(tab, plugin);
+        if (uiConfig.applyPermissionMode) {
+          uiConfig.applyPermissionMode(mode, settings11);
+        } else {
+          settings11.permissionMode = mode;
+        }
+      });
+      (_a4 = tab.ui.permissionToggle) == null ? void 0 : _a4.updateDisplay();
       dom.inputWrapper.toggleClass(
         "claudian-input-plan-mode",
         mode === "plan" && getTabCapabilities(tab, plugin).supportsPlanMode
@@ -84905,6 +89721,7 @@ function initializeInputToolbar(tab, plugin, getProviderCatalogConfig, onProvide
     }
   });
   tab.ui.modelSelector = toolbarComponents.modelSelector;
+  tab.ui.modeSelector = toolbarComponents.modeSelector;
   tab.ui.thinkingBudgetSelector = toolbarComponents.thinkingBudgetSelector;
   tab.ui.contextUsageMeter = toolbarComponents.contextUsageMeter;
   tab.ui.externalContextSelector = toolbarComponents.externalContextSelector;
@@ -84991,7 +89808,7 @@ function resolveForkSource(tab, plugin) {
   const conversation = tab.conversationId ? plugin.getConversationSync(tab.conversationId) : null;
   const sourceSessionId = tab.service ? tab.service.resolveSessionIdForFork(conversation != null ? conversation : null) : ProviderRegistry.getConversationHistoryService((_a3 = conversation == null ? void 0 : conversation.providerId) != null ? _a3 : tab.providerId).resolveSessionIdForConversation(conversation);
   if (!sourceSessionId) {
-    new import_obsidian40.Notice(t("chat.fork.failed", { error: t("chat.fork.errorNoSession") }));
+    new import_obsidian41.Notice(t("chat.fork.failed", { error: t("chat.fork.errorNoSession") }));
     return null;
   }
   return {
@@ -85005,26 +89822,26 @@ function resolveForkSource(tab, plugin) {
 async function handleForkRequest(tab, plugin, userMessageId, forkRequestCallback) {
   const { state } = tab;
   if (!getTabCapabilities(tab, plugin).supportsFork) {
-    new import_obsidian40.Notice("Fork is not supported by this provider.");
+    new import_obsidian41.Notice("Fork is not supported by this provider.");
     return;
   }
   if (state.isStreaming) {
-    new import_obsidian40.Notice(t("chat.fork.unavailableStreaming"));
+    new import_obsidian41.Notice(t("chat.fork.unavailableStreaming"));
     return;
   }
   const msgs = state.messages;
   const userIdx = msgs.findIndex((m2) => m2.id === userMessageId);
   if (userIdx === -1) {
-    new import_obsidian40.Notice(t("chat.fork.failed", { error: t("chat.fork.errorMessageNotFound") }));
+    new import_obsidian41.Notice(t("chat.fork.failed", { error: t("chat.fork.errorMessageNotFound") }));
     return;
   }
   if (!msgs[userIdx].userMessageId) {
-    new import_obsidian40.Notice(t("chat.fork.unavailableNoUuid"));
+    new import_obsidian41.Notice(t("chat.fork.unavailableNoUuid"));
     return;
   }
   const rewindCtx = findRewindContext(msgs, userIdx);
   if (!rewindCtx.hasResponse || !rewindCtx.prevAssistantUuid) {
-    new import_obsidian40.Notice(t("chat.fork.unavailableNoResponse"));
+    new import_obsidian41.Notice(t("chat.fork.unavailableNoResponse"));
     return;
   }
   const source = resolveForkSource(tab, plugin);
@@ -85043,16 +89860,16 @@ async function handleForkRequest(tab, plugin, userMessageId, forkRequestCallback
 async function handleForkAll(tab, plugin, forkRequestCallback) {
   const { state } = tab;
   if (!getTabCapabilities(tab, plugin).supportsFork) {
-    new import_obsidian40.Notice("Fork is not supported by this provider.");
+    new import_obsidian41.Notice("Fork is not supported by this provider.");
     return;
   }
   if (state.isStreaming) {
-    new import_obsidian40.Notice(t("chat.fork.unavailableStreaming"));
+    new import_obsidian41.Notice(t("chat.fork.unavailableStreaming"));
     return;
   }
   const msgs = state.messages;
   if (msgs.length === 0) {
-    new import_obsidian40.Notice(t("chat.fork.commandNoMessages"));
+    new import_obsidian41.Notice(t("chat.fork.commandNoMessages"));
     return;
   }
   let lastAssistantUuid;
@@ -85063,7 +89880,7 @@ async function handleForkAll(tab, plugin, forkRequestCallback) {
     }
   }
   if (!lastAssistantUuid) {
-    new import_obsidian40.Notice(t("chat.fork.commandNoAssistantUuid"));
+    new import_obsidian41.Notice(t("chat.fork.commandNoAssistantUuid"));
     return;
   }
   const source = resolveForkSource(tab, plugin);
@@ -85238,6 +90055,10 @@ function initializeTabControllers(tab, plugin, component, arg4, arg5, arg6, arg7
     generateId: generateMessageId,
     resetInputHeight: () => {
     },
+    getAuxiliaryModel: () => {
+      var _a3, _b2, _c, _d2;
+      return (_d2 = (_c = (_b2 = (_a3 = tab.service) == null ? void 0 : _a3.getAuxiliaryModel) == null ? void 0 : _b2.call(_a3)) != null ? _c : tab.draftModel) != null ? _d2 : null;
+    },
     getAgentService: () => tab.service,
     getSubagentManager: () => services.subagentManager,
     getTabProviderId: () => getTabProviderId(tab, plugin),
@@ -85259,7 +90080,7 @@ function initializeTabControllers(tab, plugin, component, arg4, arg5, arg6, arg7
         applyProviderUIGating(tab, plugin);
         return true;
       } catch (error48) {
-        new import_obsidian40.Notice(error48 instanceof Error ? error48.message : "Failed to initialize chat service");
+        new import_obsidian41.Notice(error48 instanceof Error ? error48.message : "Failed to initialize chat service");
         return false;
       }
     },
@@ -85267,7 +90088,7 @@ function initializeTabControllers(tab, plugin, component, arg4, arg5, arg6, arg7
     onForkAll: forkRequestCallback ? () => handleForkAll(tab, plugin, forkRequestCallback) : void 0,
     restorePrePlanPermissionModeIfNeeded: () => {
       var _a3;
-      if (plugin.settings.permissionMode === "plan") {
+      if (getTabPermissionMode(tab, plugin) === "plan") {
         const restoreMode = (_a3 = tab.state.prePlanPermissionMode) != null ? _a3 : "normal";
         tab.state.prePlanPermissionMode = null;
         updatePlanModeUI(tab, plugin, restoreMode);
@@ -85420,7 +90241,7 @@ function deactivateTab(tab) {
   (_c = tab.controllers.canvasSelectionController) == null ? void 0 : _c.stop();
 }
 async function destroyTab(tab) {
-  var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o, _p2, _q, _r, _s;
+  var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2, _k, _l, _m, _n, _o, _p2, _q, _r, _s, _t;
   tab.lifecycleState = "closing";
   (_a3 = tab.controllers.selectionController) == null ? void 0 : _a3.stop();
   (_b2 = tab.controllers.selectionController) == null ? void 0 : _b2.clear();
@@ -85436,18 +90257,20 @@ async function destroyTab(tab) {
   (_j2 = tab.ui.fileContextManager) == null ? void 0 : _j2.destroy();
   (_k = tab.ui.slashCommandDropdown) == null ? void 0 : _k.destroy();
   tab.ui.slashCommandDropdown = null;
-  (_l = tab.ui.instructionModeManager) == null ? void 0 : _l.destroy();
+  (_l = tab.ui.modelSelector) == null ? void 0 : _l.destroy();
+  tab.ui.modelSelector = null;
+  (_m = tab.ui.instructionModeManager) == null ? void 0 : _m.destroy();
   tab.ui.instructionModeManager = null;
-  (_m = tab.ui.bangBashModeManager) == null ? void 0 : _m.destroy();
+  (_n = tab.ui.bangBashModeManager) == null ? void 0 : _n.destroy();
   tab.ui.bangBashModeManager = null;
-  (_n = tab.services.instructionRefineService) == null ? void 0 : _n.cancel();
-  (_o = tab.services.instructionRefineService) == null ? void 0 : _o.resetConversation();
+  (_o = tab.services.instructionRefineService) == null ? void 0 : _o.cancel();
+  (_p2 = tab.services.instructionRefineService) == null ? void 0 : _p2.resetConversation();
   tab.services.instructionRefineService = null;
-  (_p2 = tab.services.titleGenerationService) == null ? void 0 : _p2.cancel();
+  (_q = tab.services.titleGenerationService) == null ? void 0 : _q.cancel();
   tab.services.titleGenerationService = null;
-  (_q = tab.ui.statusPanel) == null ? void 0 : _q.destroy();
+  (_r = tab.ui.statusPanel) == null ? void 0 : _r.destroy();
   tab.ui.statusPanel = null;
-  (_r = tab.ui.navigationSidebar) == null ? void 0 : _r.destroy();
+  (_s = tab.ui.navigationSidebar) == null ? void 0 : _s.destroy();
   tab.ui.navigationSidebar = null;
   tab.services.subagentManager.orphanAllActive();
   tab.services.subagentManager.clear();
@@ -85455,7 +90278,7 @@ async function destroyTab(tab) {
     cleanup();
   }
   tab.dom.eventCleanups.length = 0;
-  (_s = tab.service) == null ? void 0 : _s.cleanup();
+  (_t = tab.service) == null ? void 0 : _t.cleanup();
   tab.service = null;
   tab.dom.contentEl.remove();
 }
@@ -85493,7 +90316,7 @@ function setupServiceCallbacks(tab, plugin) {
         var _a3, _b2, _c;
         const decision = (_b2 = await ((_a3 = tab.controllers.inputController) == null ? void 0 : _a3.handleExitPlanMode(input, signal))) != null ? _b2 : null;
         if (decision !== null && decision.type !== "feedback") {
-          if (plugin.settings.permissionMode === "plan") {
+          if (getTabPermissionMode(tab, plugin) === "plan") {
             const restoreMode = (_c = tab.state.prePlanPermissionMode) != null ? _c : "normal";
             tab.state.prePlanPermissionMode = null;
             updatePlanModeUI(tab, plugin, restoreMode);
@@ -85515,13 +90338,11 @@ function setupServiceCallbacks(tab, plugin) {
       renderAutoTriggeredTurn(tab, result);
     });
     tab.service.setPermissionModeSyncCallback((sdkMode) => {
-      let mode;
-      if (sdkMode === "bypassPermissions") mode = "yolo";
-      else if (sdkMode === "plan") mode = "plan";
-      else mode = "normal";
-      if (plugin.settings.permissionMode !== mode) {
+      const mode = sdkMode === "bypassPermissions" || sdkMode === "yolo" ? "yolo" : sdkMode === "plan" ? "plan" : "normal";
+      const currentMode = getTabPermissionMode(tab, plugin);
+      if (currentMode !== mode) {
         if (mode === "plan" && tab.state.prePlanPermissionMode === null) {
-          tab.state.prePlanPermissionMode = plugin.settings.permissionMode;
+          tab.state.prePlanPermissionMode = currentMode;
         }
         updatePlanModeUI(tab, plugin, mode);
       }
@@ -85562,7 +90383,19 @@ function renderAutoTriggeredTurn(tab, result) {
 }
 function updatePlanModeUI(tab, plugin, mode) {
   var _a3;
-  plugin.settings.permissionMode = mode;
+  const providerId = getTabProviderId(tab, plugin);
+  const snapshot = getTabSettingsSnapshot(tab, plugin);
+  const uiConfig = ProviderRegistry.getChatUIConfig(providerId);
+  if (uiConfig.applyPermissionMode) {
+    uiConfig.applyPermissionMode(mode, snapshot);
+  } else {
+    snapshot.permissionMode = mode;
+  }
+  ProviderSettingsCoordinator.commitProviderSettingsSnapshot(
+    plugin.settings,
+    providerId,
+    snapshot
+  );
   void plugin.saveSettings();
   (_a3 = tab.ui.permissionToggle) == null ? void 0 : _a3.updateDisplay();
   tab.dom.inputWrapper.toggleClass(
@@ -85607,6 +90440,7 @@ var TabBar = class {
       text: String(item.index)
     });
     badgeEl.setAttribute("aria-label", item.title);
+    badgeEl.setAttribute("data-provider", item.providerId);
     badgeEl.addEventListener("click", () => {
       this.callbacks.onTabClick(item.id);
     });
@@ -85625,20 +90459,20 @@ var TabBar = class {
 };
 
 // src/features/chat/tabs/TabManager.ts
-var import_obsidian42 = require("obsidian");
+var import_obsidian43 = require("obsidian");
 
 // src/shared/modals/ForkTargetModal.ts
-var import_obsidian41 = require("obsidian");
+var import_obsidian42 = require("obsidian");
 function chooseForkTarget(app) {
-  return new Promise((resolve5) => {
-    new ForkTargetModal(app, resolve5).open();
+  return new Promise((resolve9) => {
+    new ForkTargetModal(app, resolve9).open();
   });
 }
-var ForkTargetModal = class extends import_obsidian41.Modal {
-  constructor(app, resolve5) {
+var ForkTargetModal = class extends import_obsidian42.Modal {
+  constructor(app, resolve9) {
     super(app);
     this.resolved = false;
-    this.resolve = resolve5;
+    this.resolve = resolve9;
   }
   onOpen() {
     this.setTitle(t("chat.fork.chooseTarget"));
@@ -85671,6 +90505,9 @@ var TabManager = class {
   constructor(plugin, arg2, arg3, arg4, arg5 = {}) {
     this.tabs = /* @__PURE__ */ new Map();
     this.activeTabId = null;
+    this.providerCommandWarmups = /* @__PURE__ */ new Map();
+    this.providerCommandCache = /* @__PURE__ */ new Map();
+    this.isRestoringState = false;
     /** Guard to prevent concurrent tab switches. */
     this.isSwitchingTab = false;
     this.plugin = plugin;
@@ -85709,7 +90546,7 @@ var TabManager = class {
     if (this.tabs.size >= maxTabs) {
       return null;
     }
-    const { activate = true } = options;
+    const { activate = true, draftModel } = options;
     const conversation = conversationId ? await this.plugin.getConversationById(conversationId) : void 0;
     const activeTab = this.getActiveTab();
     const defaultProviderId = conversation ? void 0 : activeTab ? getTabProviderId(activeTab, this.plugin) : void 0;
@@ -85718,6 +90555,7 @@ var TabManager = class {
       containerEl: this.containerEl,
       conversation: conversation != null ? conversation : void 0,
       tabId,
+      ...typeof draftModel === "string" ? { draftModel } : {},
       defaultProviderId,
       onStreamingChanged: (isStreaming) => {
         var _a4, _b3;
@@ -85742,6 +90580,8 @@ var TabManager = class {
       onProviderChanged: (providerId) => {
         var _a4, _b3;
         (_b3 = (_a4 = this.callbacks).onTabProviderChanged) == null ? void 0 : _b3.call(_a4, tab.id, providerId);
+        void this.prewarmProviderTab(tab).catch(() => {
+        });
       }
     });
     initializeTabControllers(
@@ -85755,8 +90595,10 @@ var TabManager = class {
     wireTabInputEvents(tab, this.plugin);
     this.tabs.set(tab.id, tab);
     (_b2 = (_a3 = this.callbacks).onTabCreated) == null ? void 0 : _b2.call(_a3, tab);
-    if (activate || !this.activeTabId) {
+    if (!this.isRestoringState && (activate || !this.activeTabId)) {
       await this.switchToTab(tab.id);
+    } else if (!this.isRestoringState) {
+      this.maybePrimeProviderRuntime(tab);
     }
     return tab;
   }
@@ -85797,6 +90639,7 @@ var TabManager = class {
         (_b2 = tab.controllers.conversationController) == null ? void 0 : _b2.initializeWelcome();
       }
       (_d2 = (_c = this.callbacks).onTabSwitched) == null ? void 0 : _d2.call(_c, previousTabId, tabId);
+      this.maybePrimeProviderRuntime(tab);
     } finally {
       this.isSwitchingTab = false;
     }
@@ -85823,6 +90666,8 @@ var TabManager = class {
     const tabIdsBefore = Array.from(this.tabs.keys());
     const closingIndex = tabIdsBefore.indexOf(tabId);
     await destroyTab(tab);
+    this.providerCommandWarmups.delete(tabId);
+    this.providerCommandCache.delete(tabId);
     this.tabs.delete(tabId);
     (_c = (_b2 = this.callbacks).onTabClosed) == null ? void 0 : _c.call(_b2, tabId);
     if (this.activeTabId === tabId) {
@@ -85879,6 +90724,7 @@ var TabManager = class {
         id: tab.id,
         index: index++,
         title: getTabTitle(tab, this.plugin),
+        providerId: getTabProviderId(tab, this.plugin),
         isActive: tab.id === this.activeTabId,
         isStreaming: tab.state.isStreaming,
         needsAttention: tab.state.needsAttention,
@@ -85930,6 +90776,32 @@ var TabManager = class {
     if (activeTab) {
       await ((_a3 = activeTab.controllers.conversationController) == null ? void 0 : _a3.createNew());
       activeTab.conversationId = activeTab.state.currentConversationId;
+      this.maybePrimeProviderRuntime(activeTab);
+    }
+  }
+  invalidateProviderCommandCaches(providerIds) {
+    var _a3, _b2;
+    for (const tab of this.filterTabsByProvider(providerIds, (tab2) => getTabProviderId(tab2, this.plugin))) {
+      this.providerCommandWarmups.delete(tab.id);
+      this.providerCommandCache.delete(tab.id);
+      (_b2 = (_a3 = tab.ui) == null ? void 0 : _a3.slashCommandDropdown) == null ? void 0 : _b2.resetSdkSkillsCache();
+    }
+  }
+  primeProviderRuntime(providerIds) {
+    for (const tab of this.filterTabsByProvider(providerIds, (tab2) => {
+      var _a3, _b2;
+      return (_b2 = (_a3 = tab2.service) == null ? void 0 : _a3.providerId) != null ? _b2 : tab2.providerId;
+    })) {
+      this.maybePrimeProviderRuntime(tab);
+    }
+  }
+  *filterTabsByProvider(providerIds, resolve9) {
+    const filter = providerIds ? new Set(Array.isArray(providerIds) ? providerIds : [providerIds]) : null;
+    for (const tab of this.tabs.values()) {
+      if (filter && !filter.has(resolve9(tab))) {
+        continue;
+      }
+      yield tab;
     }
   }
   // ============================================
@@ -85942,17 +90814,17 @@ var TabManager = class {
       const tab = await this.forkToNewTab(context);
       if (!tab) {
         const maxTabs = this.getMaxTabs();
-        new import_obsidian42.Notice(t("chat.fork.maxTabsReached", { count: String(maxTabs) }));
+        new import_obsidian43.Notice(t("chat.fork.maxTabsReached", { count: String(maxTabs) }));
         return;
       }
-      new import_obsidian42.Notice(t("chat.fork.notice"));
+      new import_obsidian43.Notice(t("chat.fork.notice"));
     } else {
       const success2 = await this.forkInCurrentTab(context);
       if (!success2) {
-        new import_obsidian42.Notice(t("chat.fork.failed", { error: t("chat.fork.errorNoActiveTab") }));
+        new import_obsidian43.Notice(t("chat.fork.failed", { error: t("chat.fork.errorNoActiveTab") }));
         return;
       }
-      new import_obsidian42.Notice(t("chat.fork.noticeCurrentTab"));
+      new import_obsidian43.Notice(t("chat.fork.noticeCurrentTab"));
     }
   }
   async forkToNewTab(context) {
@@ -86001,10 +90873,10 @@ var TabManager = class {
     return conversation.id;
   }
   buildForkTitle(sourceTitle, forkAtUserMessage) {
-    const MAX_TITLE_LENGTH = 50;
+    const MAX_TITLE_LENGTH2 = 50;
     const forkSuffix = forkAtUserMessage ? ` (#${forkAtUserMessage})` : "";
     const forkPrefix = "Fork: ";
-    const maxSourceLength = MAX_TITLE_LENGTH - forkPrefix.length - forkSuffix.length;
+    const maxSourceLength = MAX_TITLE_LENGTH2 - forkPrefix.length - forkSuffix.length;
     const truncatedSource = sourceTitle.length > maxSourceLength ? sourceTitle.slice(0, maxSourceLength - 1) + "\u2026" : sourceTitle;
     let title = forkPrefix + truncatedSource + forkSuffix;
     const existingTitles = new Set(this.plugin.getConversationList().map((c) => c.title));
@@ -86023,6 +90895,7 @@ var TabManager = class {
     const openTabs = [];
     for (const tab of this.tabs.values()) {
       openTabs.push({
+        ...tab.lifecycleState === "blank" && tab.draftModel ? { draftModel: tab.draftModel } : {},
         tabId: tab.id,
         conversationId: tab.conversationId
       });
@@ -86034,15 +90907,26 @@ var TabManager = class {
   }
   /** Restores state from persisted data. */
   async restoreState(state) {
-    for (const tabState of state.openTabs) {
-      try {
-        await this.createTab(tabState.conversationId, tabState.tabId);
-      } catch (e2) {
+    var _a3, _b2, _c;
+    this.isRestoringState = true;
+    try {
+      for (const tabState of state.openTabs) {
+        try {
+          await this.createTab(tabState.conversationId, tabState.tabId, {
+            activate: false,
+            ...typeof tabState.draftModel === "string" ? { draftModel: tabState.draftModel } : {}
+          });
+        } catch (e2) {
+        }
       }
+    } finally {
+      this.isRestoringState = false;
     }
-    if (state.activeTabId && this.tabs.has(state.activeTabId)) {
+    const fallbackTabId = (_c = (_b2 = (_a3 = state.openTabs.find((tabState) => this.tabs.has(tabState.tabId))) == null ? void 0 : _a3.tabId) != null ? _b2 : Array.from(this.tabs.keys())[0]) != null ? _c : null;
+    const targetTabId = state.activeTabId && this.tabs.has(state.activeTabId) ? state.activeTabId : fallbackTabId;
+    if (targetTabId) {
       try {
-        await this.switchToTab(state.activeTabId);
+        await this.switchToTab(targetTabId);
       } catch (e2) {
       }
     }
@@ -86070,11 +90954,18 @@ var TabManager = class {
     if (!staticCapabilities.supportsProviderCommands) {
       return [];
     }
+    const catalog = ProviderWorkspaceRegistry.getCommandCatalog(providerId);
+    const runtimeCommandLoader = ProviderWorkspaceRegistry.getRuntimeCommandLoader(providerId);
+    const context = await this.buildProviderWarmupContext(targetTab, providerId);
+    if (targetTab.lifecycleState === "blank" && runtimeCommandLoader && (context.warmupMode !== "commands" || targetTab.id !== this.activeTabId)) {
+      catalog == null ? void 0 : catalog.setRuntimeCommands([]);
+      return [];
+    }
     let sdkCommands = [];
     const targetService = targetTab.service;
     if ((targetService == null ? void 0 : targetService.providerId) === providerId && targetService.isReady()) {
       sdkCommands = await targetService.getSupportedCommands();
-    } else {
+    } else if (!runtimeCommandLoader) {
       for (const tab of this.tabs.values()) {
         if (tab.id === targetTab.id) {
           continue;
@@ -86085,11 +90976,166 @@ var TabManager = class {
         }
       }
     }
-    const catalog = ProviderWorkspaceRegistry.getCommandCatalog(providerId);
-    if (catalog) {
-      catalog.setRuntimeCommands(sdkCommands);
+    if (sdkCommands.length === 0) {
+      sdkCommands = await this.ensureProviderCommandRuntime(targetTab, providerId, context);
     }
+    catalog == null ? void 0 : catalog.setRuntimeCommands(sdkCommands);
     return sdkCommands;
+  }
+  async ensureProviderCommandRuntime(tab, providerId, warmupContext) {
+    if (!this.isProviderCommandLoaderAvailable(providerId)) {
+      return [];
+    }
+    const context = await this.buildProviderCommandContext(
+      tab,
+      providerId,
+      warmupContext != null ? warmupContext : await this.buildProviderWarmupContext(tab, providerId)
+    );
+    const cached2 = this.providerCommandCache.get(tab.id);
+    if ((!context.runtime || !context.runtime.isReady()) && cached2 && cached2.key === context.cacheKey) {
+      return cached2.commands.map((command) => ({ ...command }));
+    }
+    const existing = this.providerCommandWarmups.get(tab.id);
+    if ((existing == null ? void 0 : existing.key) === context.cacheKey) {
+      return await existing.promise;
+    }
+    this.providerCommandWarmups.delete(tab.id);
+    const warmup = this.warmProviderCommandRuntime(tab, providerId, context).finally(() => {
+      var _a3;
+      if (((_a3 = this.providerCommandWarmups.get(tab.id)) == null ? void 0 : _a3.promise) === warmup) {
+        this.providerCommandWarmups.delete(tab.id);
+      }
+    });
+    this.providerCommandWarmups.set(tab.id, {
+      key: context.cacheKey,
+      promise: warmup
+    });
+    return await warmup;
+  }
+  maybePrimeProviderRuntime(tab) {
+    void this.prewarmProviderTab(tab).catch(() => {
+    });
+  }
+  isProviderCommandLoaderAvailable(providerId) {
+    const loader = ProviderWorkspaceRegistry.getRuntimeCommandLoader(providerId);
+    if (!loader) return false;
+    return loader.isAvailable(this.plugin.settings);
+  }
+  async prewarmProviderTab(tab) {
+    var _a3, _b2, _c;
+    const providerId = (_b2 = (_a3 = tab.service) == null ? void 0 : _a3.providerId) != null ? _b2 : tab.providerId;
+    const context = await this.buildProviderWarmupContext(tab, providerId);
+    const hasReadyRuntime = ((_c = tab.service) == null ? void 0 : _c.providerId) === providerId && tab.service.isReady();
+    if (!hasReadyRuntime && tab.id !== this.activeTabId) {
+      return;
+    }
+    switch (context.warmupMode) {
+      case "commands":
+        await this.getSdkCommands(tab.id);
+        return;
+      case "runtime":
+        await this.ensureProviderTabRuntimeReady(tab, providerId, context);
+        return;
+      default:
+        return;
+    }
+  }
+  async ensureProviderTabRuntimeReady(tab, providerId, context) {
+    var _a3;
+    if (!context.runtime || context.runtime.providerId !== providerId || !tab.serviceInitialized) {
+      await initializeTabService(tab, this.plugin, context.conversation);
+      setupServiceCallbacks(tab, this.plugin);
+    }
+    const runtime = ((_a3 = tab.service) == null ? void 0 : _a3.providerId) === providerId ? tab.service : null;
+    if (!runtime) {
+      return;
+    }
+    runtime.syncConversationState(context.conversation, context.externalContextPaths);
+    await runtime.ensureReady();
+    if (ProviderRegistry.getCapabilities(providerId).supportsProviderCommands) {
+      await this.getSdkCommands(tab.id);
+    }
+  }
+  async buildProviderWarmupContext(tab, providerId) {
+    var _a3, _b2, _c, _d2, _e, _f;
+    const conversation = tab.conversationId ? await this.plugin.getConversationById(tab.conversationId) : null;
+    const hasConversationContext = ((_a3 = conversation == null ? void 0 : conversation.messages.length) != null ? _a3 : 0) > 0;
+    const externalContextPaths = (_e = (_b2 = tab.ui.externalContextSelector) == null ? void 0 : _b2.getExternalContexts()) != null ? _e : hasConversationContext ? (_c = conversation == null ? void 0 : conversation.externalContextPaths) != null ? _c : [] : (_d2 = this.plugin.settings.persistentExternalContextPaths) != null ? _d2 : [];
+    const runtime = ((_f = tab.service) == null ? void 0 : _f.providerId) === providerId ? tab.service : null;
+    const warmupMode = this.resolveProviderTabWarmupMode({
+      conversation,
+      externalContextPaths,
+      plugin: this.plugin,
+      runtime,
+      tab: {
+        conversationId: tab.conversationId,
+        draftModel: tab.draftModel,
+        lifecycleState: tab.lifecycleState,
+        providerId
+      }
+    });
+    return {
+      conversation,
+      externalContextPaths,
+      runtime,
+      tab: {
+        conversationId: tab.conversationId,
+        draftModel: tab.draftModel,
+        lifecycleState: tab.lifecycleState,
+        providerId
+      },
+      warmupMode
+    };
+  }
+  resolveProviderTabWarmupMode(context) {
+    var _a3, _b2;
+    return (_b2 = (_a3 = ProviderWorkspaceRegistry.getTabWarmupPolicy(context.tab.providerId)) == null ? void 0 : _a3.resolveMode(context)) != null ? _b2 : "none";
+  }
+  buildProviderCommandContext(tab, providerId, warmupContext) {
+    var _a3, _b2, _c, _d2, _e, _f, _g;
+    const providerSettings = ProviderSettingsCoordinator.getProviderSettingsSnapshot(
+      this.plugin.settings,
+      providerId
+    );
+    return {
+      ...warmupContext,
+      cacheKey: JSON.stringify({
+        allowSessionCreation: warmupContext.warmupMode === "commands" && tab.lifecycleState === "blank" && tab.id === this.activeTabId,
+        conversationId: (_b2 = (_a3 = warmupContext.conversation) == null ? void 0 : _a3.id) != null ? _b2 : null,
+        draftModel: (_c = tab.draftModel) != null ? _c : null,
+        externalContextPaths: warmupContext.externalContextPaths,
+        lifecycleState: tab.lifecycleState,
+        providerId,
+        providerSettings,
+        providerState: (_e = (_d2 = warmupContext.conversation) == null ? void 0 : _d2.providerState) != null ? _e : null,
+        sessionId: (_g = (_f = warmupContext.conversation) == null ? void 0 : _f.sessionId) != null ? _g : null,
+        warmupMode: warmupContext.warmupMode
+      })
+    };
+  }
+  async warmProviderCommandRuntime(tab, providerId, context) {
+    const catalog = ProviderWorkspaceRegistry.getCommandCatalog(providerId);
+    const loader = ProviderWorkspaceRegistry.getRuntimeCommandLoader(providerId);
+    if (!catalog || !loader) {
+      return [];
+    }
+    const commands = await loader.loadCommands({
+      allowSessionCreation: context.warmupMode === "commands" && tab.lifecycleState === "blank" && tab.id === this.activeTabId,
+      conversation: context.conversation,
+      externalContextPaths: context.externalContextPaths,
+      plugin: this.plugin,
+      runtime: context.runtime
+    });
+    if (!context.runtime || !context.runtime.isReady()) {
+      this.providerCommandCache.set(tab.id, {
+        key: context.cacheKey,
+        commands: commands.map((command) => ({ ...command }))
+      });
+    } else {
+      this.providerCommandCache.delete(tab.id);
+    }
+    catalog.setRuntimeCommands(commands);
+    return commands;
   }
   // ============================================
   // Provider Command Catalog
@@ -86115,8 +91161,20 @@ var TabManager = class {
    * @param fn Function to call on each runtime.
    */
   async broadcastToAllTabs(fn) {
+    await this.broadcastToTabs(this.tabs.values(), fn);
+  }
+  async broadcastToProviderTabs(providerIds, fn) {
+    await this.broadcastToTabs(
+      this.filterTabsByProvider(providerIds, (tab) => {
+        var _a3, _b2;
+        return (_b2 = (_a3 = tab.service) == null ? void 0 : _a3.providerId) != null ? _b2 : tab.providerId;
+      }),
+      fn
+    );
+  }
+  async broadcastToTabs(tabs, fn) {
     const promises2 = [];
-    for (const tab of this.tabs.values()) {
+    for (const tab of tabs) {
       if (tab.service && tab.serviceInitialized) {
         promises2.push(
           fn(tab.service).catch(() => {
@@ -86146,7 +91204,7 @@ var TabManager = class {
 };
 
 // src/features/chat/ClaudianView.ts
-var ClaudianView = class extends import_obsidian43.ItemView {
+var ClaudianView = class extends import_obsidian44.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     // Tab management
@@ -86191,14 +91249,14 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     return VIEW_TYPE_CLAUDIAN;
   }
   getDisplayText() {
-    return "Claudian-Studio";
+    return "Claudian";
   }
   getIcon() {
-    return "sparkles";
+    return "bot";
   }
   /** Refreshes model-dependent UI across all tabs (used after settings/env changes). */
   refreshModelSelector() {
-    var _a3, _b2, _c, _d2, _e, _f, _g;
+    var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i, _j2;
     for (const tab of (_b2 = (_a3 = this.tabManager) == null ? void 0 : _a3.getAllTabs()) != null ? _b2 : []) {
       onProviderAvailabilityChanged(tab, this.plugin);
       const providerId = getTabProviderId(tab, this.plugin);
@@ -86218,14 +91276,21 @@ var ClaudianView = class extends import_obsidian43.ItemView {
       }
       (_c = tab.ui.modelSelector) == null ? void 0 : _c.updateDisplay();
       (_d2 = tab.ui.modelSelector) == null ? void 0 : _d2.renderOptions();
-      (_e = tab.ui.thinkingBudgetSelector) == null ? void 0 : _e.updateDisplay();
-      (_f = tab.ui.permissionToggle) == null ? void 0 : _f.updateDisplay();
-      (_g = tab.ui.serviceTierToggle) == null ? void 0 : _g.updateDisplay();
+      (_e = tab.ui.modeSelector) == null ? void 0 : _e.updateDisplay();
+      (_f = tab.ui.modeSelector) == null ? void 0 : _f.renderOptions();
+      (_g = tab.ui.thinkingBudgetSelector) == null ? void 0 : _g.updateDisplay();
+      (_h = tab.ui.permissionToggle) == null ? void 0 : _h.updateDisplay();
+      (_i = tab.ui.serviceTierToggle) == null ? void 0 : _i.updateDisplay();
       tab.dom.inputWrapper.toggleClass(
         "claudian-input-plan-mode",
-        this.plugin.settings.permissionMode === "plan" && capabilities.supportsPlanMode
+        providerSettings.permissionMode === "plan" && capabilities.supportsPlanMode
       );
     }
+    (_j2 = this.tabManager) == null ? void 0 : _j2.primeProviderRuntime();
+  }
+  invalidateProviderCommandCaches(providerIds) {
+    var _a3;
+    (_a3 = this.tabManager) == null ? void 0 : _a3.invalidateProviderCommandCaches(providerIds);
   }
   /** Updates provider-scoped hidden commands on all tabs after settings changes. */
   updateHiddenProviderCommands() {
@@ -86237,7 +91302,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     }
   }
   async onOpen() {
-    var _a3;
+    var _a3, _b2;
     if (!this.containerEl) {
       return;
     }
@@ -86278,10 +91343,12 @@ var ClaudianView = class extends import_obsidian43.ItemView {
         onTabTitleChanged: () => this.updateTabBar(),
         onTabAttentionChanged: () => this.updateTabBar(),
         onTabConversationChanged: () => {
+          this.updateTabBar();
           this.persistTabState();
           this.syncProviderBrandColor();
         },
         onTabProviderChanged: () => {
+          this.updateTabBar();
           this.syncProviderBrandColor();
         }
       }
@@ -86290,6 +91357,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     await this.restoreOrCreateTabs();
     this.syncProviderBrandColor();
     this.updateLayoutForPosition();
+    (_b2 = this.tabManager) == null ? void 0 : _b2.primeProviderRuntime();
   }
   async onClose() {
     var _a3, _b2;
@@ -86315,7 +91383,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     this.titleSlotEl = header.createDiv({ cls: "claudian-title-slot" });
     this.logoEl = this.titleSlotEl.createSpan({ cls: "claudian-logo" });
     this.syncHeaderLogo(DEFAULT_CHAT_PROVIDER_ID);
-    this.titleTextEl = this.titleSlotEl.createEl("h4", { text: "Claudian-Studio", cls: "claudian-title-text" });
+    this.titleTextEl = this.titleSlotEl.createEl("h4", { text: "Claudian", cls: "claudian-title-text" });
     this.headerActionsEl = header.createDiv({ cls: "claudian-header-actions claudian-header-actions-slot" });
     this.headerActionsEl.style.display = "none";
   }
@@ -86336,13 +91404,13 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     this.headerActionsContent = document.createElement("div");
     this.headerActionsContent.className = "claudian-header-actions";
     const newTabBtn = this.headerActionsContent.createDiv({ cls: "claudian-header-btn claudian-new-tab-btn" });
-    (0, import_obsidian43.setIcon)(newTabBtn, "square-plus");
+    (0, import_obsidian44.setIcon)(newTabBtn, "square-plus");
     newTabBtn.setAttribute("aria-label", "New tab");
     newTabBtn.addEventListener("click", async () => {
       await this.createNewTab();
     });
     const newBtn = this.headerActionsContent.createDiv({ cls: "claudian-header-btn" });
-    (0, import_obsidian43.setIcon)(newBtn, "square-pen");
+    (0, import_obsidian44.setIcon)(newBtn, "square-pen");
     newBtn.setAttribute("aria-label", "New conversation");
     newBtn.addEventListener("click", async () => {
       var _a3;
@@ -86351,7 +91419,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     });
     const historyContainer = this.headerActionsContent.createDiv({ cls: "claudian-history-container" });
     const historyBtn = historyContainer.createDiv({ cls: "claudian-header-btn" });
-    (0, import_obsidian43.setIcon)(historyBtn, "history");
+    (0, import_obsidian44.setIcon)(historyBtn, "history");
     historyBtn.setAttribute("aria-label", "Chat history");
     this.historyDropdown = historyContainer.createDiv({ cls: "claudian-history-menu" });
     historyBtn.addEventListener("click", (e2) => {
@@ -86423,7 +91491,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     const tab = await ((_a3 = this.tabManager) == null ? void 0 : _a3.createTab());
     if (!tab) {
       const maxTabs = (_b2 = this.plugin.settings.maxTabs) != null ? _b2 : 3;
-      new import_obsidian43.Notice(`Maximum ${maxTabs} tabs allowed`);
+      new import_obsidian44.Notice(`Maximum ${maxTabs} tabs allowed`);
       return;
     }
     this.updateTabBarVisibility();
@@ -86473,17 +91541,11 @@ var ClaudianView = class extends import_obsidian43.ItemView {
     const existing = this.logoEl.querySelector("svg");
     if ((existing == null ? void 0 : existing.getAttribute("data-provider")) === providerId) return;
     this.logoEl.empty();
-    const NS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", icon.viewBox);
-    svg.setAttribute("width", "18");
-    svg.setAttribute("height", "18");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("data-provider", providerId);
-    const path21 = document.createElementNS(NS, "path");
-    path21.setAttribute("d", icon.path);
-    path21.setAttribute("fill", "currentColor");
-    svg.appendChild(path21);
+    const svg = createProviderIconSvg(icon, {
+      dataProvider: providerId,
+      height: 18,
+      width: 18
+    });
     this.logoEl.appendChild(svg);
   }
   // ============================================
@@ -86562,7 +91624,10 @@ var ClaudianView = class extends import_obsidian43.ItemView {
         if (!activeTab) return;
         const providerId = getTabProviderId(activeTab, this.plugin);
         if (!ProviderRegistry.getCapabilities(providerId).supportsPlanMode) return;
-        const current = this.plugin.settings.permissionMode;
+        const current = ProviderSettingsCoordinator.getProviderSettingsSnapshot(
+          this.plugin.settings,
+          providerId
+        ).permissionMode;
         if (current === "plan") {
           const restoreMode = (_b2 = activeTab.state.prePlanPermissionMode) != null ? _b2 : "normal";
           activeTab.state.prePlanPermissionMode = null;
@@ -86573,7 +91638,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
         }
       }
     });
-    this.scope = new import_obsidian43.Scope(this.app.scope);
+    this.scope = new import_obsidian44.Scope(this.app.scope);
     this.scope.register([], "Escape", () => {
       var _a3, _b2;
       const activeTab = (_a3 = this.tabManager) == null ? void 0 : _a3.getActiveTab();
@@ -86665,7 +91730,7 @@ var ClaudianView = class extends import_obsidian43.ItemView {
 // src/features/inline-edit/ui/InlineEditModal.ts
 var import_state2 = require("@codemirror/state");
 var import_view2 = require("@codemirror/view");
-var import_obsidian44 = require("obsidian");
+var import_obsidian45 = require("obsidian");
 init_path();
 var showInlineEdit = import_state2.StateEffect.define();
 var showDiff = import_state2.StateEffect.define();
@@ -86831,10 +91896,10 @@ var InlineEditModal = class {
       editorView = getEditorView(editor);
     }
     if (!editorView) {
-      new import_obsidian44.Notice("Inline edit unavailable: could not access the active editor. Try reopening the note.");
+      new import_obsidian45.Notice("Inline edit unavailable: could not access the active editor. Try reopening the note.");
       return { decision: "reject" };
     }
-    return new Promise((resolve5) => {
+    return new Promise((resolve9) => {
       this.controller = new InlineEditController(
         this.app,
         this.plugin,
@@ -86843,7 +91908,7 @@ var InlineEditModal = class {
         this.editContext,
         this.notePath,
         this.getExternalContexts,
-        resolve5
+        resolve9
       );
       activeController = this.controller;
       this.controller.show();
@@ -86851,14 +91916,14 @@ var InlineEditModal = class {
   }
 };
 var InlineEditController = class {
-  constructor(app, plugin, editorView, editor, editContext, notePath, getExternalContexts, resolve5) {
+  constructor(app, plugin, editorView, editor, editContext, notePath, getExternalContexts, resolve9) {
     this.app = app;
     this.plugin = plugin;
     this.editorView = editorView;
     this.editor = editor;
     this.notePath = notePath;
     this.getExternalContexts = getExternalContexts;
-    this.resolve = resolve5;
+    this.resolve = resolve9;
     this.inputEl = null;
     this.spinnerEl = null;
     this.agentReplyEl = null;
@@ -86874,16 +91939,18 @@ var InlineEditController = class {
     this.isConversing = false;
     this.slashCommandDropdown = null;
     this.mentionDropdown = null;
-    var _a3, _b2, _c, _d2;
+    var _a3, _b2, _c, _d2, _e, _f, _g, _h, _i;
     const activeView = typeof plugin.getView === "function" ? plugin.getView() : null;
     const activeTab = activeView == null ? void 0 : activeView.getActiveTab();
     const conversation = (activeTab == null ? void 0 : activeTab.conversationId) ? plugin.getConversationSync(activeTab.conversationId) : null;
     const providerId = (_d2 = (_c = (_b2 = conversation == null ? void 0 : conversation.providerId) != null ? _b2 : (_a3 = activeTab == null ? void 0 : activeTab.service) == null ? void 0 : _a3.providerId) != null ? _c : activeTab == null ? void 0 : activeTab.providerId) != null ? _d2 : DEFAULT_CHAT_PROVIDER_ID;
     this.inlineEditService = ProviderRegistry.createInlineEditService(plugin, providerId);
+    const auxiliaryModel = ((_e = activeTab == null ? void 0 : activeTab.service) == null ? void 0 : _e.providerId) === providerId ? (_g = (_f = activeTab.service).getAuxiliaryModel) == null ? void 0 : _g.call(_f) : (activeTab == null ? void 0 : activeTab.providerId) === providerId ? activeTab == null ? void 0 : activeTab.draftModel : null;
+    (_i = (_h = this.inlineEditService).setModelOverride) == null ? void 0 : _i.call(_h, auxiliaryModel != null ? auxiliaryModel : void 0);
     this.resolvedProviderId = providerId;
     this.mentionDataProvider = new VaultMentionDataProvider(this.app, {
       onFileLoadError: () => {
-        new import_obsidian44.Notice("Failed to load vault files. Vault @-mentions may be unavailable.");
+        new import_obsidian45.Notice("Failed to load vault files. Vault @-mentions may be unavailable.");
       }
     });
     this.mentionDataProvider.initializeInBackground();
@@ -87236,7 +92303,7 @@ var InlineEditController = class {
       const vaultPath = getVaultPath(this.app);
       return normalizePathForVault(rawPath, vaultPath);
     } catch (e2) {
-      new import_obsidian44.Notice("Failed to attach file: invalid path");
+      new import_obsidian45.Notice("Failed to attach file: invalid path");
       return null;
     }
   }
@@ -87287,7 +92354,7 @@ var InlineEditController = class {
 };
 
 // src/features/settings/ClaudianSettings.ts
-var import_obsidian45 = require("obsidian");
+var import_obsidian46 = require("obsidian");
 init_env();
 
 // src/features/settings/keyboardNavigation.ts
@@ -87383,7 +92450,7 @@ function addHotkeySettingRow(containerEl, app, commandId, translationPrefix) {
   }
   item.addEventListener("click", () => openHotkeySettings(app));
 }
-var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
+var ClaudianSettingTab = class extends import_obsidian46.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.activeTab = "general";
@@ -87444,7 +92511,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
     }
   }
   renderGeneralTab(container) {
-    new import_obsidian45.Setting(container).setName(t("settings.language.name")).setDesc(t("settings.language.desc")).addDropdown((dropdown) => {
+    new import_obsidian46.Setting(container).setName(t("settings.language.name")).setDesc(t("settings.language.desc")).addDropdown((dropdown) => {
       const locales = getAvailableLocales();
       for (const locale of locales) {
         dropdown.addOption(locale, getLocaleDisplayName(locale));
@@ -87460,8 +92527,8 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
         this.display();
       });
     });
-    new import_obsidian45.Setting(container).setName(t("settings.display")).setHeading();
-    new import_obsidian45.Setting(container).setName(t("settings.tabBarPosition.name")).setDesc(t("settings.tabBarPosition.desc")).addDropdown((dropdown) => {
+    new import_obsidian46.Setting(container).setName(t("settings.display")).setHeading();
+    new import_obsidian46.Setting(container).setName(t("settings.tabBarPosition.name")).setDesc(t("settings.tabBarPosition.desc")).addDropdown((dropdown) => {
       var _a3;
       dropdown.addOption("input", t("settings.tabBarPosition.input")).addOption("header", t("settings.tabBarPosition.header")).setValue((_a3 = this.plugin.settings.tabBarPosition) != null ? _a3 : "input").onChange(async (value) => {
         this.plugin.settings.tabBarPosition = value;
@@ -87471,7 +92538,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
         }
       });
     });
-    const maxTabsSetting = new import_obsidian45.Setting(container).setName(t("settings.maxTabs.name")).setDesc(t("settings.maxTabs.desc"));
+    const maxTabsSetting = new import_obsidian46.Setting(container).setName(t("settings.maxTabs.name")).setDesc(t("settings.maxTabs.desc"));
     const maxTabsWarningEl = container.createDiv({ cls: "claudian-max-tabs-warning" });
     maxTabsWarningEl.style.color = "var(--text-warning)";
     maxTabsWarningEl.style.fontSize = "0.85em";
@@ -87491,13 +92558,13 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
       });
       updateMaxTabsWarning((_b2 = this.plugin.settings.maxTabs) != null ? _b2 : 3);
     });
-    new import_obsidian45.Setting(container).setName(t("settings.openInMainTab.name")).setDesc(t("settings.openInMainTab.desc")).addToggle(
+    new import_obsidian46.Setting(container).setName(t("settings.openInMainTab.name")).setDesc(t("settings.openInMainTab.desc")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.openInMainTab).onChange(async (value) => {
         this.plugin.settings.openInMainTab = value;
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian45.Setting(container).setName(t("settings.enableAutoScroll.name")).setDesc(t("settings.enableAutoScroll.desc")).addToggle(
+    new import_obsidian46.Setting(container).setName(t("settings.enableAutoScroll.name")).setDesc(t("settings.enableAutoScroll.desc")).addToggle(
       (toggle) => {
         var _a3;
         return toggle.setValue((_a3 = this.plugin.settings.enableAutoScroll) != null ? _a3 : true).onChange(async (value) => {
@@ -87506,8 +92573,8 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
         });
       }
     );
-    new import_obsidian45.Setting(container).setName(t("settings.conversations")).setHeading();
-    new import_obsidian45.Setting(container).setName(t("settings.autoTitle.name")).setDesc(t("settings.autoTitle.desc")).addToggle(
+    new import_obsidian46.Setting(container).setName(t("settings.conversations")).setHeading();
+    new import_obsidian46.Setting(container).setName(t("settings.autoTitle.name")).setDesc(t("settings.autoTitle.desc")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.enableAutoTitleGeneration).onChange(async (value) => {
         this.plugin.settings.enableAutoTitleGeneration = value;
         await this.plugin.saveSettings();
@@ -87515,7 +92582,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
       })
     );
     if (this.plugin.settings.enableAutoTitleGeneration) {
-      new import_obsidian45.Setting(container).setName(t("settings.titleModel.name")).setDesc(t("settings.titleModel.desc")).addDropdown((dropdown) => {
+      new import_obsidian46.Setting(container).setName(t("settings.titleModel.name")).setDesc(t("settings.titleModel.desc")).addDropdown((dropdown) => {
         dropdown.addOption("", t("settings.titleModel.auto"));
         const settingsBag = this.plugin.settings;
         const seenValues = /* @__PURE__ */ new Set();
@@ -87534,15 +92601,15 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
         });
       });
     }
-    new import_obsidian45.Setting(container).setName(t("settings.content")).setHeading();
-    new import_obsidian45.Setting(container).setName(t("settings.userName.name")).setDesc(t("settings.userName.desc")).addText((text) => {
+    new import_obsidian46.Setting(container).setName(t("settings.content")).setHeading();
+    new import_obsidian46.Setting(container).setName(t("settings.userName.name")).setDesc(t("settings.userName.desc")).addText((text) => {
       text.setPlaceholder(t("settings.userName.name")).setValue(this.plugin.settings.userName).onChange(async (value) => {
         this.plugin.settings.userName = value;
         await this.plugin.saveSettings();
       });
       text.inputEl.addEventListener("blur", () => this.restartServiceForPromptChange());
     });
-    new import_obsidian45.Setting(container).setName(t("settings.systemPrompt.name")).setDesc(t("settings.systemPrompt.desc")).addTextArea((text) => {
+    new import_obsidian46.Setting(container).setName(t("settings.systemPrompt.name")).setDesc(t("settings.systemPrompt.desc")).addTextArea((text) => {
       text.setPlaceholder(t("settings.systemPrompt.name")).setValue(this.plugin.settings.systemPrompt).onChange(async (value) => {
         this.plugin.settings.systemPrompt = value;
         await this.plugin.saveSettings();
@@ -87551,7 +92618,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
       text.inputEl.cols = 50;
       text.inputEl.addEventListener("blur", () => this.restartServiceForPromptChange());
     });
-    new import_obsidian45.Setting(container).setName(t("settings.excludedTags.name")).setDesc(t("settings.excludedTags.desc")).addTextArea((text) => {
+    new import_obsidian46.Setting(container).setName(t("settings.excludedTags.name")).setDesc(t("settings.excludedTags.desc")).addTextArea((text) => {
       text.setPlaceholder("system\nprivate\ndraft").setValue(this.plugin.settings.excludedTags.join("\n")).onChange(async (value) => {
         this.plugin.settings.excludedTags = value.split(/\r?\n/).map((entry) => entry.trim().replace(/^#/, "")).filter((entry) => entry.length > 0);
         await this.plugin.saveSettings();
@@ -87559,7 +92626,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
       text.inputEl.rows = 4;
       text.inputEl.cols = 30;
     });
-    new import_obsidian45.Setting(container).setName(t("settings.mediaFolder.name")).setDesc(t("settings.mediaFolder.desc")).addText((text) => {
+    new import_obsidian46.Setting(container).setName(t("settings.mediaFolder.name")).setDesc(t("settings.mediaFolder.desc")).addText((text) => {
       text.setPlaceholder("attachments").setValue(this.plugin.settings.mediaFolder).onChange(async (value) => {
         this.plugin.settings.mediaFolder = value.trim();
         await this.plugin.saveSettings();
@@ -87567,8 +92634,8 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
       text.inputEl.addClass("claudian-settings-media-input");
       text.inputEl.addEventListener("blur", () => this.restartServiceForPromptChange());
     });
-    new import_obsidian45.Setting(container).setName(t("settings.input")).setHeading();
-    new import_obsidian45.Setting(container).setName(t("settings.navMappings.name")).setDesc(t("settings.navMappings.desc")).addTextArea((text) => {
+    new import_obsidian46.Setting(container).setName(t("settings.input")).setHeading();
+    new import_obsidian46.Setting(container).setName(t("settings.navMappings.name")).setDesc(t("settings.navMappings.desc")).addTextArea((text) => {
       let pendingValue = buildNavMappingText(this.plugin.settings.keyboardNavigation);
       let saveTimeout = null;
       const commitValue = async (showError) => {
@@ -87579,7 +92646,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
         const result = parseNavMappings(pendingValue);
         if (!result.settings) {
           if (showError) {
-            new import_obsidian45.Notice(`${t("common.error")}: ${result.error}`);
+            new import_obsidian46.Notice(`${t("common.error")}: ${result.error}`);
             pendingValue = buildNavMappingText(this.plugin.settings.keyboardNavigation);
             text.setValue(pendingValue);
           }
@@ -87609,7 +92676,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
         await commitValue(true);
       });
     });
-    new import_obsidian45.Setting(container).setName(t("settings.hotkeys")).setHeading();
+    new import_obsidian46.Setting(container).setName(t("settings.hotkeys")).setHeading();
     const hotkeyGrid = container.createDiv({ cls: "claudian-hotkey-grid" });
     addHotkeySettingRow(hotkeyGrid, this.app, "claudian:inline-edit", "settings.inlineEditHotkey");
     addHotkeySettingRow(hotkeyGrid, this.app, "claudian:open-view", "settings.openChatHotkey");
@@ -87628,7 +92695,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
     });
   }
   renderHiddenProviderCommandSetting(container, providerId, copy) {
-    new import_obsidian45.Setting(container).setName(copy.name).setDesc(copy.desc).addTextArea((text) => {
+    new import_obsidian46.Setting(container).setName(copy.name).setDesc(copy.desc).addTextArea((text) => {
       text.setPlaceholder(copy.placeholder).setValue(getHiddenProviderCommands(this.plugin.settings, providerId).join("\n")).onChange(async (value) => {
         var _a3;
         this.plugin.settings.hiddenProviderCommands = {
@@ -87722,7 +92789,7 @@ var ClaudianSettingTab = class extends import_obsidian45.PluginSettingTab {
 // src/main.ts
 init_path();
 patchSetMaxListenersForElectron();
-var ClaudianPlugin = class extends import_obsidian46.Plugin {
+var ClaudianPlugin = class extends import_obsidian47.Plugin {
   constructor() {
     super(...arguments);
     this.conversations = [];
@@ -87735,7 +92802,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
       VIEW_TYPE_CLAUDIAN,
       (leaf) => new ClaudianView(leaf, this)
     );
-    this.addRibbonIcon("sparkles", "Open Claudian-Studio", () => {
+    this.addRibbonIcon("bot", "Open Claudian", () => {
       this.activateView();
     });
     this.addCommand({
@@ -87750,9 +92817,9 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
       name: "Inline edit",
       editorCallback: async (editor, ctx) => {
         var _a3;
-        const view = ctx instanceof import_obsidian46.MarkdownView ? ctx : this.app.workspace.getActiveViewOfType(import_obsidian46.MarkdownView);
+        const view = ctx instanceof import_obsidian47.MarkdownView ? ctx : this.app.workspace.getActiveViewOfType(import_obsidian47.MarkdownView);
         if (!view) {
-          new import_obsidian46.Notice("Inline edit unavailable: could not access the active markdown view.");
+          new import_obsidian47.Notice("Inline edit unavailable: could not access the active markdown view.");
           return;
         }
         const selectedText = editor.getSelection();
@@ -87784,7 +92851,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
         );
         const result = await modal.openAndWait();
         if (result.decision === "accept" && result.editedText !== void 0) {
-          new import_obsidian46.Notice(editContext.mode === "cursor" ? "Inserted" : "Edit applied");
+          new import_obsidian47.Notice(editContext.mode === "cursor" ? "Inserted" : "Edit applied");
         }
       }
     });
@@ -87899,6 +92966,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
     await view.createNewTab();
   }
   async loadSettings() {
+    var _a3;
     this.storage = new SharedStorageService(this);
     const { claudian } = await this.storage.initialize();
     this.lastKnownTabManagerState = await this.storage.getTabManagerState();
@@ -87909,17 +92977,28 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
     if (this.settings.permissionMode === "plan") {
       this.settings.permissionMode = "normal";
     }
+    if (this.settings.savedProviderPermissionMode && typeof this.settings.savedProviderPermissionMode === "object" && !Array.isArray(this.settings.savedProviderPermissionMode)) {
+      for (const [providerId, mode] of Object.entries(this.settings.savedProviderPermissionMode)) {
+        if (mode === "plan") {
+          this.settings.savedProviderPermissionMode[providerId] = "normal";
+        }
+      }
+    }
+    const opencodeConfig = (_a3 = this.settings.providerConfigs) == null ? void 0 : _a3.opencode;
+    if (opencodeConfig && typeof opencodeConfig === "object" && !Array.isArray(opencodeConfig) && opencodeConfig.selectedMode === OPENCODE_PLAN_MODE_ID) {
+      opencodeConfig.selectedMode = OPENCODE_SAFE_MODE_ID;
+    }
     const didNormalizeProviderSelection = ProviderSettingsCoordinator.normalizeProviderSelection(
       this.settings
     );
     const didNormalizeModelVariants = this.normalizeModelVariantSettings();
     const allMetadata = await this.storage.sessions.listMetadata();
     this.conversations = allMetadata.map((meta3) => {
-      var _a3;
+      var _a4;
       const resumeSessionId = meta3.sessionId !== void 0 ? meta3.sessionId : meta3.id;
       return {
         id: meta3.id,
-        providerId: (_a3 = meta3.providerId) != null ? _a3 : DEFAULT_CHAT_PROVIDER_ID,
+        providerId: (_a4 = meta3.providerId) != null ? _a4 : DEFAULT_CHAT_PROVIDER_ID,
         title: meta3.title,
         createdAt: meta3.createdAt,
         updatedAt: meta3.updatedAt,
@@ -87936,8 +93015,8 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
       };
     }).sort(
       (a2, b10) => {
-        var _a3, _b2;
-        return ((_a3 = b10.lastResponseAt) != null ? _a3 : b10.updatedAt) - ((_b2 = a2.lastResponseAt) != null ? _b2 : a2.updatedAt);
+        var _a4, _b2;
+        return ((_a4 = b10.lastResponseAt) != null ? _a4 : b10.updatedAt) - ((_b2 = a2.lastResponseAt) != null ? _b2 : a2.updatedAt);
       }
     );
     setLocale(this.settings.locale);
@@ -87991,7 +93070,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
     await this.applyEnvironmentVariablesBatch([{ scope, envText }]);
   }
   async applyEnvironmentVariablesBatch(updates) {
-    var _a3, _b2, _c;
+    var _a3;
     const settingsBag = this.settings;
     const nextEnvironmentByScope = /* @__PURE__ */ new Map();
     for (const update of updates) {
@@ -88010,6 +93089,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
       return;
     }
     const affectedProviderIds = this.getAffectedEnvironmentProviders(changedScopes);
+    ProviderSettingsCoordinator.handleEnvironmentChange(settingsBag, affectedProviderIds);
     const { changed, invalidatedConversations } = this.reconcileModelWithEnvironment(affectedProviderIds);
     await this.saveSettings();
     if (invalidatedConversations.length > 0) {
@@ -88026,6 +93106,16 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
         var _a4;
         return affectedProviderIds.includes((_a4 = tab.providerId) != null ? _a4 : DEFAULT_CHAT_PROVIDER_ID);
       });
+      const syncTabRuntimeState = (tab) => {
+        var _a4, _b2, _c, _d2, _e;
+        if (!tab.service || !tab.serviceInitialized) {
+          return;
+        }
+        const conversation = tab.conversationId ? this.getConversationSync(tab.conversationId) : null;
+        const hasConversationContext = ((_a4 = conversation == null ? void 0 : conversation.messages.length) != null ? _a4 : 0) > 0;
+        const externalContextPaths = (_e = (_b2 = tab.ui.externalContextSelector) == null ? void 0 : _b2.getExternalContexts()) != null ? _e : hasConversationContext ? (_c = conversation == null ? void 0 : conversation.externalContextPaths) != null ? _c : [] : (_d2 = this.settings.persistentExternalContextPaths) != null ? _d2 : [];
+        tab.service.syncConversationState(conversation, externalContextPaths);
+      };
       for (const tab of affectedTabs) {
         if (tab.state.isStreaming) {
           (_a3 = tab.controllers.inputController) == null ? void 0 : _a3.cancelStreaming();
@@ -88038,9 +93128,9 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
             continue;
           }
           try {
-            const externalContextPaths = (_c = (_b2 = tab.ui.externalContextSelector) == null ? void 0 : _b2.getExternalContexts()) != null ? _c : [];
+            syncTabRuntimeState(tab);
             tab.service.resetSession();
-            await tab.service.ensureReady({ externalContextPaths });
+            await tab.service.ensureReady();
           } catch (e2) {
             failedTabs++;
           }
@@ -88051,6 +93141,7 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
             continue;
           }
           try {
+            syncTabRuntimeState(tab);
             await tab.service.ensureReady({ force: true });
           } catch (e2) {
             failedTabs++;
@@ -88058,14 +93149,15 @@ var ClaudianPlugin = class extends import_obsidian46.Plugin {
         }
       }
       if (failedTabs > 0) {
-        new import_obsidian46.Notice(`Environment changes applied, but ${failedTabs} affected tab(s) failed to restart.`);
+        new import_obsidian47.Notice(`Environment changes applied, but ${failedTabs} affected tab(s) failed to restart.`);
       }
     }
     for (const openView of this.getAllViews()) {
+      openView.invalidateProviderCommandCaches(affectedProviderIds);
       openView.refreshModelSelector();
     }
     const noticeText = changed ? "Environment variables applied. Sessions will be rebuilt on next message." : "Environment variables applied.";
-    new import_obsidian46.Notice(noticeText);
+    new import_obsidian47.Notice(noticeText);
   }
   /** Returns the runtime environment variables (fixed at plugin load). */
   getActiveEnvironmentVariables(providerId = ProviderRegistry.resolveSettingsProviderId(

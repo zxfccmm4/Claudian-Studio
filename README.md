@@ -2,7 +2,7 @@
 
 Patched distribution of the `claudian-opencode` Obsidian plugin.
 
-This package is based on `Claudian Studio 2.0.3` and includes a set of local fixes focused on OpenCode, Codex, and Claude integration.
+This package is based on upstream `Claudian 2.0.4` and includes local fixes focused on Claude, Codex, and OpenCode integration.
 
 Modified from the upstream project:
 [github.com/YishenTu/claudian](https://github.com/YishenTu/claudian)
@@ -51,26 +51,24 @@ Then restart Obsidian or disable and re-enable the plugin.
 ## Notes
 
 - This is a patched local distribution, not an official upstream release.
-- The plugin id remains `claudian-opencode` so it installs over the existing plugin.
-- The manifest version is marked as `2.0.3-steve.1` to distinguish it from the upstream package.
+- The plugin id remains `claudian-opencode` so it installs over the existing plugin data path.
+- The manifest version is marked as `2.0.4-steve.1` to distinguish it from the upstream package.
 
 ## Upstream updates
 
-The current GitHub repository is a release-oriented repo that contains built plugin files. It is good for distribution, but it is not the ideal place to merge upstream source changes from `YishenTu/claudian`.
+The source-maintenance fork is separate from the release repository.
 
-Recommended workflow for future upstream updates:
+- Source fork: `https://github.com/zxfccmm4/claudian`
+- Release repo: `https://github.com/zxfccmm4/Claudian-Studio`
 
-1. Keep a separate source repo that tracks the upstream project.
-2. Add the upstream remote:
+For upstream sync, use:
 
 ```bash
-git remote add upstream https://github.com/YishenTu/claudian.git
-git fetch upstream
+./scripts/sync-upstream.sh
 ```
 
-3. Rebase or merge your patch branch on top of the updated upstream branch.
-4. Rebuild the plugin from source.
-5. Replace `manifest.json`, `main.js`, `styles.css`, and `README.md` in this release repo.
-6. Commit, push, and upload a new release zip.
+For release export, use:
 
-If you want a lower-friction maintenance path, the next best step is to create a dedicated source fork of the upstream project and keep this repository only for packaged releases.
+```bash
+./scripts/export-release.sh
+```

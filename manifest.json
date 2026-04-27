@@ -1,7 +1,7 @@
 {
   "id": "claudian-opencode",
   "name": "Claudian-Studio",
-  "version": "2.0.3-steve.1",
+  "version": "2.0.4-steve.1",
   "minAppVersion": "1.4.5",
   "description": "Patched multi-provider AI workspace for Obsidian with improved Claude, Codex, and OpenCode integration. Modified from YishenTu/claudian.",
   "author": "Steve Zhou",
